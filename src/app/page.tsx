@@ -1,12 +1,15 @@
+"use client";
+
 import { useState, FormEvent } from "react";
-import { motion } from "motion/react";
-import { ArrowUpRight, Sparkles, Globe, Calendar, MapPin, ArrowUp } from "lucide-react";
-import StaggeredFade from "./components/StaggeredFade";
+import { motion, AnimatePresence } from "motion/react";
+import { ArrowUpRight, Sparkles, Globe, Calendar, MapPin, ArrowUp, Menu, X } from "lucide-react";
+import StaggeredFade from "../components/StaggeredFade";
 
 export default function App() {
   // NOVA Hero Section state
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const headlineLetters = Array.from("NOVA");
 
   const scrollToTop = () => {
@@ -37,7 +40,7 @@ export default function App() {
       rotateX: 0,
       transition: {
         duration: 1.4,
-        ease: [0.16, 1, 0.3, 1],
+        ease: [0.16, 1, 0.3, 1] as const,
       },
     },
   };
@@ -105,19 +108,79 @@ export default function App() {
           </a>
         </div>
 
-        {/* Right: CTA Button */}
-        <div className="pointer-events-auto">
+        {/* Right: CTA Button & Mobile Toggle */}
+        <div className="pointer-events-auto flex items-center gap-2.5">
           <button 
+            id="top-register-btn"
             onClick={() => {
               document.getElementById("register-form")?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="liquid-glass text-white font-mono text-[9px] uppercase font-bold tracking-[0.1em] px-5 py-2.5 rounded-full flex items-center gap-1.5 transition-all duration-300 shadow-md cursor-pointer"
+            className="liquid-glass text-white font-mono text-[9px] uppercase font-bold tracking-[0.1em] px-4 py-2.5 rounded-full flex items-center gap-1.5 transition-all duration-300 shadow-md cursor-pointer"
           >
             Register Now
             <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
+
+          {/* Hamburger Menu Toggle Button (Mobile Only) */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden w-8 h-8 rounded-full liquid-glass flex items-center justify-center text-white/80 hover:text-white cursor-pointer shadow-md"
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <X className="w-3.5 h-3.5" /> : <Menu className="w-3.5 h-3.5" />}
+          </button>
         </div>
       </nav>
+
+      {/* Mobile Menu Dropdown Panel */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.95 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="fixed top-24 left-4 right-4 z-40 liquid-glass rounded-2xl p-6 flex flex-col gap-4 font-mono text-[10px] tracking-[0.25em] text-white/70 uppercase md:hidden shadow-2xl border border-white/5 pointer-events-auto"
+          >
+            <a 
+              href="#discover" 
+              onClick={(e) => {
+                e.preventDefault();
+                setMobileMenuOpen(false);
+                document.getElementById("discover")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="py-2.5 hover:text-white transition-colors duration-300 border-b border-white/5 flex items-center justify-between"
+            >
+              <span>Discover</span>
+              <ArrowUpRight className="w-3 h-3 text-white/30" />
+            </a>
+            <a 
+              href="#experience" 
+              onClick={(e) => {
+                e.preventDefault();
+                setMobileMenuOpen(false);
+                document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="py-2.5 hover:text-white transition-colors duration-300 border-b border-white/5 flex items-center justify-between"
+            >
+              <span>Experience</span>
+              <ArrowUpRight className="w-3 h-3 text-white/30" />
+            </a>
+            <a 
+              href="#initiatives" 
+              onClick={(e) => {
+                e.preventDefault();
+                setMobileMenuOpen(false);
+                document.getElementById("initiatives")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="py-2.5 hover:text-white transition-colors duration-300 flex items-center justify-between"
+            >
+              <span>Initiatives</span>
+              <ArrowUpRight className="w-3 h-3 text-white/30" />
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* SECTION 1: NOVA HERO */}
       <section id="discover" className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-stone-950 select-none">
@@ -139,15 +202,13 @@ export default function App() {
         {/* Eclipse Horizon transition bottom gradient */}
         <div className="absolute bottom-0 left-0 right-0 h-40 sm:h-52 bg-gradient-to-t from-[#010101] via-[#010101]/80 to-transparent backdrop-blur-[1.5px] z-0 pointer-events-none" />
 
-
-
         {/* Main Hero Elements */}
         <div className="relative flex-1 flex flex-col justify-end w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-16 pb-24 md:pb-20 lg:pb-24 z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-end w-full">
             
             {/* Left Column: Headline */}
             <div className="lg:col-span-8 flex flex-col items-start w-full">
-              <motion.div
+              <motion.h1
                 variants={containerVariants}
                 initial="hidden"
                 animate="visible"
@@ -163,7 +224,7 @@ export default function App() {
                     {char}
                   </motion.span>
                 ))}
-              </motion.div>
+              </motion.h1>
 
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-white/70 font-mono text-xs tracking-widest uppercase">
                 <span className="flex items-center gap-1.5">
@@ -176,7 +237,7 @@ export default function App() {
                   METAVERSE & HYBRID
                 </span>
                 <span className="hidden sm:inline text-white/30">•</span>
-                <span>24H INNOVATION CRUCIBLE</span>
+                <span>24H INNOVATION CRIBLE</span>
               </div>
             </div>
 
@@ -202,14 +263,18 @@ export default function App() {
                   ) : (
                     <>
                       <input
+                        id="user-email-input"
+                        name="email"
                         type="email"
                         required
                         placeholder="Enter your email"
+                        aria-label="Email address for registration"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         className="w-full sm:flex-1 bg-white/5 focus:bg-white/10 border border-white/10 focus:border-white/30 outline-none rounded-xl py-3 px-4 text-xs font-sans placeholder-white/40 text-white transition-all duration-300"
                       />
                       <button
+                        id="submit-register-btn"
                         type="submit"
                         className="w-full sm:w-auto bg-white hover:bg-stone-200 text-stone-950 font-mono text-[10px] uppercase font-bold tracking-widest px-5 py-3 rounded-xl flex items-center justify-center gap-1 transition-all duration-300 shadow-lg cursor-pointer shrink-0"
                       >
