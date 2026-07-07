@@ -1,30 +1,19 @@
-import { useState, FormEvent, useEffect } from "react";
+import { useState, FormEvent } from "react";
 import { motion } from "motion/react";
 import { ArrowUpRight, Sparkles, Globe, Calendar, MapPin, ArrowUp } from "lucide-react";
 import StaggeredFade from "./components/StaggeredFade";
 
 export default function App() {
-  // Hacknova Hero Section state
+  // NOVA Hero Section state
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const [time, setTime] = useState("");
-  const headlineLetters = Array.from("HACKNOVA");
-
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      setTime(now.toUTCString().replace("GMT", "UTC"));
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
+  const headlineLetters = Array.from("NOVA");
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // Animation variants for the staggered headline letters (Hacknova intro)
+  // Animation variants for the staggered headline letters (NOVA intro)
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -57,7 +46,7 @@ export default function App() {
     e.preventDefault();
     if (email.trim()) {
       setSubmitted(true);
-      localStorage.setItem("hacknova_subscribed_email", email);
+      localStorage.setItem("NOVA_subscribed_email", email);
       setTimeout(() => {
         setEmail("");
       }, 2000);
@@ -67,39 +56,90 @@ export default function App() {
   return (
     <div className="relative w-full bg-[#010101] text-white overflow-x-hidden">
       
-      {/* SECTION 1: HACKNOVA HERO */}
-      <section className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-stone-950 select-none">
-        {/* Full-screen looping background video */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
-          src="https://res.cloudinary.com/dimxynois/video/upload/v1783414919/animate_this_image_dont_make_cuaamt.mp4"
-        />
+      {/* Floating Navigation Elements (Container bar removed, items float directly) */}
+      <nav className="fixed top-8 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] sm:w-[calc(100%-4rem)] max-w-7xl z-50 flex items-center justify-between pointer-events-none">
+        {/* Left: Brand/Logo */}
+        <div 
+          onClick={scrollToTop}
+          className="flex items-center gap-2 cursor-pointer select-none pointer-events-auto"
+        >
+          <div className="w-7 h-7 rounded-full flex items-center justify-center bg-white/10 border border-white/10 shadow-inner">
+            <Sparkles className="w-3.5 h-3.5 text-white/95" />
+          </div>
+          <span className="font-mono text-xs tracking-[0.25em] uppercase text-white/90 font-bold">
+            NOVA
+          </span>
+        </div>
+
+        {/* Center: Navigation Links */}
+        <div className="hidden md:flex items-center gap-8 font-mono text-[9px] tracking-[0.2em] text-white/60 uppercase pointer-events-auto">
+          <a 
+            href="#discover" 
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("discover")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="hover:text-white transition-colors duration-300"
+          >
+            Discover
+          </a>
+          <a 
+            href="#experience" 
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="hover:text-white transition-colors duration-300"
+          >
+            Experience
+          </a>
+          <a 
+            href="#initiatives" 
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("initiatives")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="hover:text-white transition-colors duration-300"
+          >
+            Initiatives
+          </a>
+        </div>
+
+        {/* Right: CTA Button */}
+        <div className="pointer-events-auto">
+          <button 
+            onClick={() => {
+              document.getElementById("register-form")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="liquid-glass text-white font-mono text-[9px] uppercase font-bold tracking-[0.1em] px-5 py-2.5 rounded-full flex items-center gap-1.5 transition-all duration-300 shadow-md cursor-pointer"
+          >
+            Register Now
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </nav>
+
+      {/* SECTION 1: NOVA HERO */}
+      <section id="discover" className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-stone-950 select-none">
+        {/* Looping background video wrapper */}
+        <div className="absolute inset-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover object-center"
+            src="https://res.cloudinary.com/dimxynois/video/upload/v1783414919/animate_this_image_dont_make_cuaamt.mp4"
+          />
+        </div>
 
         {/* Ambient overlay layer */}
-        <div className="absolute inset-0 bg-black/30 z-0 pointer-events-none" />
+        <div className="absolute inset-0 bg-black/15 z-0 pointer-events-none" />
 
-        {/* Top Header */}
-        <header className="relative p-6 md:p-10 lg:p-12 flex justify-between items-start z-10 pointer-events-none">
-          <div className="flex items-center gap-3 pointer-events-auto">
-            <div className="w-8 h-8 rounded-full flex items-center justify-center liquid-glass">
-              <Sparkles className="w-4 h-4 text-white/90" />
-            </div>
-            <span className="font-mono text-xs tracking-[0.2em] uppercase text-white/80">
-              HACKNOVA // 2026
-            </span>
-          </div>
+        {/* Eclipse Horizon transition bottom gradient */}
+        <div className="absolute bottom-0 left-0 right-0 h-40 sm:h-52 bg-gradient-to-t from-[#010101] via-[#010101]/80 to-transparent backdrop-blur-[1.5px] z-0 pointer-events-none" />
 
-          <div className="flex gap-6 pointer-events-auto">
-            <div className="hidden sm:flex items-center gap-2 font-mono text-[10px] tracking-wider text-white/60">
-              <Globe className="w-3.5 h-3.5" />
-              <span>GLOBAL DEVS WELCOME</span>
-            </div>
-          </div>
-        </header>
+
 
         {/* Main Hero Elements */}
         <div className="relative flex-1 flex flex-col justify-end w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-16 pb-24 md:pb-20 lg:pb-24 z-10">
@@ -136,12 +176,12 @@ export default function App() {
                   METAVERSE & HYBRID
                 </span>
                 <span className="hidden sm:inline text-white/30">•</span>
-                <span>48H INNOVATION CRUCIBLE</span>
+                <span>24H INNOVATION CRUCIBLE</span>
               </div>
             </div>
 
             {/* Right Column: Pre-registration Form */}
-            <div className="lg:col-span-4 flex flex-col items-start lg:items-end w-full lg:text-right">
+            <div id="register-form" className="lg:col-span-4 flex flex-col items-start lg:items-end w-full lg:text-right">
               <div className="w-full max-w-md liquid-glass p-6 rounded-2xl transition-all duration-500 shadow-2xl shadow-black/20">
                 <h3 className="font-serif text-2xl text-white mb-2 font-normal tracking-wide text-left lg:text-right">
                   The Future is Unwritten
@@ -173,7 +213,7 @@ export default function App() {
                         type="submit"
                         className="w-full sm:w-auto bg-white hover:bg-stone-200 text-stone-950 font-mono text-[10px] uppercase font-bold tracking-widest px-5 py-3 rounded-xl flex items-center justify-center gap-1 transition-all duration-300 shadow-lg cursor-pointer shrink-0"
                       >
-                        SECURE PASS
+                        REGISTER NOW
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </button>
                     </>
@@ -187,19 +227,21 @@ export default function App() {
       </section>
 
       {/* SECTION 2: CINEMATIC HERO CTA */}
-      <section className="relative w-full h-screen overflow-hidden bg-[#010101] flex flex-col items-center justify-center">
-        {/* Full-screen looping background video */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none"
-          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260619_191346_9d19d66e-86a4-47f7-8dc6-712c1788c3b2.mp4"
-        />
+      <section id="experience" className="relative w-full min-h-screen py-20 md:py-0 md:h-screen overflow-hidden bg-[#010101] flex flex-col items-center justify-center">
+        {/* Looping background video wrapper */}
+        <div className="absolute inset-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover object-center"
+            src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260619_191346_9d19d66e-86a4-47f7-8dc6-712c1788c3b2.mp4"
+          />
+        </div>
 
-        {/* Cinematic ambient gradient mask overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#010101]/60 via-transparent to-[#010101]/95 z-10 pointer-events-none" />
+        {/* Cinematic ambient gradient mask overlay (Eclipse Horizon) */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#010101] via-transparent via-30% to-[#010101]/95 z-10 pointer-events-none" />
 
         {/* Hero Content */}
         <div className="relative z-20 flex flex-col items-center justify-center text-center px-5 sm:px-8 max-w-4xl select-none">
@@ -231,89 +273,76 @@ export default function App() {
       </section>
 
       {/* SECTION 3: CINEMATIC FOOTER WITH CUSTOM LOOPING SYSTEM VIDEO */}
-      <footer className="relative w-full overflow-hidden bg-[#010101] border-t border-white/5 py-16 sm:py-24 px-6 md:px-12 lg:px-16 flex flex-col justify-between min-h-[500px]">
-        {/* Looping ambient organic vision system background video */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none opacity-40 mix-blend-screen"
-          src="https://d8j0ntlcm1z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260604_125109_19424216-4e2a-4560-b9f2-f1b5f6eb2c2e.mp4"
-        />
+      <footer id="initiatives" className="relative w-full overflow-hidden bg-[#010101] border-t border-white/5 py-16 sm:py-24 px-6 md:px-12 lg:px-16 flex flex-col justify-between min-h-[500px]">
+        {/* Looping background video wrapper */}
+        <div className="absolute inset-0 w-full h-full overflow-hidden z-0 pointer-events-none opacity-50 mix-blend-screen">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover object-center"
+            src="https://res.cloudinary.com/dimxynois/video/upload/v1783418729/hf_20260604_125109_19424216-4e2a-4560-b9f2-f1b5f6eb2c2e_camgup.mp4"
+          />
+        </div>
 
         {/* Beautiful high-contrast dark vignette gradient masking */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#010101] via-[#010101]/85 to-[#010101]/95 z-10 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#010101] via-transparent to-[#010101]/70 z-10 pointer-events-none" />
 
         {/* Premium Grid Content */}
-        <div className="relative z-20 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start pb-12 sm:pb-16 border-b border-white/5">
+        <div className="relative z-20 w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 items-start pb-12 sm:pb-16 border-b border-white/5">
           
           {/* Left Column: Bespoke Branding */}
-          <div className="lg:col-span-6 flex flex-col items-start">
+          <div className="md:col-span-6 flex flex-col items-start">
             <span className="font-mono text-[9px] tracking-[0.3em] uppercase text-white/50 mb-4 block">
-              SYNTHETIC BIOSPHERE × DESIGN
+              GLOBAL HACKATHON × DESIGN CRUCIBLE
             </span>
             <h3 className="font-garamond text-3xl sm:text-4xl lg:text-5xl font-normal text-white leading-none tracking-tight">
-              HACKNOVA
+              NOVA
             </h3>
             <h4 className="font-serif italic text-2xl sm:text-3xl text-white/60 font-light mt-2">
-              Organic Visions
+              Invent the Infinite
             </h4>
             <p className="text-white/40 font-geist font-light text-sm max-w-sm mt-5 leading-relaxed">
-              Where digital paradigms melt into natural structures. We explore the unmapped space of cyber-botany and experimental visual engineering.
+              A 24-hour global crucible where digital paradigms melt into natural structures. Join us to push the boundaries of design, code, and synthetic biology.
             </p>
           </div>
 
           {/* Right Column: Dynamic Directories */}
-          <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-8 w-full">
+          <div className="md:col-span-6 grid grid-cols-2 lg:grid-cols-3 gap-8 w-full">
             <div className="flex flex-col gap-4">
-              <span className="font-mono text-[9px] tracking-widest text-white/40 uppercase">01 / DISCOVER</span>
+              <span className="font-mono text-[9px] tracking-widest text-white/40 uppercase">01 / EVENT INFO</span>
               <ul className="flex flex-col gap-2.5 font-geist font-light text-xs sm:text-sm text-white/70">
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Wander</a></li>
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Archive</a></li>
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Story</a></li>
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Connect</a></li>
+                <li><a href="#discover" onClick={(e) => { e.preventDefault(); document.getElementById("discover")?.scrollIntoView({ behavior: "smooth" }); }} className="hover:text-white transition-colors duration-300">Overview</a></li>
+                <li><a href="#" className="hover:text-white transition-colors duration-300">Schedule</a></li>
+                <li><a href="#" className="hover:text-white transition-colors duration-300">Tracks</a></li>
+                <li><a href="#" className="hover:text-white transition-colors duration-300">FAQ</a></li>
               </ul>
             </div>
 
             <div className="flex flex-col gap-4">
-              <span className="font-mono text-[9px] tracking-widest text-white/40 uppercase">02 / INTERACTIVE</span>
+              <span className="font-mono text-[9px] tracking-widest text-white/40 uppercase">02 / ENGAGE</span>
               <ul className="flex flex-col gap-2.5 font-geist font-light text-xs sm:text-sm text-white/70">
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Hacknova 2026</a></li>
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Synthetic Nature</a></li>
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Hidden Realm</a></li>
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Metaverse Hybrid</a></li>
+                <li><a href="#register-form" onClick={(e) => { e.preventDefault(); document.getElementById("register-form")?.scrollIntoView({ behavior: "smooth" }); }} className="hover:text-white transition-colors duration-300">Register</a></li>
+                <li><a href="#" className="hover:text-white transition-colors duration-300">Prizes</a></li>
+                <li><a href="#" className="hover:text-white transition-colors duration-300">Sponsors</a></li>
+                <li><a href="#" className="hover:text-white transition-colors duration-300">Discord</a></li>
               </ul>
             </div>
 
-            <div className="flex flex-col gap-4 col-span-2 sm:col-span-1">
-              <span className="font-mono text-[9px] tracking-widest text-white/40 uppercase">03 / INITIATIVES</span>
+            <div className="flex flex-col gap-4 col-span-2 lg:col-span-1">
+              <span className="font-mono text-[9px] tracking-widest text-white/40 uppercase">03 / GUIDELINES</span>
               <ul className="flex flex-col gap-2.5 font-geist font-light text-xs sm:text-sm text-white/70">
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Open Source</a></li>
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Cyber-Botany</a></li>
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Legacy Systems</a></li>
+                <li><a href="#" className="hover:text-white transition-colors duration-300">Rules</a></li>
+                <li><a href="#" className="hover:text-white transition-colors duration-300">Conduct</a></li>
+                <li><a href="#" className="hover:text-white transition-colors duration-300">Privacy</a></li>
               </ul>
             </div>
           </div>
         </div>
 
         {/* Bottom Metadata & Actions */}
-        <div className="relative z-20 w-full max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row justify-between items-center gap-6">
-          <div className="flex flex-col items-center sm:items-start gap-2">
-            <span className="font-mono text-[9px] tracking-widest text-white/30 uppercase text-center sm:text-left">
-              © 2026 HACKNOVA & ORGANIC VISIONS. ALL RIGHTS RESERVED.
-            </span>
-            <span className="font-mono text-[9px] tracking-widest text-white/20 uppercase hidden sm:inline">
-              CRAFTED TO DISRUPT AND INSPIRE • STANDALONE EXPERIMENT
-            </span>
-          </div>
-
-          {/* Real-time Session Status */}
-          <div className="flex items-center gap-2.5 bg-white/5 border border-white/5 px-4 py-2 rounded-full font-mono text-[10px] tracking-wider text-white/50 shadow-inner">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>ACTIVE SESSION // {time || "SYNCING..."}</span>
-          </div>
-
+        <div className="relative z-20 w-full max-w-7xl mx-auto pt-8 flex justify-end items-center">
           {/* Scroll back to top */}
           <button
             onClick={scrollToTop}
