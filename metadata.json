@@ -1,0 +1,6 @@
+{
+  "name": "Hacknova",
+  "description": "Hacknova hackathon landing page with a dynamic video background.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
