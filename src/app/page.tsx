@@ -192,7 +192,7 @@ export default function App() {
             muted
             playsInline
             className="w-full h-full object-cover object-center"
-            src="https://res.cloudinary.com/dimxynois/video/upload/v1783414919/animate_this_image_dont_make_cuaamt.mp4"
+            src="https://res.cloudinary.com/dimxynois/video/upload/v1783414919/gemini_generated_video_FC2F99E5_qw0o3n.mp4"
           />
         </div>
 
