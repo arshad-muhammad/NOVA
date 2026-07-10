@@ -4,6 +4,7 @@ import { useState, FormEvent } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight, Sparkles, Globe, Calendar, MapPin, ArrowUp, Menu, X } from "lucide-react";
 import StaggeredFade from "../components/StaggeredFade";
+import JourneyTimeline from "../components/JourneyTimeline";
 
 export default function App() {
   // NOVA Hero Section state
@@ -57,7 +58,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative w-full bg-[#010101] text-white overflow-x-hidden">
+    <div className="relative w-full bg-[#010101] text-white overflow-x-clip">
       
       {/* Floating Navigation Elements (Container bar removed, items float directly) */}
       <nav className="fixed top-8 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] sm:w-[calc(100%-4rem)] max-w-7xl z-50 flex items-center justify-between pointer-events-none">
@@ -95,6 +96,16 @@ export default function App() {
             className="hover:text-white transition-colors duration-300"
           >
             Experience
+          </a>
+          <a 
+            href="#journey" 
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("journey")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="hover:text-white transition-colors duration-300"
+          >
+            Journey
           </a>
           <a 
             href="#initiatives" 
@@ -164,6 +175,18 @@ export default function App() {
               className="py-2.5 hover:text-white transition-colors duration-300 border-b border-white/5 flex items-center justify-between"
             >
               <span>Experience</span>
+              <ArrowUpRight className="w-3 h-3 text-white/30" />
+            </a>
+            <a 
+              href="#journey" 
+              onClick={(e) => {
+                e.preventDefault();
+                setMobileMenuOpen(false);
+                document.getElementById("journey")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="py-2.5 hover:text-white transition-colors duration-300 border-b border-white/5 flex items-center justify-between"
+            >
+              <span>Journey</span>
               <ArrowUpRight className="w-3 h-3 text-white/30" />
             </a>
             <a 
@@ -337,6 +360,11 @@ export default function App() {
         </div>
       </section>
 
+      {/* SECTION: JOURNEY TIMELINE */}
+      <div id="journey">
+        <JourneyTimeline />
+      </div>
+
       {/* SECTION 3: CINEMATIC FOOTER WITH CUSTOM LOOPING SYSTEM VIDEO */}
       <footer id="initiatives" className="relative w-full overflow-hidden bg-[#010101] border-t border-white/5 py-16 sm:py-24 px-6 md:px-12 lg:px-16 flex flex-col justify-between min-h-[500px]">
         {/* Looping background video wrapper */}
@@ -379,7 +407,7 @@ export default function App() {
               <span className="font-mono text-[9px] tracking-widest text-white/40 uppercase">01 / EVENT INFO</span>
               <ul className="flex flex-col gap-2.5 font-geist font-light text-xs sm:text-sm text-white/70">
                 <li><a href="#discover" onClick={(e) => { e.preventDefault(); document.getElementById("discover")?.scrollIntoView({ behavior: "smooth" }); }} className="hover:text-white transition-colors duration-300">Overview</a></li>
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Schedule</a></li>
+                <li><a href="#journey" onClick={(e) => { e.preventDefault(); document.getElementById("journey")?.scrollIntoView({ behavior: "smooth" }); }} className="hover:text-white transition-colors duration-300">Journey Map</a></li>
                 <li><a href="#" className="hover:text-white transition-colors duration-300">Tracks</a></li>
                 <li><a href="#" className="hover:text-white transition-colors duration-300">FAQ</a></li>
               </ul>
