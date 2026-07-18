@@ -24,6 +24,7 @@ export default function About() {
   const section1Opacity = useTransform(scrollYProgress, [0, 0.15, 0.25], [1, 1, 0]);
   const section1Y = useTransform(scrollYProgress, [0, 0.25], [0, -50]);
   const section1PointerEvents = useTransform(scrollYProgress, (v) => v < 0.25 ? "auto" : "none");
+  const section1Display = useTransform(scrollYProgress, (v) => v < 0.25 ? "flex" : "none");
 
   // SECTION 2: New Content fades in chunk by chunk
   const section2PointerEvents = useTransform(scrollYProgress, (v) => v > 0.25 ? "auto" : "none");
@@ -59,8 +60,8 @@ export default function About() {
 
         {/* --- SCROLL SECTION 1: Original Content --- */}
         <motion.div 
-          style={{ opacity: section1Opacity, y: section1Y, pointerEvents: section1PointerEvents as any }}
-          className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-5 sm:px-8 max-w-4xl mx-auto select-none"
+          style={{ opacity: section1Opacity, y: section1Y, pointerEvents: section1PointerEvents as any, display: section1Display }}
+          className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-5 sm:px-8 max-w-4xl mx-auto select-none transform-gpu will-change-opacity"
         >
           <h2 className="font-garamond text-4xl sm:text-6xl md:text-8xl lg:text-[110px] font-normal text-white leading-[1.05] tracking-tight mb-6 sm:mb-8 flex flex-col items-center uppercase select-text">
             <StaggeredFade text="WITNESS THE" />
