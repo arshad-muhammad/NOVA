@@ -243,7 +243,6 @@ export const NavbarLogo = () => {
         height={48}
         className="opacity-90 drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]"
       />
-      <span className="font-mono text-xs tracking-[0.25em] font-bold uppercase text-white">NOVA</span>
     </a>
   );
 };

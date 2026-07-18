@@ -51,7 +51,7 @@ export default function Navbar() {
           <NavItems items={navItems} />
           <div className="flex items-center gap-4">
 
-            <NavbarButton variant="primary" className="bg-white text-black">Pre-Register</NavbarButton>
+            <NavbarButton variant="primary" className="bg-white text-black" href="#tracks">Tracks</NavbarButton>
           </div>
         </NavBody>
 
@@ -82,11 +82,12 @@ export default function Navbar() {
             <div className="flex w-full flex-col gap-4 mt-2">
 
               <NavbarButton
+                href="#tracks"
                 onClick={() => setIsMobileMenuOpen(false)}
                 variant="primary"
                 className="w-full bg-white text-black"
               >
-                Pre-Register Now
+                Tracks
               </NavbarButton>
             </div>
           </MobileNavMenu>

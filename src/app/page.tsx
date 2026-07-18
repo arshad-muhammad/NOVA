@@ -1,172 +1,21 @@
 "use client";
 
-import { useState, FormEvent } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { ArrowUpRight, Sparkles, Globe, Calendar, MapPin, ArrowUp } from "lucide-react";
+import { motion } from "motion/react";
+import { ArrowUp } from "lucide-react";
 import StaggeredFade from "../components/StaggeredFade";
 import JourneyTimeline from "../components/JourneyTimeline";
+import Hero from "../components/Hero";
 
 export default function App() {
-  // NOVA Hero Section state
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const headlineLetters = Array.from("NOVA");
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  // Animation variants for the staggered headline letters (NOVA intro)
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.06,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const letterVariants = {
-    hidden: { 
-      opacity: 0, 
-      y: 80,
-      rotateX: 45
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      rotateX: 0,
-      transition: {
-        duration: 1.4,
-        ease: [0.16, 1, 0.3, 1] as const,
-      },
-    },
-  };
-
-  const handleSubscribe = (e: FormEvent) => {
-    e.preventDefault();
-    if (email.trim()) {
-      setSubmitted(true);
-      localStorage.setItem("NOVA_subscribed_email", email);
-      setTimeout(() => {
-        setEmail("");
-      }, 2000);
-    }
   };
 
   return (
     <div className="relative w-full bg-[#010101] text-white overflow-x-clip">
       
       {/* SECTION 1: NOVA HERO */}
-      <section id="discover" className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-stone-950 select-none">
-        {/* Looping background video wrapper */}
-        <div className="absolute inset-0 w-full h-full overflow-hidden z-0 pointer-events-none">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover object-center"
-            src="https://res.cloudinary.com/dimxynois/video/upload/v1783414919/gemini_generated_video_FC2F99E5_qw0o3n.mp4"
-          />
-        </div>
-
-        {/* Ambient overlay layer */}
-        <div className="absolute inset-0 bg-black/15 z-0 pointer-events-none" />
-
-        {/* Eclipse Horizon transition bottom gradient */}
-        <div className="absolute bottom-0 left-0 right-0 h-40 sm:h-52 bg-gradient-to-t from-[#010101] via-[#010101]/80 to-transparent backdrop-blur-[1.5px] z-0 pointer-events-none" />
-
-        {/* Main Hero Elements */}
-        <div className="relative flex-1 flex flex-col justify-end w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-16 pb-24 md:pb-20 lg:pb-24 z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-end w-full">
-            
-            {/* Left Column: Headline */}
-            <div className="lg:col-span-8 flex flex-col items-start w-full">
-              <motion.h1
-                variants={containerVariants}
-                initial="hidden"
-                animate="visible"
-                className="flex flex-wrap overflow-hidden leading-none w-full"
-              >
-                {headlineLetters.map((char, index) => (
-                  <motion.span
-                    key={index}
-                    variants={letterVariants}
-                    className="inline-block font-serif text-[13.5vw] sm:text-[11vw] md:text-[10vw] lg:text-[140px] leading-[0.85] tracking-tighter text-white uppercase origin-bottom font-normal"
-                    style={{ display: char === " " ? "inline-block" : "block", width: char === " " ? "1.5rem" : "auto" }}
-                  >
-                    {char}
-                  </motion.span>
-                ))}
-              </motion.h1>
-
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-white/70 font-mono text-xs tracking-widest uppercase">
-                <span className="flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-white/50" />
-                  OCTOBER 23-25, 2026
-                </span>
-                <span className="hidden sm:inline text-white/30">•</span>
-                <span className="flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-white/50" />
-                  METAVERSE & HYBRID
-                </span>
-                <span className="hidden sm:inline text-white/30">•</span>
-                <span>24H INNOVATION CRIBLE</span>
-              </div>
-            </div>
-
-            {/* Right Column: Pre-registration Form */}
-            <div id="register-form" className="lg:col-span-4 flex flex-col items-start lg:items-end w-full lg:text-right">
-              <div className="w-full max-w-md liquid-glass p-6 rounded-2xl transition-all duration-500 shadow-2xl shadow-black/20">
-                <h3 className="font-serif text-2xl text-white mb-2 font-normal tracking-wide text-left lg:text-right">
-                  The Future is Unwritten
-                </h3>
-                <p className="text-white/60 font-sans text-xs mb-6 leading-relaxed text-left lg:text-right">
-                  Join exceptional designers, engineers, and dreamers from around the globe to redefine boundaries. Submit your email below to receive priority access to applications.
-                </p>
-
-                <form onSubmit={handleSubscribe} className="relative flex flex-col sm:flex-row items-center w-full gap-2">
-                  {submitted ? (
-                    <motion.div 
-                      initial={{ scale: 0.95, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      className="w-full py-3 px-4 bg-white/10 rounded-xl text-center border border-white/20 text-xs tracking-wider uppercase font-mono text-white/90"
-                    >
-                      YOU ARE SECURED
-                    </motion.div>
-                  ) : (
-                    <>
-                      <input
-                        id="user-email-input"
-                        name="email"
-                        type="email"
-                        required
-                        placeholder="Enter your email"
-                        aria-label="Email address for registration"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="w-full sm:flex-1 bg-white/5 focus:bg-white/10 border border-white/10 focus:border-white/30 outline-none rounded-xl py-3 px-4 text-xs font-sans placeholder-white/40 text-white transition-all duration-300"
-                      />
-                      <button
-                        id="submit-register-btn"
-                        type="submit"
-                        className="w-full sm:w-auto bg-white hover:bg-stone-200 text-stone-950 font-mono text-[10px] uppercase font-bold tracking-widest px-5 py-3 rounded-xl flex items-center justify-center gap-1 transition-all duration-300 shadow-lg cursor-pointer shrink-0"
-                      >
-                        REGISTER NOW
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </button>
-                    </>
-                  )}
-                </form>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       {/* SECTION 2: CINEMATIC HERO CTA */}
       <section id="experience" className="relative w-full min-h-screen py-20 md:py-0 md:h-screen overflow-hidden bg-[#010101] flex flex-col items-center justify-center">
