@@ -61,7 +61,7 @@ export default function Navbar() {
 
         {/* Mobile Navigation */}
         <MobileNav>
-          <MobileNavHeader>
+          <MobileNavHeader className="px-4">
             <NavbarLogo />
             <MobileNavToggle
               isOpen={isMobileMenuOpen}
