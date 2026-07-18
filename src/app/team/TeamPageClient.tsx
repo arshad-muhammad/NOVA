@@ -62,7 +62,7 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
             muted
             playsInline
             className="hidden md:block w-full h-full object-cover object-center"
-            src="https://res.cloudinary.com/dimxynois/video/upload/v1784353983/Extraterrestrial_valley_looping___202607181118_vbtkth.mp4"
+            src="https://res.cloudinary.com/dimxynois/video/upload/v1784355486/watermark-removed-Extraterrestrial_valley_looping___202607181118_cammht.mp4"
           />
           {/* Mobile Space Video */}
           <motion.video
@@ -72,7 +72,7 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
             muted
             playsInline
             className="block md:hidden w-full h-full object-cover object-center"
-            src="https://res.cloudinary.com/dimxynois/video/upload/v1784353983/Extraterrestrial_valley_looping___202607181120_meoutp.mp4"
+            src="https://res.cloudinary.com/dimxynois/video/upload/v1784355488/Extraterrestrial_valley_looping___202607181120_gwr_video_mvp_zlmbn4.mp4"
           />
         </div>
 
