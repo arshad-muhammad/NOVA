@@ -74,7 +74,7 @@ export default function About() {
             variants={{
               visible: { transition: { staggerChildren: 0.3, delayChildren: 0.6 } }
             }}
-            className="text-white/70 font-light leading-relaxed max-w-xs sm:max-w-md mb-8 sm:mb-10 text-sm sm:text-base md:text-lg select-text font-geist text-center flex flex-col items-center"
+            className="text-white/70 font-geist font-light leading-relaxed max-w-2xl mb-8 sm:mb-10 text-base sm:text-lg md:text-xl tracking-wide select-text text-center flex flex-col items-center"
           >
             <motion.span variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } } }}>
               An odyssey through delicate living forms,
