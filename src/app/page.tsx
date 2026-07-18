@@ -2,7 +2,7 @@
 
 import { useState, FormEvent } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowUpRight, Sparkles, Globe, Calendar, MapPin, ArrowUp, Menu, X } from "lucide-react";
+import { ArrowUpRight, Sparkles, Globe, Calendar, MapPin, ArrowUp } from "lucide-react";
 import StaggeredFade from "../components/StaggeredFade";
 import JourneyTimeline from "../components/JourneyTimeline";
 
@@ -10,7 +10,6 @@ export default function App() {
   // NOVA Hero Section state
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const headlineLetters = Array.from("NOVA");
 
   const scrollToTop = () => {
@@ -60,151 +59,6 @@ export default function App() {
   return (
     <div className="relative w-full bg-[#010101] text-white overflow-x-clip">
       
-      {/* Floating Navigation Elements (Container bar removed, items float directly) */}
-      <nav className="fixed top-8 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] sm:w-[calc(100%-4rem)] max-w-7xl z-50 flex items-center justify-between pointer-events-none">
-        {/* Left: Brand/Logo */}
-        <div 
-          onClick={scrollToTop}
-          className="flex items-center gap-2 cursor-pointer select-none pointer-events-auto"
-        >
-          <div className="w-7 h-7 rounded-full flex items-center justify-center bg-white/10 border border-white/10 shadow-inner">
-            <Sparkles className="w-3.5 h-3.5 text-white/95" />
-          </div>
-          <span className="font-mono text-xs tracking-[0.25em] uppercase text-white/90 font-bold">
-            NOVA
-          </span>
-        </div>
-
-        {/* Center: Navigation Links */}
-        <div className="hidden md:flex items-center gap-8 font-mono text-[9px] tracking-[0.2em] text-white/60 uppercase pointer-events-auto">
-          <a 
-            href="#discover" 
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById("discover")?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="hover:text-white transition-colors duration-300"
-          >
-            Discover
-          </a>
-          <a 
-            href="#experience" 
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="hover:text-white transition-colors duration-300"
-          >
-            Experience
-          </a>
-          <a 
-            href="#journey" 
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById("journey")?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="hover:text-white transition-colors duration-300"
-          >
-            Journey
-          </a>
-          <a 
-            href="#initiatives" 
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById("initiatives")?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="hover:text-white transition-colors duration-300"
-          >
-            Initiatives
-          </a>
-        </div>
-
-        {/* Right: CTA Button & Mobile Toggle */}
-        <div className="pointer-events-auto flex items-center gap-2.5">
-          <button 
-            id="top-register-btn"
-            onClick={() => {
-              document.getElementById("register-form")?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="liquid-glass text-white font-mono text-[9px] uppercase font-bold tracking-[0.1em] px-4 py-2.5 rounded-full flex items-center gap-1.5 transition-all duration-300 shadow-md cursor-pointer"
-          >
-            Register Now
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </button>
-
-          {/* Hamburger Menu Toggle Button (Mobile Only) */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden w-8 h-8 rounded-full liquid-glass flex items-center justify-center text-white/80 hover:text-white cursor-pointer shadow-md"
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X className="w-3.5 h-3.5" /> : <Menu className="w-3.5 h-3.5" />}
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile Menu Dropdown Panel */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.95 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed top-24 left-4 right-4 z-40 liquid-glass rounded-2xl p-6 flex flex-col gap-4 font-mono text-[10px] tracking-[0.25em] text-white/70 uppercase md:hidden shadow-2xl border border-white/5 pointer-events-auto"
-          >
-            <a 
-              href="#discover" 
-              onClick={(e) => {
-                e.preventDefault();
-                setMobileMenuOpen(false);
-                document.getElementById("discover")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="py-2.5 hover:text-white transition-colors duration-300 border-b border-white/5 flex items-center justify-between"
-            >
-              <span>Discover</span>
-              <ArrowUpRight className="w-3 h-3 text-white/30" />
-            </a>
-            <a 
-              href="#experience" 
-              onClick={(e) => {
-                e.preventDefault();
-                setMobileMenuOpen(false);
-                document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="py-2.5 hover:text-white transition-colors duration-300 border-b border-white/5 flex items-center justify-between"
-            >
-              <span>Experience</span>
-              <ArrowUpRight className="w-3 h-3 text-white/30" />
-            </a>
-            <a 
-              href="#journey" 
-              onClick={(e) => {
-                e.preventDefault();
-                setMobileMenuOpen(false);
-                document.getElementById("journey")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="py-2.5 hover:text-white transition-colors duration-300 border-b border-white/5 flex items-center justify-between"
-            >
-              <span>Journey</span>
-              <ArrowUpRight className="w-3 h-3 text-white/30" />
-            </a>
-            <a 
-              href="#initiatives" 
-              onClick={(e) => {
-                e.preventDefault();
-                setMobileMenuOpen(false);
-                document.getElementById("initiatives")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="py-2.5 hover:text-white transition-colors duration-300 flex items-center justify-between"
-            >
-              <span>Initiatives</span>
-              <ArrowUpRight className="w-3 h-3 text-white/30" />
-            </a>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* SECTION 1: NOVA HERO */}
       <section id="discover" className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-stone-950 select-none">
         {/* Looping background video wrapper */}
