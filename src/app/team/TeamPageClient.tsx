@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef, useTransition } from "react";
+import { useRef, useTransition, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
 import Footer from "../../components/Footer";
 import TeamCard from "../../components/TeamCard";
 import StaggeredFade from "../../components/StaggeredFade";
 import { TEAM_MEMBERS } from "../../constants/team";
+import { useIsMobile } from "../../hooks/useIsMobile";
 
 interface TeamPageClientProps {
   org?: "sh" | "mtc";
@@ -16,6 +17,14 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const containerRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+
+  // Use the project's isMobile hook (evaluated on client side)
+  const isMobile = useIsMobile(768);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Track window scroll progress
   const { scrollY } = useScroll();
@@ -26,13 +35,9 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
   const heroY = useTransform(scrollY, [0, 420], [0, -50]);
 
   // Scroll-linked zoom scale for the background video
-  const videoScale = useTransform(scrollY, [0, 1000], [1, 1.25]);
+  const videoScale = useTransform(scrollY, [0, 1000], [1, 1.22]);
 
-  // Non-linear kinetic translation for the cards panel:
-  // - Starts 180px lower (fully hidden).
-  // - Catches up 1.4x faster as you scroll down.
-  // - Clamps/Locks at 0px from 420px scroll onwards (settling into normal scroll rhythm).
-  // - Slides away very quickly on scroll up.
+  // Non-linear kinetic translation for the cards panel
   const panelY = useTransform(scrollY, [0, 420], [180, 0]);
 
   // Filter team members based on the organization prop
@@ -54,26 +59,21 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
         
         {/* Fixed cinematic background video with dynamic scroll zoom */}
         <div className="fixed inset-0 w-full h-full overflow-hidden z-0 opacity-60 mix-blend-screen">
-          {/* Desktop Space Video */}
-          <motion.video
-            style={{ scale: videoScale }}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="hidden md:block w-full h-full object-cover object-center"
-            src="https://res.cloudinary.com/dimxynois/video/upload/v1784355486/watermark-removed-Extraterrestrial_valley_looping___202607181118_cammht.mp4"
-          />
-          {/* Mobile Space Video */}
-          <motion.video
-            style={{ scale: videoScale }}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="block md:hidden w-full h-full object-cover object-center"
-            src="https://res.cloudinary.com/dimxynois/video/upload/v1784355488/Extraterrestrial_valley_looping___202607181120_gwr_video_mvp_zlmbn4.mp4"
-          />
+          {mounted && (
+            <motion.video
+              style={{ scale: videoScale, willChange: "transform" }}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-cover object-center"
+              src={
+                isMobile
+                  ? "https://res.cloudinary.com/dimxynois/video/upload/v1784355488/Extraterrestrial_valley_looping___202607181120_gwr_video_mvp_zlmbn4.mp4"
+                  : "https://res.cloudinary.com/dimxynois/video/upload/v1784355486/watermark-removed-Extraterrestrial_valley_looping___202607181118_cammht.mp4"
+              }
+            />
+          )}
         </div>
 
         {/* Cinematic dark mask overlay */}
@@ -87,8 +87,6 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
         <div className="absolute top-[35%] right-[5%] w-[500px] h-[500px] bg-cyan-600/8 rounded-full blur-[140px] z-20" />
         <div className="absolute bottom-[25%] left-[20%] w-[450px] h-[450px] bg-pink-600/8 rounded-full blur-[130px] z-20" />
       </div>
-
-
 
       {/* Sticky Cinematic Hero (Visible on load, fades out as we scroll) */}
       <motion.div
@@ -111,9 +109,10 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
         <div className="h-screen w-full pointer-events-none" />
 
         {/* Sliding Panel: Covers the hero as the user scrolls up */}
+        {/* Optimized: bg-black/90 and backdrop-blur-none on mobile to eliminate expensive GPU blur math, preserving md:backdrop-blur-md on desktop */}
         <motion.div 
           style={{ y: panelY }}
-          className="w-full bg-black/60 backdrop-blur-md border-t border-white/5 pt-16 shadow-[0_-30px_60px_rgba(0,0,0,0.95)]"
+          className="w-full bg-black/90 md:bg-black/60 backdrop-blur-none md:backdrop-blur-md border-t border-white/5 pt-16 shadow-[0_-30px_60px_rgba(0,0,0,0.95)]"
         >
           <div className="max-w-7xl mx-auto w-full px-4 md:px-12 lg:px-16 flex flex-col">
             
