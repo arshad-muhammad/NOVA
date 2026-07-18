@@ -136,7 +136,7 @@ export default function TeamCard({ member, index }: TeamCardProps) {
       transition={{ duration: 0.5, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group relative w-[270px] h-[400px] bg-transparent mx-auto cursor-default transition-shadow duration-500"
+      className="group relative w-full max-w-[270px] h-[400px] bg-transparent mx-auto cursor-default transition-shadow duration-500"
       style={shadowStyle}
     >
       {/* Octagonal Card Shell */}

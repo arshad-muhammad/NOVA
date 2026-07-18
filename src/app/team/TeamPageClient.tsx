@@ -115,11 +115,11 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
           style={{ y: panelY }}
           className="w-full bg-black/60 backdrop-blur-md border-t border-white/5 pt-16 shadow-[0_-30px_60px_rgba(0,0,0,0.95)]"
         >
-          <div className="max-w-7xl mx-auto w-full px-6 md:px-12 lg:px-16 flex flex-col">
+          <div className="max-w-7xl mx-auto w-full px-4 md:px-12 lg:px-16 flex flex-col">
             
             {/* Dynamic Organization Filtering Tabs */}
-            <div className="flex items-center justify-center mb-16 relative">
-              <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 liquid-glass rounded-full border border-white/5 max-w-lg shadow-xl">
+            <div className="flex items-center justify-center mb-16 relative w-full px-2">
+              <div className="flex items-center justify-start md:justify-center overflow-x-auto no-scrollbar w-full max-w-lg p-1.5 liquid-glass rounded-full border border-white/5 shadow-xl whitespace-nowrap gap-1">
                 <button
                   onClick={() => handleFilterChange("/team")}
                   disabled={isPending}
