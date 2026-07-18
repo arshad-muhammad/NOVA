@@ -11,16 +11,20 @@ import {
   MobileNavMenu,
 } from "./ui/resizable-navbar";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+
   const navItems = [
-    { name: "Home", link: "#discover" },
-    { name: "About", link: "#experience" },
-    { name: "Timeline", link: "#journey" },
-    { name: "Tracks", link: "#tracks" },
-    { name: "Sponsors", link: "#sponsors" },
-    { name: "Team", link: "#team" },
+    { name: "Home", link: isHome ? "#discover" : "/#discover" },
+    { name: "About", link: isHome ? "#experience" : "/#experience" },
+    { name: "Timeline", link: isHome ? "#journey" : "/#journey" },
+    { name: "Tracks", link: isHome ? "#tracks" : "/#tracks" },
+    { name: "Sponsors", link: isHome ? "#sponsors" : "/#sponsors" },
+    { name: "Team", link: "/team" },
   ];
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -51,7 +55,7 @@ export default function Navbar() {
           <NavItems items={navItems} />
           <div className="flex items-center gap-4">
 
-            <NavbarButton variant="primary" className="bg-white text-black" href="#tracks">Tracks</NavbarButton>
+            <NavbarButton variant="primary" className="bg-white text-black" href={isHome ? "#tracks" : "/#tracks"}>Tracks</NavbarButton>
           </div>
         </NavBody>
 
@@ -82,7 +86,7 @@ export default function Navbar() {
             <div className="flex w-full flex-col gap-4 mt-2">
 
               <NavbarButton
-                href="#tracks"
+                href={isHome ? "#tracks" : "/#tracks"}
                 onClick={() => setIsMobileMenuOpen(false)}
                 variant="primary"
                 className="w-full bg-white text-black"
