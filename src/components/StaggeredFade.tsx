@@ -4,9 +4,10 @@ import { motion, useInView } from "motion/react";
 interface StaggeredFadeProps {
   text: string;
   className?: string;
+  delay?: number;
 }
 
-export default function StaggeredFade({ text, className = "" }: StaggeredFadeProps) {
+export default function StaggeredFade({ text, className = "", delay = 0 }: StaggeredFadeProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
 
@@ -31,7 +32,7 @@ export default function StaggeredFade({ text, className = "" }: StaggeredFadePro
                   transition={{
                     duration: 0.8,
                     ease: [0.16, 1, 0.3, 1] as const,
-                    delay: currentIndex * 0.05,
+                    delay: delay + (currentIndex * 0.05),
                   }}
                   className="inline-block"
                 >
