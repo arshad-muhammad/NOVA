@@ -48,7 +48,7 @@ export default function Navbar() {
           />
         )}
       </AnimatePresence>
-      <AceternityNavbar className="top-6 relative z-10">
+      <AceternityNavbar className="top-4 relative z-10">
         {/* Desktop Navigation */}
         <NavBody>
           <NavbarLogo />

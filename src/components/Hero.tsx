@@ -44,8 +44,9 @@ export default function Hero() {
           loop
           muted
           playsInline
-          className="w-full h-full object-cover object-center"
-          src="https://res.cloudinary.com/dimxynois/video/upload/v1783414919/gemini_generated_video_FC2F99E5_qw0o3n.mp4"
+          preload="metadata"
+          className="w-full h-full object-cover object-center transform-gpu"
+          src="https://res.cloudinary.com/dlxuxd0zc/video/upload/f_auto,q_auto,w_1280,c_limit/nova/hero-bg.mp4"
         />
       </div>
 
