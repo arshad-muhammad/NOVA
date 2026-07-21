@@ -74,11 +74,11 @@ export default function Footer() {
               </li>
               <li>
                 <a 
-                  href="/#journey" 
-                  onClick={(e) => handleNavClick(e, "journey")} 
+                  href="/#timeline" 
+                  onClick={(e) => handleNavClick(e, "timeline")} 
                   className="hover:text-white transition-colors duration-300"
                 >
-                  Journey Map
+                  Timeline
                 </a>
               </li>
               <li><a href="#" className="hover:text-white transition-colors duration-300">Tracks</a></li>

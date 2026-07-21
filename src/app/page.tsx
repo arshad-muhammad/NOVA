@@ -1,14 +1,15 @@
 "use client";
 
-import JourneyTimeline from "../components/JourneyTimeline";
+import Timeline from "../components/Timeline";
 import Hero from "../components/Hero";
 import About from "../components/About";
+import Tracks from "../components/Tracks";
 import GoogleGeminiEffectDemo from "../components/google-gemini-effect-demo";
 import Footer from "../components/Footer";
 
 export default function App() {
   return (
-    <div className="relative w-full bg-[#010101] text-white overflow-x-clip">
+    <div className="relative w-full bg-[#010101] text-white">
       
       {/* SECTION 1: NOVA HERO */}
       <Hero />
@@ -16,12 +17,15 @@ export default function App() {
       {/* SECTION 2: ABOUT */}
       <About />
 
-      {/* SECTION 3: GEMINI EFFECT */}
+      {/* SECTION 3: TRACKS */}
+      <Tracks />
+
+      {/* SECTION 4: GEMINI EFFECT */}
       <GoogleGeminiEffectDemo />
 
-      {/* SECTION: JOURNEY TIMELINE */}
-      <div id="journey">
-        <JourneyTimeline />
+      {/* SECTION: TIMELINE */}
+      <div id="timeline">
+        <Timeline />
       </div>
 
       {/* FOOTER */}
