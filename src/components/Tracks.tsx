@@ -3,15 +3,57 @@
 import Link from "next/link";
 import { TracksFlowchart } from "./TracksFlowchart";
 import { tracksData } from "@/src/constants/tracks";
-import { useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, useMotionValue, useSpring, useTransform, useScroll, useMotionValueEvent } from "framer-motion";
 
 export default function Tracks() {
+  const containerRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoDuration, setVideoDuration] = useState(7.8);
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"]
+  });
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (videoRef.current && !isNaN(videoRef.current.duration)) {
+      videoRef.current.currentTime = latest * videoRef.current.duration;
+    }
+  });
+
+  const handleLoadedMetadata = () => {
+    if (videoRef.current) {
+      setVideoDuration(videoRef.current.duration);
+    }
+  };
+
   return (
     <section
       id="tracks"
-      className="relative w-full bg-[#010101] min-h-[100dvh] xl:h-[100dvh] py-12 xl:py-4 flex flex-col items-center justify-center overflow-hidden"
+      ref={containerRef}
+      className="relative w-full bg-[#010101] h-[300vh]"
     >
+      <div className="sticky top-0 w-full min-h-[100dvh] xl:h-[100dvh] py-12 xl:py-4 flex flex-col items-center justify-center overflow-hidden bg-[#010101]">
+        {/* ── Background Video ──────────────────────────────── */}
+        <div className="absolute inset-0 z-0 opacity-40 mix-blend-screen">
+          <video
+            ref={videoRef}
+            src="/videos/track_scroll.mp4"
+            className="w-full h-full object-cover"
+            playsInline
+            muted
+            preload="auto"
+            onLoadedMetadata={handleLoadedMetadata}
+          />
+        </div>
+
+        {/* ── Top Gradient Transition (fixes harsh section cut) ─── */}
+        <div className="absolute top-0 left-0 right-0 h-40 sm:h-56 lg:h-72 bg-gradient-to-b from-[#010101] via-[#010101]/80 to-transparent z-0 pointer-events-none" />
+        
+        {/* ── Bottom Gradient Transition (fixes harsh section cut) ─── */}
+        <div className="absolute bottom-0 left-0 right-0 h-40 sm:h-56 lg:h-72 bg-gradient-to-t from-[#010101] via-[#010101]/80 to-transparent z-0 pointer-events-none" />
+
       {/* ── Starfield ─────────────────────────────────────── */}
       <div
         className="absolute inset-0 opacity-[0.15] pointer-events-none z-0"
@@ -68,60 +110,23 @@ export default function Tracks() {
         </div>
 
       </div>
+      </div>
     </section>
   );
 }
 
 function TrackCard({ data, className }: { data: any; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  const mouseXSpring = useSpring(x, { stiffness: 300, damping: 30 });
-  const mouseYSpring = useSpring(y, { stiffness: 300, damping: 30 });
-
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["15deg", "-15deg"]);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-15deg", "15deg"]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-    const xPct = mouseX / width - 0.5;
-    const yPct = mouseY / height - 0.5;
-    x.set(xPct);
-    y.set(yPct);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
   return (
-    <Link href={`/tracks/${data.letter.toLowerCase()}`} className={`block ${className}`} style={{ perspective: "1000px" }}>
-      <motion.div
-        ref={ref}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: "preserve-3d",
-        }}
-        className="group relative h-full bg-white/[0.02] border border-white/[0.08] rounded-2xl p-4 lg:p-5 backdrop-blur-sm flex flex-col transition-colors hover:bg-white/[0.05] hover:border-white/30 cursor-pointer hover:shadow-[0_20px_40px_-15px_rgba(255,255,255,0.05)]"
+    <Link href={`/tracks/${data.letter.toLowerCase()}`} className={`block ${className}`}>
+      <div
+        className="group relative h-full liquid-glass rounded-2xl p-4 lg:p-5 flex flex-col transition-all duration-500 cursor-pointer shadow-lg shadow-black/20 hover:shadow-2xl hover:-translate-y-1"
       >
         {/* Glossy sheen overlay on hover */}
         <div 
           className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.05] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl" 
-          style={{ transform: "translateZ(1px)" }}
         />
 
-        <div className="flex justify-between items-start mb-2 relative z-10" style={{ transform: "translateZ(40px)" }}>
+        <div className="flex justify-between items-start mb-2 relative z-10">
           <div>
             <span className="block font-mono text-[9px] md:text-[10px] tracking-[0.28em] text-white/30 uppercase mb-1.5 transition-colors duration-500 group-hover:text-white/60">
               {data.label}
@@ -141,19 +146,16 @@ function TrackCard({ data, className }: { data: any; className?: string }) {
         
         <div 
           className="w-8 h-[1px] bg-white/20 mb-2 relative z-10 transition-all duration-500 group-hover:w-16 group-hover:bg-white/40 shadow-sm" 
-          style={{ transform: "translateZ(30px)" }}
         />
         
         <p 
           className="text-stone-400 text-[11px] leading-relaxed mb-3 flex-grow relative z-10 transition-colors duration-500 group-hover:text-stone-300"
-          style={{ transform: "translateZ(30px)" }}
         >
           {data.description}
         </p>
         
         <div 
           className="flex flex-col gap-1.5 mt-auto relative z-10"
-          style={{ transform: "translateZ(40px)" }}
         >
           {data.pills.map((pill: string, j: number) => (
             <div
@@ -164,7 +166,7 @@ function TrackCard({ data, className }: { data: any; className?: string }) {
             </div>
           ))}
         </div>
-      </motion.div>
+      </div>
     </Link>
   );
 }
