@@ -34,3 +34,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# media & temporary frames
+temp_*
+*.mp4
+*.mov
+*.avi
+/public/frames/
+/public/videos/
+upload_*.py

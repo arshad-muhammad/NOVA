@@ -28,7 +28,7 @@ export default function App() {
       <GoogleGeminiEffectDemo />
 
       {/* SECTION: TIMELINE */}
-      <div id="timeline">
+      <div id="timeline" className="relative z-30 bg-[#010101] shadow-[0_-30px_60px_rgba(0,0,0,0.95)]">
         <Timeline />
       </div>
 
