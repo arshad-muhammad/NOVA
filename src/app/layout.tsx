@@ -3,6 +3,8 @@ import "./globals.css";
 import SplashScreen from "../components/SplashScreen";
 import Navbar from "../components/Navbar";
 
+import SmoothScroll from "../components/SmoothScroll";
+
 export const metadata: Metadata = {
   title: "NOVA | Global 24-Hour Hackathon & Design Crucible",
   description: "Invent the Infinite. Join NOVA, a 24-hour hybrid hackathon pushing the boundaries of code, futuristic design, and synthetic biology. Secure your pass today.",
@@ -35,10 +37,12 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet" />
       </head>
       <body className="antialiased bg-black">
-        <SplashScreen>
-          <Navbar />
-          {children}
-        </SplashScreen>
+        <SmoothScroll>
+          <SplashScreen>
+            <Navbar />
+            {children}
+          </SplashScreen>
+        </SmoothScroll>
       </body>
     </html>
   );

@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState, type RefObject } from "react"
 import { motion } from "motion/react"
+import { useMotionValue, useTransform } from "framer-motion"
 
 import { cn } from "../../lib/utils"
 
@@ -26,6 +27,7 @@ export interface AnimatedBeamProps {
   startYOffset?: number
   endXOffset?: number
   endYOffset?: number
+  progress?: any // MotionValue<number>
 }
 
 export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
@@ -49,6 +51,7 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
   startYOffset = 0,
   endXOffset = 0,
   endYOffset = 0,
+  progress,
 }) => {
   const id = useId()
   const [pathD, setPathD] = useState("")
@@ -69,6 +72,18 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
     gradientCoordinates.y1 = reverse ? ["90%", "-10%"] : ["10%", "110%"]
     gradientCoordinates.y2 = reverse ? ["100%", "0%"] : ["0%", "100%"]
   }
+
+  // --- Scroll-based interpolation ---
+  // ALWAYS call hooks unconditionally to satisfy React's Rules of Hooks
+  const fallbackProgress = useMotionValue(0)
+  const pVal = progress !== undefined ? progress : fallbackProgress
+  
+  const tx1 = useTransform(pVal, [0, 1], gradientCoordinates.x1)
+  const tx2 = useTransform(pVal, [0, 1], gradientCoordinates.x2)
+  const ty1 = useTransform(pVal, [0, 1], gradientCoordinates.y1)
+  const ty2 = useTransform(pVal, [0, 1], gradientCoordinates.y2)
+  
+  const isScrollBased = progress !== undefined
 
   useEffect(() => {
     const updatePath = () => {
@@ -163,13 +178,17 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
             y1: "0%",
             y2: "0%",
           }}
-          animate={{
+          x1={isScrollBased ? tx1 : undefined}
+          x2={isScrollBased ? tx2 : undefined}
+          y1={isScrollBased ? ty1 : undefined}
+          y2={isScrollBased ? ty2 : undefined}
+          animate={isScrollBased ? undefined : {
             x1: gradientCoordinates.x1,
             x2: gradientCoordinates.x2,
             y1: gradientCoordinates.y1,
             y2: gradientCoordinates.y2,
           }}
-          transition={{
+          transition={isScrollBased ? undefined : {
             delay,
             duration,
             ease: [0.16, 1, 0.3, 1], // https://easings.net/#easeOutExpo

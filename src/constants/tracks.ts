@@ -20,7 +20,7 @@ export const tracksData = [
     label: "Track C",
     title: "Global Online Submission Route",
     description:
-      "Built for participants who cannot travel to an in-person event: BITS Pilani Dubai, nearby UAE institutes, and teams from anywhere in the world. Problem statements announced on the website.",
+      "Built for participants from anywhere in the world. Problem statements announced on the website. They can submit the solution in required format and selected teams will participate in the finals at BITS pilani Dubai.",
     pills: ["Register via HackerEarth / Unstop"],
   },
 ];
@@ -51,7 +51,7 @@ export const tracksInfo = {
   "c": {
     label: "Track C",
     title: "Global Online Submission Route",
-    description: "Built for participants who cannot travel to an in-person event: BITS Pilani Dubai, nearby UAE institutes, and teams from anywhere in the world. Problem statements announced on the website.",
+    description: "Built for participants from anywhere in the world. Problem statements announced on the website. They can submit the solution in required format and selected teams will participate in the finals at BITS pilani Dubai.",
     details: [
       "Register easily via HackerEarth or Unstop.",
       "Open to teams globally, allowing a wider reach for the innovation challenge.",

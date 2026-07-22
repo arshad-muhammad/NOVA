@@ -51,7 +51,7 @@ export default function About() {
             playsInline
             preload="auto"
             className="w-full h-full object-cover object-center opacity-60"
-            src="/videos/about-scrub.mp4"
+            src="/videos/about_out.mp4"
           />
         </div>
 

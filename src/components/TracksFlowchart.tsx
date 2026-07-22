@@ -4,6 +4,7 @@ import { forwardRef, useRef, type ReactNode } from "react"
 import { cn } from "../lib/utils"
 import { AnimatedBeam } from "./magicui/animated-beam"
 import { MapPin, Globe, Trophy, Users, MonitorPlay } from "lucide-react"
+import { useTransform, MotionValue, useMotionValue } from "framer-motion"
 
 const IconNode = forwardRef<
   HTMLDivElement,
@@ -29,10 +30,14 @@ const IconNode = forwardRef<
 })
 IconNode.displayName = "IconNode"
 
+IconNode.displayName = "IconNode"
+
 export function TracksFlowchart({
   className,
+  progress,
 }: {
   className?: string
+  progress?: MotionValue<number>
 }) {
   const containerRef = useRef<HTMLDivElement>(null)
   
@@ -44,6 +49,14 @@ export function TracksFlowchart({
   const onlineRef = useRef<HTMLDivElement>(null)
   
   const finaleRef = useRef<HTMLDivElement>(null)
+
+  // ALWAYS call hooks unconditionally to satisfy React's Rules of Hooks
+  const fallbackProgress = useMotionValue(0)
+  const pVal = progress !== undefined ? progress : fallbackProgress
+
+  // Split the progress into two stages for sequential beam lighting
+  const stage1Progress = useTransform(pVal, [0, 0.4], [0, 1])
+  const stage2Progress = useTransform(pVal, [0.4, 0.8], [0, 1])
 
   return (
     <div
@@ -60,16 +73,16 @@ export function TracksFlowchart({
             <IconNode 
               ref={trackARef} 
               title="Track A" 
-              subtitle="IIT Hacks"
-              icon={<MapPin className="size-4 md:size-5 text-white/80" />}
+              subtitle="Hackathon at IIT's"
+              icon={<span className="font-serif text-lg md:text-xl text-white/90">A</span>}
             />
           </div>
           <div className="flex-1 flex justify-center">
             <IconNode 
               ref={trackBRef} 
               title="Track B" 
-              subtitle="Colleges"
-              icon={<Users className="size-4 md:size-5 text-white/80" />}
+              subtitle="Hackathon at other collages"
+              icon={<span className="font-serif text-lg md:text-xl text-white/90">B</span>}
             />
           </div>
           <div className="flex-1 flex justify-center">
@@ -77,7 +90,7 @@ export function TracksFlowchart({
               ref={trackCRef} 
               title="Track C" 
               subtitle="Online"
-              icon={<Globe className="size-4 md:size-5 text-white/80" />}
+              icon={<span className="font-serif text-lg md:text-xl text-white/90">C</span>}
             />
           </div>
         </div>
@@ -110,13 +123,14 @@ export function TracksFlowchart({
         </div>
       </div>
 
-      {/* Beams */}
-      <AnimatedBeam containerRef={containerRef} orientation="vertical" fromRef={trackARef} toRef={indiaRef} pathColor="rgba(255,255,255,0.15)" pathOpacity={1} gradientStartColor="rgba(255,255,255,0)" gradientStopColor="rgba(255,255,255,0.8)" />
-      <AnimatedBeam containerRef={containerRef} orientation="vertical" fromRef={trackBRef} toRef={indiaRef} pathColor="rgba(255,255,255,0.15)" pathOpacity={1} gradientStartColor="rgba(255,255,255,0)" gradientStopColor="rgba(255,255,255,0.8)" />
-      <AnimatedBeam containerRef={containerRef} orientation="vertical" fromRef={trackCRef} toRef={onlineRef} pathColor="rgba(255,255,255,0.15)" pathOpacity={1} gradientStartColor="rgba(255,255,255,0)" gradientStopColor="rgba(255,255,255,0.8)" />
+      {/* Beams Stage 1 */}
+      <AnimatedBeam progress={progress ? stage1Progress : undefined} containerRef={containerRef} orientation="vertical" fromRef={trackARef} toRef={indiaRef} pathColor="rgba(255,255,255,0.15)" pathOpacity={1} gradientStartColor="rgba(255,255,255,0)" gradientStopColor="rgba(255,255,255,0.8)" />
+      <AnimatedBeam progress={progress ? stage1Progress : undefined} containerRef={containerRef} orientation="vertical" fromRef={trackBRef} toRef={indiaRef} pathColor="rgba(255,255,255,0.15)" pathOpacity={1} gradientStartColor="rgba(255,255,255,0)" gradientStopColor="rgba(255,255,255,0.8)" />
+      <AnimatedBeam progress={progress ? stage1Progress : undefined} containerRef={containerRef} orientation="vertical" fromRef={trackCRef} toRef={onlineRef} pathColor="rgba(255,255,255,0.15)" pathOpacity={1} gradientStartColor="rgba(255,255,255,0)" gradientStopColor="rgba(255,255,255,0.8)" />
 
-      <AnimatedBeam containerRef={containerRef} orientation="vertical" fromRef={indiaRef} toRef={finaleRef} pathColor="rgba(255,255,255,0.15)" pathOpacity={1} gradientStartColor="rgba(255,255,255,0)" gradientStopColor="rgba(255,255,255,0.8)" />
-      <AnimatedBeam containerRef={containerRef} orientation="vertical" fromRef={onlineRef} toRef={finaleRef} pathColor="rgba(255,255,255,0.15)" pathOpacity={1} gradientStartColor="rgba(255,255,255,0)" gradientStopColor="rgba(255,255,255,0.8)" />
+      {/* Beams Stage 2 */}
+      <AnimatedBeam progress={progress ? stage2Progress : undefined} containerRef={containerRef} orientation="vertical" fromRef={indiaRef} toRef={finaleRef} pathColor="rgba(255,255,255,0.15)" pathOpacity={1} gradientStartColor="rgba(255,255,255,0)" gradientStopColor="rgba(255,255,255,0.8)" />
+      <AnimatedBeam progress={progress ? stage2Progress : undefined} containerRef={containerRef} orientation="vertical" fromRef={onlineRef} toRef={finaleRef} pathColor="rgba(255,255,255,0.15)" pathOpacity={1} gradientStartColor="rgba(255,255,255,0)" gradientStopColor="rgba(255,255,255,0.8)" />
     </div>
   )
 }

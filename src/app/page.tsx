@@ -4,6 +4,7 @@ import Timeline from "../components/Timeline";
 import Hero from "../components/Hero";
 import About from "../components/About";
 import Tracks from "../components/Tracks";
+import Qualification from "../components/Qualification";
 import GoogleGeminiEffectDemo from "../components/google-gemini-effect-demo";
 import Footer from "../components/Footer";
 
@@ -20,7 +21,10 @@ export default function App() {
       {/* SECTION 3: TRACKS */}
       <Tracks />
 
-      {/* SECTION 4: GEMINI EFFECT */}
+      {/* SECTION 4: QUALIFICATION */}
+      <Qualification />
+
+      {/* SECTION 5: GEMINI EFFECT */}
       <GoogleGeminiEffectDemo />
 
       {/* SECTION: TIMELINE */}

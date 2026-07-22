@@ -16,7 +16,13 @@ export default function Tracks() {
     offset: ["start start", "end end"]
   });
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 70,
+    damping: 20,
+    restDelta: 0.001
+  });
+
+  useMotionValueEvent(smoothProgress, "change", (latest) => {
     if (videoRef.current && !isNaN(videoRef.current.duration)) {
       videoRef.current.currentTime = latest * videoRef.current.duration;
     }
@@ -32,14 +38,14 @@ export default function Tracks() {
     <section
       id="tracks"
       ref={containerRef}
-      className="relative w-full bg-[#010101] h-[300vh]"
+      className="relative w-full bg-[#010101] xl:h-[300vh]"
     >
-      <div className="sticky top-0 w-full min-h-[100dvh] xl:h-[100dvh] py-12 xl:py-4 flex flex-col items-center justify-center overflow-hidden bg-[#010101]">
+      <div className="xl:sticky xl:top-0 w-full min-h-[100dvh] pt-32 xl:pt-30 pb-12 flex flex-col items-center justify-start overflow-hidden bg-[#010101]">
         {/* ── Background Video ──────────────────────────────── */}
         <div className="absolute inset-0 z-0 opacity-40 mix-blend-screen">
           <video
             ref={videoRef}
-            src="/videos/track_scroll.mp4"
+            src="https://res.cloudinary.com/dkqm6vhzy/video/upload/v1784716488/track_out_n93rcu.mp4"
             className="w-full h-full object-cover"
             playsInline
             muted
@@ -75,11 +81,11 @@ export default function Tracks() {
           CENTERED SECTION HEADING
       ════════════════════════════════════════════ */}
       <div className="relative z-10 w-full text-center mb-6 xl:mb-8 mt-4 xl:mt-0">
-        <h2 className="font-garamond text-3xl sm:text-5xl md:text-6xl font-normal pb-1 text-white drop-shadow-xl">
+        <p className="font-garamond text-4xl sm:text-6xl md:text-7xl font-normal pb-2 text-center text-white">
           Hackathon Tracks
-        </h2>
-        <p className="font-geist font-light text-[9px] md:text-[10px] tracking-[0.3em] text-white/70 uppercase max-w-lg mx-auto">
-          ✦ Choose your path to the Grand Finale ✦
+        </p>
+        <p className="font-geist font-light text-base sm:text-lg md:text-xl tracking-wide text-center text-white/70 mt-2 max-w-lg mx-auto">
+          Choose your path to the Grand Finale
         </p>
       </div>
 
@@ -106,7 +112,7 @@ export default function Tracks() {
             RIGHT PANEL  –  Flowchart
         ════════════════════════════════════════════ */}
         <div className="w-full xl:w-[55%] flex items-center justify-center min-h-[400px] xl:min-h-[450px]">
-          <TracksFlowchart />
+          <TracksFlowchart progress={smoothProgress} />
         </div>
 
       </div>
@@ -128,10 +134,10 @@ function TrackCard({ data, className }: { data: any; className?: string }) {
 
         <div className="flex justify-between items-start mb-2 relative z-10">
           <div>
-            <span className="block font-mono text-[9px] md:text-[10px] tracking-[0.28em] text-white/30 uppercase mb-1.5 transition-colors duration-500 group-hover:text-white/60">
+            <span className="block font-mono text-[9px] md:text-[10px] font-bold tracking-[0.28em] text-white uppercase mb-1.5 transition-colors duration-500 group-hover:text-white">
               {data.label}
             </span>
-            <h3 className="font-serif font-bold text-white text-base lg:text-lg drop-shadow-md">
+            <h3 className="font-serif text-2xl text-white mb-2 font-normal tracking-wide text-left">
               {data.title}
             </h3>
           </div>
@@ -145,27 +151,14 @@ function TrackCard({ data, className }: { data: any; className?: string }) {
         </div>
         
         <div 
-          className="w-8 h-[1px] bg-white/20 mb-2 relative z-10 transition-all duration-500 group-hover:w-16 group-hover:bg-white/40 shadow-sm" 
+          className="w-8 h-[1px] bg-white/20 mb-3 relative z-10 transition-all duration-500 group-hover:w-16 group-hover:bg-white/40 shadow-sm" 
         />
         
         <p 
-          className="text-stone-400 text-[11px] leading-relaxed mb-3 flex-grow relative z-10 transition-colors duration-500 group-hover:text-stone-300"
+          className="text-white/70 font-sans text-sm mb-2 leading-relaxed text-left flex-grow relative z-10 transition-colors duration-500 group-hover:text-white"
         >
           {data.description}
         </p>
-        
-        <div 
-          className="flex flex-col gap-1.5 mt-auto relative z-10"
-        >
-          {data.pills.map((pill: string, j: number) => (
-            <div
-              key={j}
-              className="bg-white/[0.04] border border-white/[0.08] rounded-full px-3 py-1.5 text-stone-300 text-[9px] lg:text-[10px] leading-snug transition-all duration-500 group-hover:border-white/20 group-hover:bg-white/[0.08] shadow-[0_4px_10px_rgba(0,0,0,0.1)] group-hover:shadow-[0_10px_20px_rgba(255,255,255,0.05)]"
-            >
-              {pill}
-            </div>
-          ))}
-        </div>
       </div>
     </Link>
   );
