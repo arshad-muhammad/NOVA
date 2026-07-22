@@ -21,7 +21,7 @@ export default function Navbar() {
   const navItems = [
     { name: "Home", link: isHome ? "#discover" : "/#discover" },
     { name: "About", link: isHome ? "#experience" : "/#experience" },
-    { name: "Timeline", link: isHome ? "#journey" : "/#journey" },
+    { name: "Timeline", link: isHome ? "#timeline" : "/#timeline" },
     { name: "Tracks", link: isHome ? "#tracks" : "/#tracks" },
     { name: "Sponsors", link: isHome ? "#sponsors" : "/#sponsors" },
     { name: "Team", link: "/team" },
@@ -48,7 +48,7 @@ export default function Navbar() {
           />
         )}
       </AnimatePresence>
-      <AceternityNavbar className="top-4 relative z-10">
+      <AceternityNavbar className="top-6 relative z-10">
         {/* Desktop Navigation */}
         <NavBody>
           <NavbarLogo />
