@@ -21,7 +21,7 @@ export default function Navbar() {
   const navItems = [
     { name: "Home", link: isHome ? "#discover" : "/#discover" },
     { name: "About", link: isHome ? "#experience" : "/#experience" },
-    { name: "Timeline", link: isHome ? "#timeline" : "/#timeline" },
+    { name: "Timeline", link: isHome ? "#journey" : "/#journey" },
     { name: "Tracks", link: isHome ? "#tracks" : "/#tracks" },
     { name: "Sponsors", link: isHome ? "#sponsors" : "/#sponsors" },
     { name: "Team", link: "/team" },
@@ -61,7 +61,7 @@ export default function Navbar() {
 
         {/* Mobile Navigation */}
         <MobileNav>
-          <MobileNavHeader className="px-4">
+          <MobileNavHeader>
             <NavbarLogo />
             <MobileNavToggle
               isOpen={isMobileMenuOpen}

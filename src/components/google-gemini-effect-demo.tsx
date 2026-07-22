@@ -18,7 +18,7 @@ export default function GoogleGeminiEffectDemo() {
 
   return (
     <div
-      className="relative w-full h-[250vh] bg-[#010101] z-20"
+      className="relative w-full h-[150vh] md:h-[250vh] bg-[#010101] z-20"
       ref={ref}
     >
       <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">

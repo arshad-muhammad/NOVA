@@ -20,7 +20,7 @@ export const GoogleGeminiEffect = ({
   className?: string;
 }) => {
   return (
-    <div className={cn("w-full h-full flex flex-col items-center justify-start pt-20 sm:pt-24 md:pt-28 relative px-0", className)}>
+    <div className={cn("w-full h-full flex flex-col items-center justify-start pt-32 sm:pt-24 md:pt-28 relative px-0", className)}>
       {/* Header Text */}
       <div className="z-30 text-center flex flex-col items-center mb-1 sm:mb-2 px-4">
         <p className="font-garamond text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal pb-1 text-center text-white drop-shadow-2xl">
@@ -147,32 +147,11 @@ export const GoogleGeminiEffect = ({
             transition={transition}
           />
 
-          {/* Gaussian blur background glow paths */}
-          <path
-            d="M0 663C145.5 663 191 666.265 269 647C326.5 630 339.5 621 397.5 566C439 531.5 455 529.5 490 523C509.664 519.348 521 503.736 538 504.236C553.591 504.236 562.429 514.739 584.66 522.749C592.042 525.408 600.2 526.237 607.356 523.019C624.755 515.195 641.446 496.324 657 496.735C673.408 496.735 693.545 519.572 712.903 526.769C718.727 528.934 725.184 528.395 730.902 525.965 M1440 662.5C1328.5 662.5 1206 670 1140 629C1082.5 594.5 1082.5 573.359 1034 549C1007.42 534.118 996.012 530.611 972.199 524.954C963.095 522.792 954.234 519.76 945.817 515.673C935.293 510.562 922.677 505.171 903.5 503.736C889.748 502.706 875.952 513.049 862.827 520.069C850.214 526.815 835.13 525.171 822.469 518.515C804.103 508.859 794.831 496.47 782 496.735C764.085 497.106 751.726 517.115 730.902 525.965"
-            stroke="#A841F7"
-            strokeWidth="3"
-            fill="none"
-            filter="url(#blurMe)"
-          />
-          <path
-            d="M0 587.5C147 587.5 277 587.5 310 573.5C348 563 392.5 543.5 408 535C434 523.5 426 526.235 479 515.235C494 512.729 523 510.435 534.5 512.735C554.5 516.735 555.5 523.235 576 523.735C592 523.735 616 496.735 633 497.235C648.671 497.235 661.31 515.052 684.774 524.942C692.004 527.989 700.2 528.738 707.349 525.505 M1440 588C1279 587 1257.5 589.5 1180.5 579.235C1116.5 570.704 1102.24 556.627 1056.5 537C1037.5 530.797 1020.91 520.686 982.951 520.063C957.139 519.639 930.879 521.707 907.429 510.911C896.865 506.047 886.47 501.597 879.5 501.742C861.599 502.112 849.246 518.893 828.451 526.991C822.661 529.246 816.218 529.841 810.403 527.654C791.711 520.623 773.864 498.742 757.5 498.742C741.932 498.33 724.886 517.575 707.349 525.505"
-            stroke="#BB5CF9"
-            strokeWidth="3"
-            fill="none"
-            filter="url(#blurMe)"
-          />
-
-          <defs>
-            <filter id="blurMe">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="6" />
-            </filter>
-          </defs>
         </svg>
 
         {/* Logo Pill directly centered on the laser meeting point */}
-        <div className="absolute left-1/2 top-[58%] -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-auto">
-          <div className="bg-[#0a0a0a]/90 backdrop-blur-xl border border-white/20 rounded-full px-5 py-2.5 sm:px-8 sm:py-3.5 md:px-11 md:py-4.5 flex items-center justify-center gap-4 sm:gap-7 md:gap-9 shadow-[0_0_65px_rgba(168,65,247,0.55)]">
+        <div className="absolute left-1/2 top-[56.2%] -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-auto">
+          <div className="bg-[#0a0a0a]/90 backdrop-blur-xl border border-white/20 rounded-full px-5 py-2.5 sm:px-8 sm:py-3.5 md:px-11 md:py-4.5 flex items-center justify-center gap-4 sm:gap-7 md:gap-9">
             <img src="/SH_LOGO.PNG" alt="Sphere Hive" className="w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 object-contain scale-[1.7]" />
             <span className="text-white/40 font-geist text-xs sm:text-base md:text-lg font-light">x</span>
             <img src="/BITS_logo.jpeg" alt="Microsoft Club, BITS" className="w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 object-contain rounded-lg" />
