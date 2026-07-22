@@ -15,6 +15,7 @@ export default function Qualification() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imagesRef = useRef<HTMLImageElement[]>([]);
   const [preloaded, setPreloaded] = useState(false);
+  const lastFrameIndexRef = useRef<number | null>(null);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -23,8 +24,9 @@ export default function Qualification() {
 
   // Apply a spring for buttery smooth interpolation of video scrubbing and text animations
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 70,
-    damping: 20,
+    stiffness: 120,
+    damping: 24,
+    mass: 0.15,
     restDelta: 0.001
   });
 
@@ -39,6 +41,9 @@ export default function Qualification() {
       NUM_FRAMES - 1,
       Math.floor(progress * NUM_FRAMES)
     );
+
+    // Skip drawing if we already drew this exact frame
+    if (frameIndex === lastFrameIndexRef.current) return;
 
     const img = imagesRef.current[frameIndex];
     if (img && img.complete && img.naturalWidth > 0) {
@@ -65,28 +70,36 @@ export default function Qualification() {
 
       ctx.clearRect(0, 0, canvasWidth, canvasHeight);
       ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+      
+      lastFrameIndexRef.current = frameIndex;
     }
   };
 
-  // Preload all 80 frames on mount
+  // Preload and pre-decode all 80 frames on mount
   useEffect(() => {
     let loadedCount = 0;
     const loadedImages = qualifyFrames.map((url) => {
       const img = new Image();
       img.src = url;
-      img.onload = () => {
+
+      const handleLoad = () => {
         loadedCount++;
         if (loadedCount === NUM_FRAMES) {
           setPreloaded(true);
         }
       };
-      img.onerror = () => {
-        // Continue loading even if one frame fails
-        loadedCount++;
-        if (loadedCount === NUM_FRAMES) {
-          setPreloaded(true);
-        }
-      };
+
+      if (typeof img.decode === "function") {
+        img.decode()
+          .then(handleLoad)
+          .catch((err) => {
+            console.error("Failed to decode qualify frame:", url, err);
+            handleLoad();
+          });
+      } else {
+        img.onload = handleLoad;
+        img.onerror = handleLoad;
+      }
       return img;
     });
 
@@ -105,6 +118,9 @@ export default function Qualification() {
       if (!canvas) return;
       canvas.width = canvas.clientWidth * (typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1);
       canvas.height = canvas.clientHeight * (typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1);
+      
+      // Force redraw on resize
+      lastFrameIndexRef.current = null;
       renderFrame(smoothProgress.get());
     };
 

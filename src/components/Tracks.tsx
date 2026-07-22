@@ -3,13 +3,19 @@
 import Link from "next/link";
 import { TracksFlowchart } from "./TracksFlowchart";
 import { tracksData } from "@/src/constants/tracks";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { motion, useMotionValue, useSpring, useTransform, useScroll, useMotionValueEvent } from "framer-motion";
+import { tracksFrames } from "@/src/constants/tracksFrames";
+
+const NUM_FRAMES = 80;
+const FIRST_FRAME_URL = tracksFrames[0];
 
 export default function Tracks() {
   const containerRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [videoDuration, setVideoDuration] = useState(7.8);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const imagesRef = useRef<HTMLImageElement[]>([]);
+  const [preloaded, setPreloaded] = useState(false);
+  const lastFrameIndexRef = useRef<number | null>(null);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -17,22 +23,116 @@ export default function Tracks() {
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 70,
-    damping: 20,
+    stiffness: 120,
+    damping: 24,
+    mass: 0.15,
     restDelta: 0.001
   });
 
-  useMotionValueEvent(smoothProgress, "change", (latest) => {
-    if (videoRef.current && !isNaN(videoRef.current.duration)) {
-      videoRef.current.currentTime = latest * videoRef.current.duration;
-    }
-  });
+  const renderFrame = (progress: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-  const handleLoadedMetadata = () => {
-    if (videoRef.current) {
-      setVideoDuration(videoRef.current.duration);
+    const frameIndex = Math.min(
+      NUM_FRAMES - 1,
+      Math.floor(progress * NUM_FRAMES)
+    );
+
+    // Skip drawing if we already drew this exact frame
+    if (frameIndex === lastFrameIndexRef.current) return;
+
+    const img = imagesRef.current[frameIndex];
+    if (img && img.complete && img.naturalWidth > 0) {
+      const canvasWidth = canvas.width;
+      const canvasHeight = canvas.height;
+      const imgWidth = img.naturalWidth;
+      const imgHeight = img.naturalHeight;
+
+      const imgRatio = imgWidth / imgHeight;
+      const canvasRatio = canvasWidth / canvasHeight;
+
+      let drawWidth = canvasWidth;
+      let drawHeight = canvasHeight;
+      let offsetX = 0;
+      let offsetY = 0;
+
+      if (imgRatio > canvasRatio) {
+        drawWidth = canvasHeight * imgRatio;
+        offsetX = (canvasWidth - drawWidth) / 2;
+      } else {
+        drawHeight = canvasWidth / imgRatio;
+        offsetY = (canvasHeight - drawHeight) / 2;
+      }
+
+      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+      ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+      
+      lastFrameIndexRef.current = frameIndex;
     }
   };
+
+  // Preload and pre-decode all 80 frames on mount
+  useEffect(() => {
+    let loadedCount = 0;
+    const loadedImages = tracksFrames.map((url) => {
+      const img = new Image();
+      img.src = url;
+
+      const handleLoad = () => {
+        loadedCount++;
+        if (loadedCount === NUM_FRAMES) {
+          setPreloaded(true);
+        }
+      };
+
+      if (typeof img.decode === "function") {
+        img.decode()
+          .then(handleLoad)
+          .catch((err) => {
+            console.error("Failed to decode tracks frame:", url, err);
+            handleLoad();
+          });
+      } else {
+        img.onload = handleLoad;
+        img.onerror = handleLoad;
+      }
+      return img;
+    });
+
+    imagesRef.current = loadedImages;
+  }, []);
+
+  // Listen to smoothProgress changes and render corresponding canvas frames
+  useMotionValueEvent(smoothProgress, "change", (latest) => {
+    renderFrame(latest);
+  });
+
+  // Handle canvas sizing and initial rendering
+  useEffect(() => {
+    const handleResize = () => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      canvas.width = canvas.clientWidth * (typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1);
+      canvas.height = canvas.clientHeight * (typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1);
+      
+      // Force redraw on resize
+      lastFrameIndexRef.current = null;
+      renderFrame(smoothProgress.get());
+    };
+
+    if (typeof window !== "undefined") {
+      window.addEventListener("resize", handleResize);
+    }
+    handleResize();
+
+    return () => {
+      if (typeof window !== "undefined") {
+        window.removeEventListener("resize", handleResize);
+      }
+    };
+  }, [preloaded]);
 
   return (
     <section
@@ -41,16 +141,20 @@ export default function Tracks() {
       className="relative w-full bg-[#010101] xl:h-[300vh]"
     >
       <div className="xl:sticky xl:top-0 w-full min-h-[100dvh] pt-24 xl:pt-28 pb-8 flex flex-col items-center justify-start overflow-hidden bg-[#010101]">
-        {/* ── Background Video ──────────────────────────────── */}
-        <div className="absolute inset-0 z-0 opacity-40 mix-blend-screen">
-          <video
-            ref={videoRef}
-            src="https://res.cloudinary.com/dkqm6vhzy/video/upload/v1784716488/track_out_n93rcu.mp4"
-            className="w-full h-full object-cover"
-            playsInline
-            muted
-            preload="auto"
-            onLoadedMetadata={handleLoadedMetadata}
+        {/* ── Background Canvas ──────────────────────────────── */}
+        <div className="absolute inset-0 z-0 opacity-40 mix-blend-screen bg-black pointer-events-none">
+          {!preloaded && (
+            <img
+              src={FIRST_FRAME_URL}
+              className="w-full h-full object-cover"
+              alt="Loading backdrop..."
+            />
+          )}
+          <canvas
+            ref={canvasRef}
+            className={`w-full h-full object-cover transition-opacity duration-300 ${
+              preloaded ? "opacity-100" : "opacity-0"
+            }`}
           />
         </div>
 

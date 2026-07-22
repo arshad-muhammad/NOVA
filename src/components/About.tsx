@@ -1,61 +1,137 @@
 "use client";
 
-import { motion, useScroll, useTransform, useMotionValueEvent } from "motion/react";
-import { useRef, useEffect } from "react";
+import { motion, useScroll, useTransform, useMotionValueEvent, useSpring } from "motion/react";
+import { useRef, useEffect, useState } from "react";
 import StaggeredFade from "./StaggeredFade";
+import { aboutFrames } from "@/src/constants/aboutFrames";
+
+const NUM_FRAMES = 80;
+const FIRST_FRAME_URL = aboutFrames[0];
 
 export default function About() {
   const containerRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const targetTimeRef = useRef(0);
-  const isSeekingRef = useRef(false);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const imagesRef = useRef<HTMLImageElement[]>([]);
+  const [preloaded, setPreloaded] = useState(false);
+  const lastFrameIndexRef = useRef<number | null>(null);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"]
   });
 
-  // Smooth video scrubbing tied to scroll progress without blocking main thread
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (videoRef.current && videoRef.current.duration) {
-      targetTimeRef.current = latest * videoRef.current.duration;
-    }
+  // Add a spring for extra smooth scroll interpolation
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+    mass: 0.15,
+    restDelta: 0.001
   });
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
+  const renderFrame = (progress: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-    video.pause();
+    const frameIndex = Math.min(
+      NUM_FRAMES - 1,
+      Math.floor(progress * NUM_FRAMES)
+    );
 
-    let animId: number;
+    // Skip drawing if we already drew this exact frame
+    if (frameIndex === lastFrameIndexRef.current) return;
 
-    const onSeeking = () => { isSeekingRef.current = true; };
-    const onSeeked = () => { isSeekingRef.current = false; };
+    const img = imagesRef.current[frameIndex];
+    if (img && img.complete && img.naturalWidth > 0) {
+      const canvasWidth = canvas.width;
+      const canvasHeight = canvas.height;
+      const imgWidth = img.naturalWidth;
+      const imgHeight = img.naturalHeight;
 
-    video.addEventListener("seeking", onSeeking);
-    video.addEventListener("seeked", onSeeked);
+      const imgRatio = imgWidth / imgHeight;
+      const canvasRatio = canvasWidth / canvasHeight;
 
-    const tick = () => {
-      if (video && video.duration && video.readyState >= 2) {
-        const target = targetTimeRef.current;
-        const diff = target - video.currentTime;
-        // Only trigger currentTime update if frame difference is noticeable and decoder is ready
-        if (Math.abs(diff) > 0.03 && !isSeekingRef.current) {
-          video.currentTime = target;
-        }
+      let drawWidth = canvasWidth;
+      let drawHeight = canvasHeight;
+      let offsetX = 0;
+      let offsetY = 0;
+
+      if (imgRatio > canvasRatio) {
+        drawWidth = canvasHeight * imgRatio;
+        offsetX = (canvasWidth - drawWidth) / 2;
+      } else {
+        drawHeight = canvasWidth / imgRatio;
+        offsetY = (canvasHeight - drawHeight) / 2;
       }
-      animId = requestAnimationFrame(tick);
+
+      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+      ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+      
+      lastFrameIndexRef.current = frameIndex;
+    }
+  };
+
+  // Preload and pre-decode all 80 frames on mount
+  useEffect(() => {
+    let loadedCount = 0;
+    const loadedImages = aboutFrames.map((url) => {
+      const img = new Image();
+      img.src = url;
+
+      const handleLoad = () => {
+        loadedCount++;
+        if (loadedCount === NUM_FRAMES) {
+          setPreloaded(true);
+        }
+      };
+
+      if (typeof img.decode === "function") {
+        img.decode()
+          .then(handleLoad)
+          .catch((err) => {
+            console.error("Failed to decode about frame:", url, err);
+            handleLoad();
+          });
+      } else {
+        img.onload = handleLoad;
+        img.onerror = handleLoad;
+      }
+      return img;
+    });
+
+    imagesRef.current = loadedImages;
+  }, []);
+
+  // Listen to smoothProgress changes and render corresponding canvas frames
+  useMotionValueEvent(smoothProgress, "change", (latest) => {
+    renderFrame(latest);
+  });
+
+  // Handle canvas sizing and initial rendering
+  useEffect(() => {
+    const handleResize = () => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      canvas.width = canvas.clientWidth * (typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1);
+      canvas.height = canvas.clientHeight * (typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1);
+      
+      // Force redraw on resize
+      lastFrameIndexRef.current = null;
+      renderFrame(smoothProgress.get());
     };
 
-    animId = requestAnimationFrame(tick);
+    if (typeof window !== "undefined") {
+      window.addEventListener("resize", handleResize);
+    }
+    handleResize();
 
     return () => {
-      cancelAnimationFrame(animId);
-      video.removeEventListener("seeking", onSeeking);
-      video.removeEventListener("seeked", onSeeked);
+      if (typeof window !== "undefined") {
+        window.removeEventListener("resize", handleResize);
+      }
     };
-  }, []);
+  }, [preloaded]);
 
   // SECTION 1: Original Content fades out from 0 to 0.28
   const section1Opacity = useTransform(scrollYProgress, [0, 0.18, 0.28], [1, 1, 0]);
@@ -95,15 +171,20 @@ export default function About() {
         className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center transform-gpu will-change-transform origin-center"
       >
         
-        {/* Scrubbing background video */}
-        <div className="absolute inset-0 w-full h-full overflow-hidden z-0 pointer-events-none">
-          <video
-            ref={videoRef}
-            muted
-            playsInline
-            preload="auto"
-            className="w-full h-full object-cover object-center opacity-50 transition-opacity duration-500"
-            src="https://res.cloudinary.com/dlxuxd0zc/video/upload/f_auto,q_auto/nova/about-scrub.mp4"
+        {/* Scrubbing background canvas */}
+        <div className="absolute inset-0 w-full h-full overflow-hidden z-0 pointer-events-none bg-black">
+          {!preloaded && (
+            <img
+              src={FIRST_FRAME_URL}
+              className="w-full h-full object-cover object-center opacity-50"
+              alt="Loading backdrop..."
+            />
+          )}
+          <canvas
+            ref={canvasRef}
+            className={`w-full h-full object-cover object-center opacity-50 transition-opacity duration-300 ${
+              preloaded ? "opacity-100" : "opacity-0"
+            }`}
           />
         </div>
 

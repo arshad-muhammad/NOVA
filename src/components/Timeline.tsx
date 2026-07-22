@@ -1,10 +1,14 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useMotionValueEvent } from "motion/react";
+import { useState, useEffect, useRef } from "react";
+import { motion, useScroll, useMotionValueEvent, useSpring } from "motion/react";
 import { Calendar } from "lucide-react";
 
 import { TimelineStep, timelineSteps } from "@/src/constants/timeline";
+import { timelineFrames } from "@/src/constants/timelineFrames";
+
+const NUM_FRAMES = 80;
+const FIRST_FRAME_URL = timelineFrames[0];
 
 const TimelineCard = ({ step }: { step: TimelineStep }) => (
   <div className="relative p-4 md:p-6 rounded-2xl liquid-glass shadow-2xl shadow-black/20 transition-all duration-500 backdrop-blur-md bg-black/40 border border-white/10">
@@ -29,7 +33,10 @@ const TimelineCard = ({ step }: { step: TimelineStep }) => (
 
 export default function Timeline() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const imagesRef = useRef<HTMLImageElement[]>([]);
+  const [preloaded, setPreloaded] = useState(false);
+  const lastFrameIndexRef = useRef<number | null>(null);
 
   // The scroll progress maps precisely to the drawn line tip hitting the center of the viewport
   const { scrollYProgress } = useScroll({
@@ -37,13 +44,117 @@ export default function Timeline() {
     offset: ["start center", "end center"]
   });
 
-  // Scrub the video based on scroll progress
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (videoRef.current && videoRef.current.readyState >= 2) {
-      const duration = videoRef.current.duration || 10;
-      videoRef.current.currentTime = latest * duration;
-    }
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+    mass: 0.15,
+    restDelta: 0.001
   });
+
+  const renderFrame = (progress: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const frameIndex = Math.min(
+      NUM_FRAMES - 1,
+      Math.floor(progress * NUM_FRAMES)
+    );
+
+    // Skip drawing if we already drew this exact frame
+    if (frameIndex === lastFrameIndexRef.current) return;
+
+    const img = imagesRef.current[frameIndex];
+    if (img && img.complete && img.naturalWidth > 0) {
+      const canvasWidth = canvas.width;
+      const canvasHeight = canvas.height;
+      const imgWidth = img.naturalWidth;
+      const imgHeight = img.naturalHeight;
+
+      const imgRatio = imgWidth / imgHeight;
+      const canvasRatio = canvasWidth / canvasHeight;
+
+      let drawWidth = canvasWidth;
+      let drawHeight = canvasHeight;
+      let offsetX = 0;
+      let offsetY = 0;
+
+      if (imgRatio > canvasRatio) {
+        drawWidth = canvasHeight * imgRatio;
+        offsetX = (canvasWidth - drawWidth) / 2;
+      } else {
+        drawHeight = canvasWidth / imgRatio;
+        offsetY = (canvasHeight - drawHeight) / 2;
+      }
+
+      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+      ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+      
+      lastFrameIndexRef.current = frameIndex;
+    }
+  };
+
+  // Preload and pre-decode all 80 frames on mount
+  useEffect(() => {
+    let loadedCount = 0;
+    const loadedImages = timelineFrames.map((url) => {
+      const img = new Image();
+      img.src = url;
+
+      const handleLoad = () => {
+        loadedCount++;
+        if (loadedCount === NUM_FRAMES) {
+          setPreloaded(true);
+        }
+      };
+
+      if (typeof img.decode === "function") {
+        img.decode()
+          .then(handleLoad)
+          .catch((err) => {
+            console.error("Failed to decode timeline frame:", url, err);
+            handleLoad();
+          });
+      } else {
+        img.onload = handleLoad;
+        img.onerror = handleLoad;
+      }
+      return img;
+    });
+
+    imagesRef.current = loadedImages;
+  }, []);
+
+  // Listen to smoothProgress changes and render corresponding canvas frames
+  useMotionValueEvent(smoothProgress, "change", (latest) => {
+    renderFrame(latest);
+  });
+
+  // Handle canvas sizing and initial rendering
+  useEffect(() => {
+    const handleResize = () => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      canvas.width = canvas.clientWidth * (typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1);
+      canvas.height = canvas.clientHeight * (typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1);
+      
+      // Force redraw on resize
+      lastFrameIndexRef.current = null;
+      renderFrame(smoothProgress.get());
+    };
+
+    if (typeof window !== "undefined") {
+      window.addEventListener("resize", handleResize);
+    }
+    handleResize();
+
+    return () => {
+      if (typeof window !== "undefined") {
+        window.removeEventListener("resize", handleResize);
+      }
+    };
+  }, [preloaded]);
 
   // SVG Path for Desktop
   const desktopPathString = `
@@ -89,14 +200,19 @@ export default function Timeline() {
     <section id="timeline" className="relative bg-[#010101] text-white min-h-screen pb-32">
       {/* Sticky Background Container */}
       <div className="absolute inset-0 z-0">
-        <div className="sticky top-0 h-screen w-full overflow-hidden">
-          <video
-            ref={videoRef}
-            src="https://res.cloudinary.com/dkqm6vhzy/video/upload/v1784716488/timeline_out_ytrz5n.mp4"
-            className="absolute top-0 left-0 w-full h-full object-cover opacity-30 mix-blend-screen"
-            muted
-            playsInline
-            preload="auto"
+        <div className="sticky top-0 h-screen w-full overflow-hidden bg-black">
+          {!preloaded && (
+            <img
+              src={FIRST_FRAME_URL}
+              className="absolute top-0 left-0 w-full h-full object-cover opacity-30 mix-blend-screen"
+              alt="Loading backdrop..."
+            />
+          )}
+          <canvas
+            ref={canvasRef}
+            className={`absolute top-0 left-0 w-full h-full object-cover opacity-30 mix-blend-screen transition-opacity duration-300 ${
+              preloaded ? "opacity-30" : "opacity-0"
+            }`}
           />
           {/* Top and bottom gradient fades */}
           <div className="absolute inset-0 bg-gradient-to-b from-[#010101] via-transparent to-[#010101]" />
