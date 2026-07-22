@@ -2,8 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { tracksInfo } from "@/src/constants/tracks";
 
-export default function TrackPage({ params }: { params: { id: string } }) {
-  const trackId = params.id.toLowerCase();
+export default async function TrackPage({ params }: { params: Promise<{ id: string }> }) {
+  const resolvedParams = await params;
+  const trackId = resolvedParams.id.toLowerCase();
   const track = tracksInfo[trackId as keyof typeof tracksInfo];
 
   if (!track) {

@@ -46,7 +46,7 @@ export const timelineSteps: TimelineStep[] = [
     number: "06",
     tag: "✦ FINALE",
     title: "Grand Finale Dubai",
-    time: "November 21, 2026",
+    time: "November 14 & 15, 2026",
     description: "The ultimate 24-hour innovation hackathon at BITS Pilani Dubai Campus. Present your fully functional solutions to global tech leaders.",
   },
 ];

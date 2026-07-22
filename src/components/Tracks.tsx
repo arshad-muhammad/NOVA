@@ -40,7 +40,7 @@ export default function Tracks() {
       ref={containerRef}
       className="relative w-full bg-[#010101] xl:h-[300vh]"
     >
-      <div className="xl:sticky xl:top-0 w-full min-h-[100dvh] pt-32 xl:pt-30 pb-12 flex flex-col items-center justify-start overflow-hidden bg-[#010101]">
+      <div className="xl:sticky xl:top-0 w-full min-h-[100dvh] pt-24 xl:pt-28 pb-8 flex flex-col items-center justify-start overflow-hidden bg-[#010101]">
         {/* ── Background Video ──────────────────────────────── */}
         <div className="absolute inset-0 z-0 opacity-40 mix-blend-screen">
           <video
@@ -80,11 +80,11 @@ export default function Tracks() {
       {/* ════════════════════════════════════════════
           CENTERED SECTION HEADING
       ════════════════════════════════════════════ */}
-      <div className="relative z-10 w-full text-center mb-6 xl:mb-8 mt-4 xl:mt-0">
-        <p className="font-garamond text-4xl sm:text-6xl md:text-7xl font-normal pb-2 text-center text-white">
+      <div className="relative z-10 w-full text-center mb-4 xl:mb-4 mt-4 xl:mt-0">
+        <p className="font-garamond text-4xl sm:text-5xl xl:text-5xl font-normal pb-1 text-center text-white">
           Hackathon Tracks
         </p>
-        <p className="font-geist font-light text-base sm:text-lg md:text-xl tracking-wide text-center text-white/70 mt-2 max-w-lg mx-auto">
+        <p className="font-geist font-light text-base sm:text-lg xl:text-base tracking-wide text-center text-white/70 mt-1 max-w-lg mx-auto">
           Choose your path to the Grand Finale
         </p>
       </div>
@@ -96,7 +96,7 @@ export default function Tracks() {
         ════════════════════════════════════════════ */}
         <div className="w-full xl:w-[45%] flex flex-col justify-center">
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 xl:gap-4">
             {/* Track A */}
             <TrackCard data={tracksData[0]} className="col-span-1" />
             
@@ -111,7 +111,7 @@ export default function Tracks() {
         {/* ════════════════════════════════════════════
             RIGHT PANEL  –  Flowchart
         ════════════════════════════════════════════ */}
-        <div className="w-full xl:w-[55%] flex items-center justify-center min-h-[400px] xl:min-h-[450px]">
+        <div className="w-full xl:w-[55%] flex items-center justify-center min-h-[300px] xl:min-h-[320px]">
           <TracksFlowchart progress={smoothProgress} />
         </div>
 
@@ -125,37 +125,37 @@ function TrackCard({ data, className }: { data: any; className?: string }) {
   return (
     <Link href={`/tracks/${data.letter.toLowerCase()}`} className={`block ${className}`}>
       <div
-        className="group relative h-full liquid-glass rounded-2xl p-4 lg:p-5 flex flex-col transition-all duration-500 cursor-pointer shadow-lg shadow-black/20 hover:shadow-2xl hover:-translate-y-1"
+        className="group relative h-full liquid-glass rounded-2xl p-3 lg:p-4 flex flex-col transition-all duration-500 cursor-pointer shadow-lg shadow-black/20 hover:shadow-2xl hover:-translate-y-1"
       >
         {/* Glossy sheen overlay on hover */}
         <div 
           className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.05] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl" 
         />
 
-        <div className="flex justify-between items-start mb-2 relative z-10">
+        <div className="flex justify-between items-start mb-1.5 relative z-10">
           <div>
-            <span className="block font-mono text-[9px] md:text-[10px] font-bold tracking-[0.28em] text-white uppercase mb-1.5 transition-colors duration-500 group-hover:text-white">
+            <span className="block font-mono text-[8px] md:text-[9px] font-bold tracking-[0.28em] text-white uppercase mb-1 transition-colors duration-500 group-hover:text-white">
               {data.label}
             </span>
-            <h3 className="font-serif text-2xl text-white mb-2 font-normal tracking-wide text-left">
+            <h3 className="font-serif text-lg xl:text-xl text-white mb-1 font-normal tracking-wide text-left">
               {data.title}
             </h3>
           </div>
           
           {/* Animated Arrow */}
-          <div className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center bg-white/[0.02] opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 group-hover:bg-white/[0.1] transition-all duration-500 ease-out shrink-0 ml-4 shadow-[0_0_20px_rgba(255,255,255,0.05)]">
-            <svg className="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="w-7 h-7 rounded-full border border-white/10 flex items-center justify-center bg-white/[0.02] opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 group-hover:bg-white/[0.1] transition-all duration-500 ease-out shrink-0 ml-4 shadow-[0_0_20px_rgba(255,255,255,0.05)]">
+            <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </div>
         </div>
         
         <div 
-          className="w-8 h-[1px] bg-white/20 mb-3 relative z-10 transition-all duration-500 group-hover:w-16 group-hover:bg-white/40 shadow-sm" 
+          className="w-8 h-[1px] bg-white/20 mb-2 relative z-10 transition-all duration-500 group-hover:w-12 group-hover:bg-white/40 shadow-sm" 
         />
         
         <p 
-          className="text-white/70 font-sans text-sm mb-2 leading-relaxed text-left flex-grow relative z-10 transition-colors duration-500 group-hover:text-white"
+          className="text-white/70 font-sans text-xs xl:text-[13px] mb-1 leading-relaxed text-left flex-grow relative z-10 transition-colors duration-500 group-hover:text-white"
         >
           {data.description}
         </p>

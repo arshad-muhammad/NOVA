@@ -66,7 +66,7 @@ export function TracksFlowchart({
       )}
       ref={containerRef}
     >
-      <div className="flex w-full flex-col items-stretch justify-between gap-6 md:gap-10 max-w-md mx-auto relative z-10">
+      <div className="flex w-full flex-col items-stretch justify-between gap-6 md:gap-8 xl:gap-5 max-w-md mx-auto relative z-10">
         {/* Row 1 */}
         <div className="flex flex-row justify-between gap-2">
           <div className="flex-1 flex justify-center">
