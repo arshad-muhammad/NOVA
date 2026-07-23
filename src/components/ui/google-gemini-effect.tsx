@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "../../lib/utils";
-import { motion, MotionValue } from "motion/react";
+import { motion, MotionValue, useTransform } from "motion/react";
 import React from "react";
 
 const transition = {
@@ -19,6 +19,25 @@ export const GoogleGeminiEffect = ({
   description?: string;
   className?: string;
 }) => {
+  // Derive the glow intensity perfectly synced with the final beam path
+  const glowOpacity = useTransform(pathLengths[4], [0.8, 1], [0, 1]);
+  
+  // Create a tight, intense illuminated LED strip border glow
+  const borderGlow = useTransform(
+    glowOpacity,
+    (opacity) => {
+      const o = Math.max(0, opacity);
+      return `
+        inset 0 0 0 1px rgba(255, 255, 255, ${o * 0.4}),
+        inset 0 0 16px 0px rgba(180, 255, 255, ${o * 0.4}),
+        0 0 0 1px rgba(255, 255, 255, ${o}),
+        0 0 14px 2px rgba(180, 255, 255, ${o * 0.85}),
+        0 0 45px 8px rgba(40, 200, 220, ${o * 0.55}),
+        0 0 90px 20px rgba(10, 100, 120, ${o * 0.3})
+      `;
+    }
+  );
+
   return (
     <div className={cn("w-full h-full flex flex-col items-center justify-start pt-32 sm:pt-24 md:pt-28 relative px-0", className)}>
       {/* Header Text */}
@@ -149,13 +168,28 @@ export const GoogleGeminiEffect = ({
 
         </svg>
 
+        {/* Volumetric ambient glow for cables and light scattering */}
+        <motion.div
+          className="absolute left-1/2 top-[56.2%] -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none rounded-full"
+          style={{
+            width: "400px",
+            height: "200px",
+            background: "radial-gradient(ellipse at center, rgba(140, 255, 255, 0.25) 0%, rgba(40, 200, 220, 0.1) 40%, rgba(0, 0, 0, 0) 70%)",
+            opacity: glowOpacity,
+            mixBlendMode: "screen",
+          }}
+        />
+
         {/* Logo Pill directly centered on the laser meeting point */}
         <div className="absolute left-1/2 top-[56.2%] -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-auto">
-          <div className="bg-[#0a0a0a]/90 backdrop-blur-xl border border-white/20 rounded-full px-5 py-2.5 sm:px-8 sm:py-3.5 md:px-11 md:py-4.5 flex items-center justify-center gap-4 sm:gap-7 md:gap-9">
+          <motion.div 
+            style={{ boxShadow: borderGlow }}
+            className="relative z-10 bg-[#0a0a0a] border border-white/20 rounded-full px-5 py-2.5 sm:px-8 sm:py-3.5 md:px-11 md:py-4.5 flex items-center justify-center gap-4 sm:gap-7 md:gap-9 transition-colors duration-200"
+          >
             <img src="/SH_LOGO.PNG" alt="Sphere Hive" className="w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 object-contain scale-[1.7]" />
             <span className="text-white/40 font-geist text-xs sm:text-base md:text-lg font-light">x</span>
             <img src="/BITS_logo.jpeg" alt="Microsoft Club, BITS" className="w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 object-contain rounded-lg" />
-          </div>
+          </motion.div>
         </div>
 
       </div>

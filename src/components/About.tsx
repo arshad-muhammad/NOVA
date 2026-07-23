@@ -141,22 +141,26 @@ export default function About() {
 
   // SECTION 2: Content fades in chunk by chunk and stays visible
   const section2PointerEvents = useTransform(scrollYProgress, (v) => v > 0.28 ? "auto" : "none");
-  const section2OverallOpacity = useTransform(scrollYProgress, [0.28, 0.38], [0, 1]);
+  const section2OverallOpacity = useTransform(scrollYProgress, [0.25, 0.28], [0, 1]); // Parent becomes fully opaque before children fade in
 
-  // Chunk animations for sequential fade in
-  const chunk1Opacity = useTransform(scrollYProgress, [0.28, 0.40], [0, 1]);
-  const chunk1Y = useTransform(scrollYProgress, [0.28, 0.40], [30, 0]);
+  const [section2Visible, setSection2Visible] = useState(false);
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (latest > 0.28 && !section2Visible) {
+      setSection2Visible(true);
+    } else if (latest <= 0.28 && section2Visible) {
+      setSection2Visible(false);
+    }
+  });
 
-  const chunk2Opacity = useTransform(scrollYProgress, [0.40, 0.52], [0, 1]);
-  const chunk2Y = useTransform(scrollYProgress, [0.40, 0.52], [30, 0]);
+  // Completely removed chunk-by-chunk fading and movement. 
+  // Text will now be fully solid and static as soon as Section 2 appears, ensuring perfect readability.
+  const chunkOpacity = 1;
+  const chunkY = 0;
 
-  const chunk3Opacity = useTransform(scrollYProgress, [0.52, 0.65], [0, 1]);
-  const chunk3Y = useTransform(scrollYProgress, [0.52, 0.65], [30, 0]);
-
-  // Card scale down transform near the end of About section (0.65 -> 1.0 of scrollYProgress)
-  const cardScale = useTransform(scrollYProgress, [0.65, 1.0], [1, 0.96]);
-  const cardY = useTransform(scrollYProgress, [0.65, 1.0], [0, -40]);
-  const cardOpacity = useTransform(scrollYProgress, [0.65, 1.0], [1, 0.88]);
+  // The card stays fully visible until the section scrolls out of view naturally
+  const cardScale = 1;
+  const cardY = 0;
+  const cardOpacity = 1;
 
   return (
     <section ref={containerRef} id="experience" className="relative w-full h-[220vh] bg-[#010101] z-10">
@@ -224,7 +228,9 @@ export default function About() {
             
             {/* NOVA Heading */}
             <motion.h3 
-              style={{ opacity: chunk1Opacity, y: chunk1Y }} 
+              initial={{ opacity: 0, y: 20 }}
+              animate={section2Visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="font-garamond text-5xl sm:text-7xl md:text-8xl text-white font-normal uppercase tracking-widest mb-2"
             >
               NOVA
@@ -232,7 +238,9 @@ export default function About() {
             
             {/* First Paragraph */}
             <motion.p 
-              style={{ opacity: chunk2Opacity, y: chunk2Y }} 
+              initial={{ opacity: 0, y: 20 }}
+              animate={section2Visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="text-white/80 font-geist font-light text-lg sm:text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed"
             >
               NOVA is a four-month international innovation program, running August to November 2026, jointly organized by KVGCE Sphere Hive and the Microsoft Club, BITS Pilani Dubai Campus.
@@ -240,11 +248,15 @@ export default function About() {
             
             {/* Second Paragraph */}
             <motion.div 
-              style={{ opacity: chunk3Opacity, y: chunk3Y }} 
+              initial={{ opacity: 0, y: 20 }}
+              animate={section2Visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-col items-center gap-2 pt-6 sm:pt-8"
             >
-              <span className="text-white/95 italic font-garamond text-3xl sm:text-4xl md:text-5xl">"It is not a single hackathon, it is a funnel"</span>
-              <span className="text-white/70 font-geist font-light text-base sm:text-lg md:text-xl tracking-wide max-w-2xl mx-auto">
+              <span className="text-white/95 italic font-garamond text-3xl sm:text-4xl md:text-5xl">
+                "It is not a single hackathon, it is a funnel"
+              </span>
+              <span className="text-white/70 font-geist font-light text-base sm:text-lg md:text-xl tracking-wide max-w-2xl mx-auto mt-2">
                 A wide online and multi-city qualifying journey that narrows down to one international finale in Dubai.
               </span>
             </motion.div>
