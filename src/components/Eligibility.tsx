@@ -1,15 +1,22 @@
 "use client";
 
-import { motion, useScroll, useTransform, useMotionTemplate, useSpring } from "framer-motion";
+import { motion, useScroll, useTransform, useMotionValueEvent, useSpring, AnimatePresence } from "framer-motion";
 import React, { useRef, useState, useEffect } from "react";
-import { AnimatePresence } from "framer-motion";
-import { useIsMobile } from "@/src/hooks/useIsMobile";
+import { eligibilityFrames } from "@/src/constants/eligibilityFrames";
+import StaggeredFade from "./StaggeredFade";
 
+const NUM_FRAMES = 80;
+const FIRST_FRAME_URL = eligibilityFrames[0];
 const WORDS = ["STUDENTS", "DEVELOPERS", "INNOVATORS", "CREATORS", "DESIGNERS", "EVERYONE"];
 
 export default function Eligibility() {
   const containerRef = useRef<HTMLElement>(null);
-  const isMobile = useIsMobile(768);
+  
+  // Canvas scrubbing states
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const imagesRef = useRef<HTMLImageElement[]>([]);
+  const [preloaded, setPreloaded] = useState(false);
+  const lastFrameIndexRef = useRef<number | null>(null);
 
   const [wordIndex, setWordIndex] = useState(0);
 
@@ -33,197 +40,264 @@ export default function Eligibility() {
     restDelta: 0.001,
   });
 
-  // Entrance portal wipe: circle clipPath grows from center
-  const portalRadius = useTransform(
-    smoothProgress,
-    [0.0, 0.28, 0.72, 0.95],
-    ["0%", "100%", "100%", "100%"]
-  );
-  const clipPath = useMotionTemplate`circle(${portalRadius} at 50% 50%)`;
+  // Render a specific frame on the canvas based on scroll progress
+  const renderFrame = (progress: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-  // Zoom effect: scales down as you enter, then zooms deep into the center as you exit
-  const bgScale = useTransform(
-    smoothProgress,
-    [0.0, 0.28, 0.72, 0.95],
-    [1.3, 1.0, 1.0, 3.8]
-  );
+    let normalizedProgress = Math.max(0, Math.min(1, progress));
+    const frameIndex = Math.min(NUM_FRAMES - 1, Math.floor(normalizedProgress * NUM_FRAMES));
 
-  // Fade out slightly during the exit zoom to blend with Timeline bg
-  const bgOpacity = useTransform(
-    smoothProgress,
-    [0.72, 0.92, 0.96],
-    [1, 1, 0]
-  );
+    if (frameIndex === lastFrameIndexRef.current) return;
 
-  // Staggered animations for text and cards
-  const headingOpacity = useTransform(smoothProgress, [0.22, 0.32, 0.72, 0.80], [0, 1, 1, 0]);
-  const headingY = useTransform(smoothProgress, [0.22, 0.32, 0.72, 0.80], [30, 0, 0, -30]);
+    const img = imagesRef.current[frameIndex];
+    if (img && img.complete && img.naturalWidth > 0) {
+      const canvasWidth = canvas.width;
+      const canvasHeight = canvas.height;
+      const imgWidth = img.naturalWidth;
+      const imgHeight = img.naturalHeight;
 
-  // Card animations: left side cards slide in from left, right side cards slide in from right
-  const card1Opacity = useTransform(smoothProgress, [0.30, 0.42, 0.72, 0.80], [0, 1, 1, 0]);
-  const card1X = useTransform(smoothProgress, [0.30, 0.42, 0.72, 0.80], [-40, 0, 0, -40]);
+      const imgRatio = imgWidth / imgHeight;
+      const canvasRatio = canvasWidth / canvasHeight;
 
-  const card2Opacity = useTransform(smoothProgress, [0.36, 0.48, 0.72, 0.80], [0, 1, 1, 0]);
-  const card2X = useTransform(smoothProgress, [0.36, 0.48, 0.72, 0.80], [-40, 0, 0, -40]);
+      let drawWidth = canvasWidth;
+      let drawHeight = canvasHeight;
+      let offsetX = 0;
+      let offsetY = 0;
 
-  const card3Opacity = useTransform(smoothProgress, [0.42, 0.54, 0.72, 0.80], [0, 1, 1, 0]);
-  const card3X = useTransform(smoothProgress, [0.42, 0.54, 0.72, 0.80], [40, 0, 0, 40]);
+      if (imgRatio > canvasRatio) {
+        drawWidth = canvasHeight * imgRatio;
+        offsetX = (canvasWidth - drawWidth) / 2;
+      } else {
+        drawHeight = canvasWidth / imgRatio;
+        offsetY = (canvasHeight - drawHeight) / 2;
+      }
 
-  const card4Opacity = useTransform(smoothProgress, [0.48, 0.60, 0.72, 0.80], [0, 1, 1, 0]);
-  const card4X = useTransform(smoothProgress, [0.48, 0.60, 0.72, 0.80], [40, 0, 0, 40]);
+      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+      ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+      
+      lastFrameIndexRef.current = frameIndex;
+    }
+  };
+
+  // Preload frames
+  useEffect(() => {
+    let loadedCount = 0;
+    const loadedImages = eligibilityFrames.map((url) => {
+      const img = new Image();
+      img.src = url;
+
+      const handleLoad = () => {
+        loadedCount++;
+        if (loadedCount === NUM_FRAMES) setPreloaded(true);
+      };
+
+      if (typeof img.decode === "function") {
+        img.decode().then(handleLoad).catch(() => handleLoad());
+      } else {
+        img.onload = handleLoad;
+        img.onerror = handleLoad;
+      }
+      return img;
+    });
+
+    imagesRef.current = loadedImages;
+  }, []);
+
+  useMotionValueEvent(smoothProgress, "change", (latest) => {
+    renderFrame(latest);
+  });
+
+  useEffect(() => {
+    const handleResize = () => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      canvas.width = canvas.clientWidth * (typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1);
+      canvas.height = canvas.clientHeight * (typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1);
+      lastFrameIndexRef.current = null;
+      renderFrame(smoothProgress.get());
+    };
+    if (typeof window !== "undefined") window.addEventListener("resize", handleResize);
+    handleResize();
+    return () => {
+      if (typeof window !== "undefined") window.removeEventListener("resize", handleResize);
+    };
+  }, [preloaded]);
+
+  // Smooth fade-in for the background
+  const bgOpacity = useTransform(smoothProgress, [0.0, 0.05, 0.90, 0.96], [0, 1, 1, 0]);
+
+  // Text Animations
+  // "Am I eligible..." appears early, stays while cave reveals, fades out just before frame 42 (0.52)
+  const amIEligibleOpacity = useTransform(smoothProgress, [0.0, 0.05, 0.45, 0.52], [0, 1, 1, 0]);
+
+  // "OPEN FOR..." starts appearing precisely at frame 42 (0.53)
+  const openForOpacity = useTransform(smoothProgress, [0.53, 0.58, 0.85, 0.92], [0, 1, 1, 0]);
+  const openForY = useTransform(smoothProgress, [0.53, 0.58, 0.85, 0.92], [30, 0, 0, -30]);
+
+  // Card animations sequentially slide in after OPEN FOR
+  const card1Opacity = useTransform(smoothProgress, [0.56, 0.61, 0.85, 0.92], [0, 1, 1, 0]);
+  const card1X = useTransform(smoothProgress, [0.56, 0.61, 0.85, 0.92], [-40, 0, 0, -40]);
+
+  const card2Opacity = useTransform(smoothProgress, [0.59, 0.64, 0.85, 0.92], [0, 1, 1, 0]);
+  const card2X = useTransform(smoothProgress, [0.59, 0.64, 0.85, 0.92], [-40, 0, 0, -40]);
+
+  const card3Opacity = useTransform(smoothProgress, [0.62, 0.67, 0.85, 0.92], [0, 1, 1, 0]);
+  const card3X = useTransform(smoothProgress, [0.62, 0.67, 0.85, 0.92], [40, 0, 0, 40]);
+
+  const card4Opacity = useTransform(smoothProgress, [0.65, 0.70, 0.85, 0.92], [0, 1, 1, 0]);
+  const card4X = useTransform(smoothProgress, [0.65, 0.70, 0.85, 0.92], [40, 0, 0, 40]);
 
   return (
     <section
       ref={containerRef}
       id="eligibility"
-      className="relative w-full h-[300vh] bg-[#010101] z-20"
+      className="relative w-full h-[350vh] bg-[#010101] z-20"
     >
-      {/* Sticky portal container */}
-      <motion.div
-        style={{ clipPath }}
-        className="sticky top-0 w-full h-screen overflow-hidden flex flex-col justify-between bg-black"
-      >
-        {/* Background Image Container */}
+      {/* Sticky container */}
+      <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col justify-between bg-black">
+        
+        {/* Scrubbing Video Background Container */}
         <motion.div
-          style={{ scale: bgScale, opacity: bgOpacity }}
+          style={{ opacity: bgOpacity }}
           className="absolute inset-0 z-0 select-none pointer-events-none"
         >
-          <img
-            src="/cave-bg.jpg"
-            alt="Cave Portal Background"
-            className="w-full h-full object-cover"
+          {!preloaded && (
+            <img
+              src={FIRST_FRAME_URL}
+              className="w-full h-full object-cover opacity-60"
+              alt="Loading backdrop..."
+            />
+          )}
+          <canvas
+            ref={canvasRef}
+            className="w-full h-full object-cover transition-opacity duration-300"
+            style={{ opacity: preloaded ? 0.6 : 0 }}
           />
           {/* Subtle dark overlays to blend the edges */}
-          <div className="absolute inset-0 bg-black/35" />
+          <div className="absolute inset-0 bg-black/40" />
           <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black to-transparent" />
+        </motion.div>
+
+        {/* Centered Static "Am I eligible?" Heading */}
+        <motion.div
+          style={{ opacity: amIEligibleOpacity }}
+          className="absolute inset-0 z-20 flex flex-col items-center justify-center pointer-events-none px-4 text-center"
+        >
+          <h2 className="font-garamond text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-normal text-white leading-[1.1] tracking-tight flex flex-col items-center uppercase drop-shadow-2xl gap-1">
+            <span className="whitespace-nowrap inline-block">
+              <StaggeredFade text="AM I CLEARED" />
+            </span>
+            <span className="whitespace-nowrap inline-block">
+              <StaggeredFade text="TO LAUNCH" className="text-white/95" delay={0.2} />
+            </span>
+          </h2>
         </motion.div>
 
         {/* Foreground Content Layout */}
         <div className="relative z-10 w-full h-full flex flex-col justify-between py-12 px-6 md:px-[8%] select-none">
           
-          {/* Top Row: Heading (pt pushes text down to completely clear the floating navbar header) */}
-          <motion.div
-            style={{ opacity: headingOpacity, y: headingY }}
-            className="w-full text-center pt-28 sm:pt-32 md:pt-36 lg:pt-40"
-          >
-            <span className="text-white/40 text-xs md:text-sm font-mono tracking-[0.35em] uppercase mb-2 block">
-              ELIGIBILITY DETAILS
-            </span>
-            <div className="flex flex-col items-center justify-center font-serif text-2xl sm:text-4xl md:text-5xl uppercase tracking-wider text-white">
-              <div className="flex items-center justify-center gap-3 md:gap-4 w-full">
-                <span>OPEN FOR</span>
-                <div className="h-[1.2em] w-[180px] sm:w-[260px] md:w-[320px] overflow-hidden relative flex justify-start items-center">
-                  <AnimatePresence mode="wait">
-                    <motion.span
-                      key={wordIndex}
-                      initial={{ y: 15, opacity: 0, filter: "blur(4px)" }}
-                      animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-                      exit={{ y: -15, opacity: 0, filter: "blur(4px)" }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                      className="absolute font-black tracking-widest text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.45)]"
-                    >
-                      {WORDS[wordIndex]}
-                    </motion.span>
-                  </AnimatePresence>
+          {/* Top Row: Headings */}
+          <div className="w-full text-center pt-32 sm:pt-40 md:pt-48 relative flex justify-center">
+            
+            {/* OPEN FOR (Mid Scroll) */}
+            <motion.div
+              style={{ opacity: openForOpacity, y: openForY }}
+              className="absolute w-full"
+            >
+              <span className="text-white/40 text-xs md:text-sm font-mono tracking-[0.35em] uppercase mb-4 block">
+                ELIGIBILITY DETAILS
+              </span>
+              <div className="flex flex-col items-center justify-center font-serif text-2xl sm:text-4xl md:text-5xl uppercase tracking-wider text-white">
+                <div className="flex items-center justify-center gap-3 md:gap-4 w-full">
+                  <span>OPEN FOR</span>
+                  <div className="h-[1.2em] w-[180px] sm:w-[260px] md:w-[320px] overflow-hidden relative flex justify-start items-center">
+                    <AnimatePresence mode="wait">
+                      <motion.span
+                        key={wordIndex}
+                        initial={{ y: 15, opacity: 0, filter: "blur(4px)" }}
+                        animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                        exit={{ y: -15, opacity: 0, filter: "blur(4px)" }}
+                        transition={{ duration: 0.3, ease: "easeInOut" }}
+                        className="absolute font-black tracking-widest text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.45)]"
+                      >
+                        {WORDS[wordIndex]}
+                      </motion.span>
+                    </AnimatePresence>
+                  </div>
                 </div>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
 
-          {/* Bottom Layout: Side-placed Dashboard Cards (astronaut stays visible in the center) */}
-          <div className="w-full flex flex-col md:flex-row justify-between items-stretch md:items-end gap-6 mb-8 md:mb-12">
+          {/* Bottom Layout: Side-placed Dashboard Cards */}
+          <div className="w-full flex flex-col md:flex-row justify-between items-stretch md:items-end gap-6 mb-8 md:mb-12 mt-auto">
             
-            {/* Left Side Column: 2 Cards */}
+            {/* Left Side Column */}
             <div className="flex flex-col gap-4 w-full md:w-[33%] shrink-0">
-              
-              {/* Card 1 */}
               <motion.div
                 style={{ opacity: card1Opacity, x: card1X }}
                 className="liquid-glass rounded-2xl p-5 hover:shadow-2xl transition-all duration-300 select-text flex flex-col gap-2 group"
               >
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-sm md:text-base font-medium text-white/30 group-hover:text-white/60 transition-colors duration-300">
-                    01
-                  </span>
-                  <h3 className="font-serif text-lg md:text-xl text-white font-normal tracking-wide">
-                    Global Talent
-                  </h3>
+                  <span className="font-mono text-sm md:text-base font-medium text-white/30 group-hover:text-white/60 transition-colors duration-300">01</span>
+                  <h3 className="font-serif text-lg md:text-xl text-white font-normal tracking-wide">Global Talent</h3>
                 </div>
                 <p className="font-sans text-xs text-stone-300/80 leading-relaxed font-light mt-1">
                   Open to all university students, researchers, and early-career developers globally. No geographical limits.
                 </p>
               </motion.div>
 
-              {/* Card 2 */}
               <motion.div
                 style={{ opacity: card2Opacity, x: card2X }}
                 className="liquid-glass rounded-2xl p-5 hover:shadow-2xl transition-all duration-300 select-text flex flex-col gap-2 group"
               >
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-sm md:text-base font-medium text-white/30 group-hover:text-white/60 transition-colors duration-300">
-                    02
-                  </span>
-                  <h3 className="font-serif text-lg md:text-xl text-white font-normal tracking-wide">
-                    Team Composition
-                  </h3>
+                  <span className="font-mono text-sm md:text-base font-medium text-white/30 group-hover:text-white/60 transition-colors duration-300">02</span>
+                  <h3 className="font-serif text-lg md:text-xl text-white font-normal tracking-wide">Team Composition</h3>
                 </div>
                 <p className="font-sans text-xs text-stone-300/80 leading-relaxed font-light mt-1">
                   Participate in teams of 2 to 4 members. Cross-institutional and cross-college team formations are fully allowed.
                 </p>
               </motion.div>
-
             </div>
 
-            {/* Empty Center spacer on Desktop so Astronaut is visible */}
             <div className="hidden md:block w-[28%] pointer-events-none" />
 
-            {/* Right Side Column: 2 Cards */}
+            {/* Right Side Column */}
             <div className="flex flex-col gap-4 w-full md:w-[33%] shrink-0">
-              
-              {/* Card 3 */}
               <motion.div
                 style={{ opacity: card3Opacity, x: card3X }}
                 className="liquid-glass rounded-2xl p-5 hover:shadow-2xl transition-all duration-300 select-text flex flex-col gap-2 group"
               >
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-sm md:text-base font-medium text-white/30 group-hover:text-white/60 transition-colors duration-300">
-                    03
-                  </span>
-                  <h3 className="font-serif text-lg md:text-xl text-white font-normal tracking-wide">
-                    Zero Entry Barrier
-                  </h3>
+                  <span className="font-mono text-sm md:text-base font-medium text-white/30 group-hover:text-white/60 transition-colors duration-300">03</span>
+                  <h3 className="font-serif text-lg md:text-xl text-white font-normal tracking-wide">Zero Entry Barrier</h3>
                 </div>
                 <p className="font-sans text-xs text-stone-300/80 leading-relaxed font-light mt-1">
                   100% free registration. Qualifier resources and mentorship are fully sponsored.
                 </p>
               </motion.div>
 
-              {/* Card 4 */}
               <motion.div
                 style={{ opacity: card4Opacity, x: card4X }}
                 className="liquid-glass rounded-2xl p-5 hover:shadow-2xl transition-all duration-300 select-text flex flex-col gap-2 group"
               >
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-sm md:text-base font-medium text-white/30 group-hover:text-white/60 transition-colors duration-300">
-                    04
-                  </span>
-                  <h3 className="font-serif text-lg md:text-xl text-white font-normal tracking-wide">
-                    Rewards & Perks
-                  </h3>
+                  <span className="font-mono text-sm md:text-base font-medium text-white/30 group-hover:text-white/60 transition-colors duration-300">04</span>
+                  <h3 className="font-serif text-lg md:text-xl text-white font-normal tracking-wide">Rewards & Perks</h3>
                 </div>
                 <p className="font-sans text-xs text-stone-300/80 leading-relaxed font-light mt-1">
                   Win direct qualification to the Grand Finale, certificates, exclusive goodies, and compete for global recognition.
                 </p>
               </motion.div>
-
             </div>
-
           </div>
-
         </div>
-
-      </motion.div>
+      </div>
     </section>
   );
 }
