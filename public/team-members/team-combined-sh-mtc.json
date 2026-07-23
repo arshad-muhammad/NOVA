@@ -1,0 +1,209 @@
+{
+  "-OVxYC-ak2T4d5HGAgqz": {
+    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782832162/spherehive/team/vgfeascrinrbnpoixj6r.jpg",
+    "imagePosition": "top",
+    "memberId": "sh002",
+    "name": "Mohammed Rahil",
+    "order": 1,
+    "role": "Co-Founder & Director",
+    "team": "SH"
+  },
+  "-OVxYcbuEi-VmPpdrr4Q": {
+    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782832140/spherehive/team/yjgqsqpexur3bcwixamg.jpg",
+    "imagePosition": "center",
+    "memberId": "sh001",
+    "name": "Muhammad Arshad ",
+    "order": 0,
+    "role": "Founder & Director",
+    "team": "SH"
+  },
+  "-OVxaKgJWQ_LORj1Hy2W": {
+    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782832238/spherehive/team/dpohvld3jqbza6urhdhj.jpg",
+    "imagePosition": "top",
+    "memberId": "sh006",
+    "name": "Samvrudhi M D",
+    "order": 5,
+    "role": "Operations Lead",
+    "team": "SH"
+  },
+  "-OVxafoUDEl81ra69r29": {
+    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782832260/spherehive/team/kwncv9tbfa836odh0yva.jpg",
+    "imagePosition": "top",
+    "memberId": "sh007",
+    "name": "Maanya A",
+    "order": 6,
+    "role": "General Secretary",
+    "team": "SH"
+  },
+  "-OcprgX89XGGjs_vpQy6": {
+    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782832191/spherehive/team/eeokbfibk0iyn3eczj4t.jpg",
+    "imagePosition": "top",
+    "memberId": "sh024",
+    "name": "Ritharna P V",
+    "order": 1,
+    "role": "President",
+    "team": "SH"
+  },
+  "-Od3sjE6tDbVx8CehjhQ": {
+    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782832208/spherehive/team/zvse9pawybneke7unmlf.jpg",
+    "imagePosition": "top",
+    "memberId": "sh027",
+    "name": "Thanvith B",
+    "order": 1,
+    "role": "Vice President",
+    "team": "SH"
+  },
+  "-OwO17sq90vASh2HZN6r": {
+    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782831414/spherehive/team/d7cwd0ykzascdarp3f7v.png",
+    "imagePosition": "center",
+    "memberId": "sh031",
+    "name": "Sindhuja",
+    "order": 6,
+    "role": "Outreach & Sponsorship Lead",
+    "team": "SH"
+  },
+  "-OwO1V0W88LbQH09B8cX": {
+    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782831485/spherehive/team/wrydk8f23jkdbhpuhcsr.jpg",
+    "imagePosition": "center",
+    "memberId": "sh032",
+    "name": "Rithika B",
+    "order": 7,
+    "role": "Outreach & Sponsorship Lead",
+    "team": "SH"
+  },
+  "-OwO2C7jZpZilxc5qx0-": {
+    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782891050/spherehive/team/mhcays24zfn4clnqfbaj.jpg",
+    "imagePosition": "center",
+    "memberId": "sh033",
+    "name": "Samskruthi S",
+    "order": 8,
+    "role": "Event Management Lead",
+    "team": "SH"
+  },
+  "-OwO2gB6Rza8zxCjAgKf": {
+    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782834132/spherehive/team/ckgfme1nwdulo55ufijd.jpg",
+    "imagePosition": "center",
+    "memberId": "sh034",
+    "name": "Soujanya R",
+    "order": 9,
+    "role": "Creative Lead",
+    "team": "SH"
+  },
+  "-OwO3QIuAwhMgVELqbTC": {
+    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782835343/spherehive/team/gua01gpd8tolewaqbulr.png",
+    "imagePosition": "center",
+    "memberId": "sh035",
+    "name": "Vikas",
+    "order": 10,
+    "role": "Marketing Lead",
+    "team": "SH"
+  },
+  "-OxqXFSVfM81vTZIMoo7": {
+    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1784400090/spherehive/team/ixl5wg7zziv3txerl80q.jpg",
+    "imagePosition": "center",
+    "memberId": "Sh036",
+    "name": "Ayshath Afeeza",
+    "order": 11,
+    "role": "Media Lead",
+    "team": "SH"
+  },
+  "MTC001": {
+    "memberId": "MTC001",
+    "name": "Ameya Wankhede",
+    "role": "Chair",
+    "order": 0,
+    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799678/nova/team-members/ameya_wankhede.jpg",
+    "imagePosition": "center",
+    "team": "MTC"
+  },
+  "MTC002": {
+    "memberId": "MTC002",
+    "name": "Sri Hari Sai Subramanian",
+    "role": "Co-Chair",
+    "order": 1,
+    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799679/nova/team-members/sri_hari_sai_subramanian.jpg",
+    "imagePosition": "center",
+    "team": "MTC"
+  },
+  "MTC003": {
+    "memberId": "MTC003",
+    "name": "Shahna Shajahan",
+    "role": "Executive Coordinator",
+    "order": 2,
+    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799680/nova/team-members/shahna_shajahan.jpg",
+    "imagePosition": "center",
+    "team": "MTC"
+  },
+  "MTC004": {
+    "memberId": "MTC004",
+    "name": "Jahnavi Angiras",
+    "role": "Vice Chair",
+    "order": 3,
+    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799683/nova/team-members/jahnavi_angiras.jpg",
+    "imagePosition": "center",
+    "team": "MTC"
+  },
+  "MTC005": {
+    "memberId": "MTC005",
+    "name": "Chhavi",
+    "role": "General Secretary",
+    "order": 4,
+    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799685/nova/team-members/chhavi.jpg",
+    "imagePosition": "center",
+    "team": "MTC"
+  },
+  "MTC006": {
+    "memberId": "MTC006",
+    "name": "Aminta Binu Thomas",
+    "role": "Treasurer & Marketing Head",
+    "order": 5,
+    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799686/nova/team-members/aminta_binu_thomas.jpg",
+    "imagePosition": "center",
+    "team": "MTC"
+  },
+  "MTC007": {
+    "memberId": "MTC007",
+    "name": "Sachin Putlur Premkumar",
+    "role": "Technical Head",
+    "order": 6,
+    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799687/nova/team-members/sachin_putlur_premkumar.jpg",
+    "imagePosition": "center",
+    "team": "MTC"
+  },
+  "MTC008": {
+    "memberId": "MTC008",
+    "name": "Manogna Raju",
+    "role": "Events Head",
+    "order": 7,
+    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799688/nova/team-members/manogna_raju.jpg",
+    "imagePosition": "center",
+    "team": "MTC"
+  },
+  "MTC009": {
+    "memberId": "MTC009",
+    "name": "Shaurya Srivastava",
+    "role": "Outreach Head",
+    "order": 8,
+    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799689/nova/team-members/shaurya_srivastava.jpg",
+    "imagePosition": "center",
+    "team": "MTC"
+  },
+  "MTC010": {
+    "memberId": "MTC010",
+    "name": "Nirenjena Venkatesan",
+    "role": "Sandbox Head",
+    "order": 9,
+    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799692/nova/team-members/nirenjena_venkatesan.jpg",
+    "imagePosition": "center 27%",
+    "team": "MTC"
+  },
+  "MTC011": {
+    "memberId": "MTC011",
+    "name": "Aravind Renjith",
+    "role": "Creative Head",
+    "order": 10,
+    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799693/nova/team-members/aravind_renjith.jpg",
+    "imagePosition": "center",
+    "team": "MTC"
+  }
+}

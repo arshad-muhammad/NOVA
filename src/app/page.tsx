@@ -11,11 +11,14 @@ import Sponsorship from "../components/Sponsorship";
 import FAQ from "../components/FAQ";
 import Footer from "../components/Footer";
 import PrizePool from "../components/PrizePool";
+import JsonLd from "../components/JsonLd";
 
 export default function App() {
   return (
     <div className="relative w-full bg-[#010101] text-white">
-      
+      {/* Schema.org Structured Microdata for Google #1 Ranking */}
+      <JsonLd type="main" />
+
       {/* SECTION 1: NOVA HERO */}
       <Hero />
 
