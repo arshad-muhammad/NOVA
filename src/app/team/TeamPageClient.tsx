@@ -211,6 +211,27 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
         <p className="text-white/70 font-light leading-relaxed text-xs sm:text-sm md:text-base font-geist max-w-2xl">
           A global collective of developers, designers, and organizers from KVGCE Sphere Hive and Microsoft Club, BITS Pilani Dubai Campus, building the future of code and design.
         </p>
+
+        {/* Scroll Down Indicator */}
+        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2.5">
+          <span className="font-mono text-[8px] tracking-[0.25em] text-white/35 uppercase select-none">
+            SCROLL TO EXPLORE
+          </span>
+          <div className="w-[18px] h-[30px] rounded-full border border-white/15 flex justify-center p-1.5 relative overflow-hidden bg-black/10 backdrop-blur-sm">
+            <motion.div 
+              animate={{
+                y: [0, 12, 0],
+                opacity: [0.3, 1, 0.3],
+              }}
+              transition={{
+                duration: 1.8,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              className="w-1 h-1.5 bg-white/70 rounded-full"
+            />
+          </div>
+        </div>
       </motion.div>
 
       {/* Scrollable stacking content layer */}
