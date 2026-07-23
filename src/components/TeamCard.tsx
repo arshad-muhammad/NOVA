@@ -125,7 +125,7 @@ export default function TeamCard({ member, index }: TeamCardProps) {
   
   // Sophisticated, extremely subtle shadow on hover
   const shadowStyle = hovered
-    ? { boxShadow: "0 0 30px rgba(255, 255, 255, 0.03)" }
+    ? { boxShadow: "0 0 35px rgba(255, 255, 255, 0.05)", borderColor: "rgba(255, 255, 255, 0.3)" }
     : {};
 
   return (
@@ -136,7 +136,7 @@ export default function TeamCard({ member, index }: TeamCardProps) {
       transition={{ duration: 0.5, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group relative w-full max-w-[270px] h-[400px] bg-transparent mx-auto cursor-default transition-shadow duration-500"
+      className="group relative w-full max-w-[270px] h-[400px] bg-transparent mx-auto cursor-default transition-all duration-500 border border-transparent rounded-[4px]"
       style={shadowStyle}
     >
       {/* Octagonal Card Shell */}
@@ -155,22 +155,44 @@ export default function TeamCard({ member, index }: TeamCardProps) {
             
             {/* Minimal Space Background */}
             <div className="absolute inset-0 bg-[#020202] rounded-none overflow-hidden flex items-center justify-center">
-              {/* Star dots */}
-              <div className="absolute inset-0 bg-[radial-gradient(1px_1px_at_20px_30px,#fff,transparent_8px),radial-gradient(1px_1px_at_75px_120px,#fff,transparent_8px),radial-gradient(1px_1px_at_180px_60px,#fff,transparent_8px),radial-gradient(1px_1px_at_220px_200px,#fff,transparent_8px)] opacity-20" />
+              {/* Subtle grid pattern inside portrait */}
+              <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:12px_12px] z-10 opacity-30" />
               
-              {/* Soft glow radial point behind helmet */}
-              <div 
-                className="absolute w-36 h-36 rounded-full blur-[40px] opacity-10 transition-all duration-500 group-hover:opacity-15 bg-white/20" 
-              />
+              {member.image ? (
+                <motion.img
+                  src={member.image}
+                  alt={member.name}
+                  className={`w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105 ${
+                    member.imagePosition === "top" 
+                      ? "object-top" 
+                      : member.imagePosition === "bottom" 
+                      ? "object-bottom" 
+                      : "object-center"
+                  }`}
+                  style={{
+                    filter: hovered 
+                      ? "contrast(1.05) brightness(1.05)" 
+                      : "contrast(1) brightness(0.85)",
+                  }}
+                />
+              ) : (
+                <div className="relative w-full h-full flex items-center justify-center">
+                  <div className="absolute inset-0 bg-[radial-gradient(1px_1px_at_20px_30px,#fff,transparent_8px),radial-gradient(1px_1px_at_75px_120px,#fff,transparent_8px),radial-gradient(1px_1px_at_180px_60px,#fff,transparent_8px)] opacity-20" />
+                  <AstronautHelmet hovered={hovered} />
+                </div>
+              )}
               
-              {/* Astronaut Illustration */}
-              <AstronautHelmet hovered={hovered} />
+              {/* Scanline overlay effect on hover */}
+              <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,255,255,0)_95%,rgba(255,255,255,0.06)_95%)] bg-[size:100%_16px] z-20 pointer-events-none opacity-0 group-hover:opacity-30 transition-opacity duration-300 animate-scanline" />
+              
+              {/* Cinematic Vignette overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 z-20 pointer-events-none" />
             </div>
 
-            {/* Subtle, Tasteful Org Label Tag (Cyan/Pink) */}
-            <div className="absolute top-3 left-3 flex items-center gap-1.5 font-mono text-[6.5px] tracking-widest text-white/40 select-none">
-              <span className={`w-1.5 h-1.5 rounded-full ${isSH ? "bg-cyan-400" : "bg-pink-500"}`} />
-              {isSH ? "SH // BASE" : "MTC // CRU"}
+            {/* Subtle, Tasteful Org Label Tag (Monochrome Silver/Gray) */}
+            <div className="absolute top-3 left-3 flex items-center gap-1.5 font-mono text-[6.5px] tracking-widest text-white/50 select-none bg-black/40 px-2 py-0.5 rounded-full border border-white/5">
+              <span className={`w-1 h-1 rounded-full ${isSH ? "bg-white" : "bg-white/40"}`} />
+              {isSH ? "SH OPERATIVE" : "MTC COUNCIL"}
             </div>
 
             {/* Corner Bracket Accents */}
@@ -203,8 +225,8 @@ export default function TeamCard({ member, index }: TeamCardProps) {
               </div>
               <div>
                 <span className="text-white/20 block mb-0.5 text-[6px]">ORGANIZATION</span>
-                <span className={`font-semibold transition-all duration-300 ${isSH ? "text-cyan-400/80" : "text-pink-500/80"}`}>
-                  {isSH ? "SPHERE HIVE" : "MTC CLUB"}
+                <span className="text-white/70 group-hover:text-white transition-all duration-300 font-medium">
+                  {isSH ? "SPHERE HIVE" : "MICROSOFT CLUB"}
                 </span>
               </div>
             </div>
@@ -213,7 +235,6 @@ export default function TeamCard({ member, index }: TeamCardProps) {
             <div className="flex items-center justify-between border-t border-white/5 pt-2">
               <div className="flex items-center gap-2 font-mono text-[6px] tracking-wider text-white/20 uppercase">
                 <SmartChip />
-                <span>MISSION CREDENTIAL // SYS OK</span>
               </div>
               
               <TechQRCode />
