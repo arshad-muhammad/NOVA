@@ -83,15 +83,15 @@ export default function Hero() {
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-white/90 font-mono text-sm tracking-widest uppercase drop-shadow-md">
               <span className="flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-white/50" />
-                NOVEMBER, 2026
+                NOVEMBER 2026
               </span>
               <span className="hidden sm:inline text-white/30">•</span>
               <span className="flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-white/50" />
-                HYBRID
+                BITS PILANI DUBAI & HYBRID
               </span>
               <span className="hidden sm:inline text-white/30">•</span>
-              <span>4 MONTH INNOVATION CRIBLE</span>
+              <span>INTERNATIONAL INNOVATION CRUCIBLE</span>
             </div>
           </div>
 

@@ -1,8 +1,50 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { tracksInfo } from "@/src/constants/tracks";
+import JsonLd from "@/src/components/JsonLd";
 
-export default async function TrackPage({ params }: { params: Promise<{ id: string }> }) {
+interface PageProps {
+  params: Promise<{ id: string }>;
+}
+
+export async function generateStaticParams() {
+  return [{ id: "a" }, { id: "b" }, { id: "c" }];
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const resolvedParams = await params;
+  const trackId = resolvedParams.id.toLowerCase();
+  const track = tracksInfo[trackId as keyof typeof tracksInfo];
+
+  if (!track) {
+    return {
+      title: "Track Not Found",
+    };
+  }
+
+  return {
+    title: `${track.label}: ${track.title} | NOVA 2026`,
+    description: track.description,
+    keywords: [
+      `NOVA ${track.label}`,
+      track.title,
+      "NOVA Hackathon Track",
+      "Dubai Hackathon Qualifier",
+      "Innovation Sprint",
+    ],
+    alternates: {
+      canonical: `/tracks/${trackId}`,
+    },
+    openGraph: {
+      title: `${track.label}: ${track.title} | NOVA 2026`,
+      description: track.description,
+      url: `https://nova.spherehive.in/tracks/${trackId}`,
+    },
+  };
+}
+
+export default async function TrackPage({ params }: PageProps) {
   const resolvedParams = await params;
   const trackId = resolvedParams.id.toLowerCase();
   const track = tracksInfo[trackId as keyof typeof tracksInfo];
@@ -13,6 +55,9 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
 
   return (
     <main className="relative w-full bg-[#010101] min-h-screen flex flex-col items-center overflow-hidden p-6 md:p-12">
+      {/* Schema Microdata */}
+      <JsonLd type="track" trackId={trackId} trackTitle={track.title} trackDescription={track.description} />
+
       {/* ── Starfield ─────────────────────────────────────── */}
       <div
         className="absolute inset-0 opacity-[0.15] pointer-events-none z-0"
