@@ -246,9 +246,10 @@ function TrackCard({ data, className }: { data: any; className?: string }) {
             </h3>
           </div>
           
-          {/* Animated Arrow */}
-          <div className="w-7 h-7 rounded-full border border-white/10 flex items-center justify-center bg-white/[0.02] opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 group-hover:bg-white/[0.1] transition-all duration-500 ease-out shrink-0 ml-4 shadow-[0_0_20px_rgba(255,255,255,0.05)]">
-            <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          {/* Glassmorphism Details Pill Button */}
+          <div className="px-2.5 py-1 rounded-full font-mono text-[8px] tracking-widest uppercase text-white/70 bg-white/5 border border-white/15 group-hover:border-white/40 group-hover:text-white group-hover:bg-white/10 transition-all duration-300 flex items-center gap-1 shrink-0 ml-3 shadow-sm">
+            <span>Details</span>
+            <svg className="w-2.5 h-2.5 text-white transition-transform duration-300 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </div>
