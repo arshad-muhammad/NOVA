@@ -202,7 +202,7 @@ export default function Qualification() {
 
         {/* ── Top/Bottom Gradient Transitions ─── */}
         <div className="absolute top-0 left-0 right-0 h-40 md:h-64 bg-gradient-to-b from-[#010101] via-[#010101]/80 to-transparent z-10 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 right-0 h-[30vh] md:h-[20vh] bg-gradient-to-t from-[#010101] via-[#010101]/90 to-transparent z-10 pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-[30vh] md:h-[25vh] bg-gradient-to-t from-[#010101] via-[#010101]/90 to-transparent z-10 pointer-events-none" />
 
         {/* ── Text Scene (all 4 steps vertically) ────────────────── */}
         <div className="absolute inset-0 z-20 overflow-hidden">
