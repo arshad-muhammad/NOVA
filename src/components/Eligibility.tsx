@@ -214,7 +214,7 @@ export default function Eligibility() {
               <div className="flex flex-col items-center justify-center font-serif text-2xl sm:text-4xl md:text-5xl uppercase tracking-wider text-white">
                 <div className="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-4 w-full">
                   <span>OPEN FOR</span>
-                  <div className="h-[1.2em] w-[220px] sm:w-[260px] md:w-[320px] overflow-hidden relative flex justify-center items-center">
+                  <div className="h-[1.2em] w-[220px] sm:w-[260px] md:w-[320px] overflow-hidden relative flex justify-center md:justify-start items-center">
                     <AnimatePresence mode="wait">
                       <motion.span
                         key={wordIndex}
@@ -222,7 +222,7 @@ export default function Eligibility() {
                         animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
                         exit={{ y: -15, opacity: 0, filter: "blur(4px)" }}
                         transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="absolute font-black tracking-widest text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.45)] text-center"
+                        className="absolute font-black tracking-widest text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.45)] text-center md:text-left"
                       >
                         {WORDS[wordIndex]}
                       </motion.span>

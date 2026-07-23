@@ -176,6 +176,10 @@ export default function Sponsorship() {
               preloaded ? "opacity-100" : "opacity-0"
             }`}
           />
+          
+          {/* Top and Bottom Linear Gradients to blend edges seamlessly into adjacent sections */}
+          <div className="absolute top-0 inset-x-0 h-24 md:h-48 bg-gradient-to-b from-[#010101] to-transparent z-10" />
+          <div className="absolute bottom-0 inset-x-0 h-24 md:h-48 bg-gradient-to-t from-[#010101] to-transparent z-10" />
         </div>
 
         {/* ── Cinematic Vignette Overlay (fades out edges to blend with surrounding black) ── */}
