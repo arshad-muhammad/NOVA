@@ -22,17 +22,17 @@ export const GoogleGeminiEffect = ({
   return (
     <div className={cn("w-full h-full flex flex-col items-center justify-start pt-32 sm:pt-24 md:pt-28 relative px-0", className)}>
       {/* Header Text */}
-      <div className="z-30 text-center flex flex-col items-center mb-1 sm:mb-2 px-4">
-        <p className="font-garamond text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal pb-1 text-center text-white drop-shadow-2xl">
+      <div className="z-30 text-center flex flex-col items-center mb-4 sm:mb-8 px-4 w-full">
+        <p className="font-garamond text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-normal leading-[1.1] text-center text-white drop-shadow-2xl mb-4 sm:mb-6">
           {title || `Build with Aceternity UI`}
         </p>
-        <p className="font-geist font-light text-xs sm:text-base md:text-lg lg:text-xl tracking-wide text-center text-white/75 mt-1 max-w-xs sm:max-w-md md:max-w-xl mx-auto leading-relaxed">
+        <p className="font-sans font-light text-sm sm:text-base md:text-lg lg:text-xl tracking-[0.05em] text-center text-stone-300/80 max-w-3xl mx-auto drop-shadow-md">
           {description || `Scroll to view collaboration`}
         </p>
       </div>
 
       {/* Laser streams container with logo pill centered on laser convergence point */}
-      <div className="relative w-full h-[320px] sm:h-[440px] md:h-[560px] flex items-center justify-center mt-1 sm:mt-3">
+      <div className="relative w-full h-[320px] sm:h-[440px] md:h-[560px] flex items-center justify-center -mt-16 sm:-mt-24 md:-mt-32 lg:-mt-40">
         
         {/* Animated SVG Laser Paths */}
         <svg
