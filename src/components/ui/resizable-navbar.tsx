@@ -128,7 +128,7 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
         <a
           onMouseEnter={() => setHovered(idx)}
           onClick={onItemClick}
-          className="relative px-4  text-neutral-300 hover:text-white transition-colors"
+          className="relative px-4 py-2 text-neutral-300 hover:text-white transition-colors"
           key={`link-${idx}`}
           href={item.link}
         >
