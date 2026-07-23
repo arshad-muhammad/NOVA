@@ -52,17 +52,74 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
           {track.description}
         </p>
 
-        <div className="w-full bg-white/[0.02] border border-white/[0.08] rounded-2xl p-6 md:p-12 backdrop-blur-sm flex flex-col gap-6">
-          <h2 className="font-serif text-xl md:text-2xl text-white">Additional Details</h2>
-          <div className="w-full h-[1px] bg-white/10" />
-          <ul className="space-y-4">
-            {track.details.map((detail, idx) => (
-              <li key={idx} className="flex items-start gap-4 text-stone-300 text-sm md:text-base leading-relaxed">
-                <span className="text-emerald-500/70 mt-0.5 text-xs">✦</span>
-                <span>{detail}</span>
-              </li>
-            ))}
-          </ul>
+        {/* Qualifier Events Grid */}
+        <div className="w-full mt-4">
+          <h2 className="font-garamond text-2xl md:text-3xl text-white font-normal uppercase tracking-wide mb-8 text-left border-b border-white/5 pb-4">
+            Qualifier Events
+          </h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+            {track.events.map((event, idx) => {
+              const isLocked = event.status === "locked";
+              return (
+                <div
+                  key={event.id}
+                  className={`w-full liquid-glass rounded-2xl p-6 flex flex-col justify-between min-h-[350px] transition-all duration-300 border border-white/[0.03] ${
+                    isLocked ? "opacity-50" : "hover:border-white/15 hover:shadow-2xl hover:shadow-black/35"
+                  } ${track.events.length === 1 ? "md:col-span-3 md:max-w-xl md:mx-auto" : ""}`}
+                >
+                  <div>
+                    {/* Top Meta Bar */}
+                    <div className="flex justify-between items-center mb-4">
+                      <span className="font-mono text-[9px] tracking-widest text-white/40 uppercase">
+                        EVENT 0{idx + 1}
+                      </span>
+                      <span className="font-mono text-[9px] tracking-wider text-white/50">
+                        {event.date}
+                      </span>
+                    </div>
+
+                    {/* Title */}
+                    <h3 className="font-serif text-2xl text-white font-normal leading-tight mb-1 text-left">
+                      {event.title}
+                    </h3>
+                    <span className="font-mono text-[10px] tracking-widest text-white/50 uppercase block mb-4 text-left">
+                      {event.institution}
+                    </span>
+
+                    {/* Divider */}
+                    <div className="w-8 h-[1px] bg-white/20 mb-4" />
+
+                    {/* Details Bullet List */}
+                    <ul className="space-y-2 text-left">
+                      {event.details.map((detail, dIdx) => (
+                        <li key={dIdx} className="flex items-start gap-2 font-sans text-xs text-stone-300/80 leading-relaxed">
+                          <span className="text-white/25 mt-0.5">•</span>
+                          <span>{detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Register Button */}
+                  {isLocked ? (
+                    <div className="w-full mt-6 py-2.5 bg-white/[0.01] border border-white/5 text-center text-xs font-mono tracking-widest uppercase text-white/30 rounded-lg select-none">
+                      Yet to Reveal
+                    </div>
+                  ) : (
+                    <a
+                      href={event.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full mt-6 py-2.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/25 hover:border-white/50 text-center text-xs font-mono tracking-widest uppercase text-white rounded-lg transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.05)] cursor-pointer"
+                    >
+                      Register Now
+                    </a>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </main>

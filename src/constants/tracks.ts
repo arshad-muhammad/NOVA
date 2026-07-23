@@ -1,3 +1,20 @@
+export interface TrackEvent {
+  id: string;
+  title: string;
+  institution: string;
+  date: string;
+  link: string;
+  status: "active" | "locked";
+  details: string[];
+}
+
+export interface TrackInfo {
+  label: string;
+  title: string;
+  description: string;
+  events: TrackEvent[];
+}
+
 export const tracksData = [
   {
     letter: "A",
@@ -25,38 +42,113 @@ export const tracksData = [
   },
 ];
 
-export const tracksInfo = {
+export const tracksInfo: Record<string, TrackInfo> = {
   "a": {
     label: "Track A",
     title: "IIT Hackathon Series",
     description: "Hosted across 3 IITs, one per month (August, September, October). Each event follows a common flow: problem statement, registration, event date, and on-ground competition.",
-    details: [
-      "August is already locked: HACKNOVA at IIT Tirupati",
-      "September and October venues will follow the same rigorous standard.",
-      "Each IIT event is an incredible opportunity to network with top-tier students and industry experts.",
-      "Winning teams directly secure their spots for the Dubai Grand Finale."
+    events: [
+      {
+        id: "a-event-1",
+        title: "HackNova",
+        institution: "IIT Tirupati",
+        date: "29 & 30 April 2026",
+        link: "https://hacknova.spherehive.in",
+        status: "active",
+        details: [
+          "On-ground hackathon qualifiers.",
+          "Hosted at IIT Tirupati Campus.",
+          "Winning teams directly qualify for the Dubai Grand Finale."
+        ]
+      },
+      {
+        id: "a-event-2",
+        title: "IIT Qualifier 02",
+        institution: "IIT Partner Campus",
+        date: "September 2026",
+        link: "",
+        status: "locked",
+        details: [
+          "Yet to reveal details.",
+          "Venue and dates announced soon."
+        ]
+      },
+      {
+        id: "a-event-3",
+        title: "IIT Qualifier 03",
+        institution: "IIT Partner Campus",
+        date: "October 2026",
+        link: "",
+        status: "locked",
+        details: [
+          "Yet to reveal details.",
+          "Venue and dates announced soon."
+        ]
+      }
     ]
   },
   "b": {
     label: "Track B",
     title: "College Hackathon Series (Non-IIT)",
     description: "Hosted across 3 colleges other than IITs, one per month (August, September, October). Follows the same flow as Track A: problem statement, registration, event date, and on-ground competition.",
-    details: [
-      "August is already locked: HACK[AI]THON 2.0 at VTU Belagavi",
-      "Ensures fair judging and a standardized format across all participating institutions.",
-      "Provides a platform for students from diverse engineering colleges to showcase their talent.",
-      "Winning teams directly secure their spots for the Dubai Grand Finale."
+    events: [
+      {
+        id: "b-event-1",
+        title: "Hack[AI]Thon 2.0",
+        institution: "VTU Belagavi",
+        date: "8 & 9 April 2026",
+        link: "https://hackaithon.spherehive.in",
+        status: "active",
+        details: [
+          "AI Build Sprint and qualifiers.",
+          "Hosted at VTU Belagavi Campus.",
+          "Winning teams directly qualify for the Dubai Grand Finale."
+        ]
+      },
+      {
+        id: "b-event-2",
+        title: "College Qualifier 02",
+        institution: "Partner Campus",
+        date: "September 2026",
+        link: "",
+        status: "locked",
+        details: [
+          "Yet to reveal details.",
+          "Venue and dates announced soon."
+        ]
+      },
+      {
+        id: "b-event-3",
+        title: "College Qualifier 03",
+        institution: "Partner Campus",
+        date: "October 2026",
+        link: "",
+        status: "locked",
+        details: [
+          "Yet to reveal details.",
+          "Venue and dates announced soon."
+        ]
+      }
     ]
   },
   "c": {
     label: "Track C",
     title: "Global Online Submission Route",
     description: "Built for participants from anywhere in the world. Problem statements announced on the website. They can submit the solution in required format and selected teams will participate in the finals at BITS pilani Dubai.",
-    details: [
-      "Register easily via HackerEarth or Unstop.",
-      "Open to teams globally, allowing a wider reach for the innovation challenge.",
-      "Remote teams are evaluated on par with in-person participants.",
-      "Best remote teams secure an exclusive invite to fly to Dubai for the Grand Finale."
+    events: [
+      {
+        id: "c-event-1",
+        title: "Global Online Submission",
+        institution: "HackerEarth / Unstop",
+        date: "August - October 2026",
+        link: "https://spherehive.in",
+        status: "active",
+        details: [
+          "Submit your pitch deck and demo video online.",
+          "Once you submit your project idea, register on spherehive.in.",
+          "Core Themes: AI in Humanity and Space & DeepTech & Cybersecurity."
+        ]
+      }
     ]
   }
 };

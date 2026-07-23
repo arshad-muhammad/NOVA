@@ -6,6 +6,9 @@ import About from "../components/About";
 import Tracks from "../components/Tracks";
 import Qualification from "../components/Qualification";
 import GoogleGeminiEffectDemo from "../components/google-gemini-effect-demo";
+import Eligibility from "../components/Eligibility";
+import Sponsorship from "../components/Sponsorship";
+import FAQ from "../components/FAQ";
 import Footer from "../components/Footer";
 
 export default function App() {
@@ -27,10 +30,19 @@ export default function App() {
       {/* SECTION 5: GEMINI EFFECT */}
       <GoogleGeminiEffectDemo />
 
+      {/* SECTION 6: ELIGIBILITY */}
+      <Eligibility />
+
       {/* SECTION: TIMELINE */}
       <div id="timeline" className="relative z-30 bg-[#010101] shadow-[0_-30px_60px_rgba(0,0,0,0.95)]">
         <Timeline />
       </div>
+
+      {/* SPONSORSHIP */}
+      <Sponsorship />
+
+      {/* FAQ */}
+      <FAQ />
 
       {/* FOOTER */}
       <Footer />
