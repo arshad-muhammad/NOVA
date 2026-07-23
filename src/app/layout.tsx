@@ -3,6 +3,7 @@ import "./globals.css";
 import SplashScreen from "../components/SplashScreen";
 import Navbar from "../components/Navbar";
 import SmoothScroll from "../components/SmoothScroll";
+import DisableInspect from "../components/DisableInspect";
 
 export const viewport: Viewport = {
   themeColor: "#010101",
@@ -113,6 +114,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased bg-black text-white selection:bg-white selection:text-black">
+        <DisableInspect />
         <SmoothScroll>
           <SplashScreen>
             <Navbar />
