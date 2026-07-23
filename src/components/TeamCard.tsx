@@ -162,14 +162,9 @@ export default function TeamCard({ member, index }: TeamCardProps) {
                 <motion.img
                   src={member.image}
                   alt={member.name}
-                  className={`w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105 ${
-                    member.imagePosition === "top" 
-                      ? "object-top" 
-                      : member.imagePosition === "bottom" 
-                      ? "object-bottom" 
-                      : "object-center"
-                  }`}
+                  className="w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105"
                   style={{
+                    objectPosition: member.imagePosition || "center",
                     filter: hovered 
                       ? "contrast(1.05) brightness(1.05)" 
                       : "contrast(1) brightness(0.85)",

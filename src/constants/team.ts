@@ -312,7 +312,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "tagline": "COORDINATION NODE // GLOBAL BROADCAST",
     "joined": "AUG 2026",
     "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799692/nova/team-members/nirenjena_venkatesan.jpg",
-    "imagePosition": "top",
+    "imagePosition": "center 27%",
     "order": 9
   },
   {
