@@ -197,13 +197,23 @@ async function processAll() {
       };
     });
 
-    // Sort: SH first, then MTC. Within each, sort by order.
-    teamMembers.sort((a, b) => {
-      if (a.org !== b.org) {
-        return a.org === "sh" ? -1 : 1;
+    // Separate and sort SH and MTC members by order
+    const shMembers = teamMembers.filter(m => m.org === "sh").sort((a, b) => a.order - b.order);
+    const mtcMembers = teamMembers.filter(m => m.org === "mtc").sort((a, b) => a.order - b.order);
+
+    // Interleave: 2 SH, then 2 MTC, etc.
+    const interleavedMembers = [];
+    let shIdx = 0;
+    let mtcIdx = 0;
+
+    while (shIdx < shMembers.length || mtcIdx < mtcMembers.length) {
+      for (let i = 0; i < 2 && shIdx < shMembers.length; i++) {
+        interleavedMembers.push(shMembers[shIdx++]);
       }
-      return a.order - b.order;
-    });
+      for (let i = 0; i < 2 && mtcIdx < mtcMembers.length; i++) {
+        interleavedMembers.push(mtcMembers[mtcIdx++]);
+      }
+    }
 
     // Write team members TS file
     const teamTsPath = "src/constants/team.ts";
@@ -223,7 +233,7 @@ async function processAll() {
   order: number;
 }
 
-export const TEAM_MEMBERS: TeamMember[] = ${JSON.stringify(teamMembers, null, 2)};
+export const TEAM_MEMBERS: TeamMember[] = ${JSON.stringify(interleavedMembers, null, 2)};
 `;
     fs.writeFileSync(teamTsPath, teamTsContent);
     console.log(`Generated team constants file at ${teamTsPath}`);
