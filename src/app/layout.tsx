@@ -36,6 +36,11 @@ export const metadata: Metadata = {
   authors: [{ name: "KVGCE Sphere Hive & Microsoft Club BITS Pilani Dubai" }],
   creator: "KVGCE Sphere Hive & Microsoft Club BITS Pilani Dubai",
   publisher: "NOVA Program Committee",
+  icons: {
+    icon: "/logo.ico",
+    shortcut: "/logo.ico",
+    apple: "/logo.png",
+  },
   alternates: {
     canonical: "/",
   },
@@ -84,6 +89,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
+        <link rel="icon" href="/logo.ico" sizes="any" />
         <link
           href="https://db.onlinewebfonts.com/c/2bf40ab72ea4897a3fd9b6e48b233a19?family=Garamond"
           rel="stylesheet"
