@@ -198,23 +198,23 @@ export default function Eligibility() {
         </motion.div>
 
         {/* Foreground Content Layout */}
-        <div className="relative z-10 w-full h-full flex flex-col justify-between py-12 px-6 md:px-[8%] select-none">
+        <div className="relative z-10 w-full h-full flex flex-col justify-center md:justify-between py-8 md:py-12 px-5 md:px-[8%] select-none">
           
           {/* Top Row: Headings */}
-          <div className="w-full text-center pt-32 sm:pt-40 md:pt-48 relative flex justify-center">
+          <div className="w-full text-center relative flex justify-center mb-8 sm:mb-12 md:mb-0 md:pt-48 shrink-0">
             
             {/* OPEN FOR (Mid Scroll) */}
             <motion.div
               style={{ opacity: openForOpacity, y: openForY }}
-              className="absolute w-full"
+              className="relative w-full"
             >
               <span className="text-white/40 text-xs md:text-sm font-mono tracking-[0.35em] uppercase mb-4 block">
                 ELIGIBILITY DETAILS
               </span>
               <div className="flex flex-col items-center justify-center font-serif text-2xl sm:text-4xl md:text-5xl uppercase tracking-wider text-white">
-                <div className="flex items-center justify-center gap-3 md:gap-4 w-full">
+                <div className="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-4 w-full">
                   <span>OPEN FOR</span>
-                  <div className="h-[1.2em] w-[180px] sm:w-[260px] md:w-[320px] overflow-hidden relative flex justify-start items-center">
+                  <div className="h-[1.2em] w-[220px] sm:w-[260px] md:w-[320px] overflow-hidden relative flex justify-center items-center">
                     <AnimatePresence mode="wait">
                       <motion.span
                         key={wordIndex}
@@ -222,7 +222,7 @@ export default function Eligibility() {
                         animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
                         exit={{ y: -15, opacity: 0, filter: "blur(4px)" }}
                         transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="absolute font-black tracking-widest text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.45)]"
+                        className="absolute font-black tracking-widest text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.45)] text-center"
                       >
                         {WORDS[wordIndex]}
                       </motion.span>
@@ -234,32 +234,32 @@ export default function Eligibility() {
           </div>
 
           {/* Bottom Layout: Side-placed Dashboard Cards */}
-          <div className="w-full flex flex-col md:flex-row justify-between items-stretch md:items-end gap-6 mb-8 md:mb-12 mt-auto">
+          <div className="w-full flex flex-col md:flex-row justify-between items-stretch md:items-end gap-3 md:gap-6 mt-0 md:mt-auto pb-8 md:pb-0">
             
             {/* Left Side Column */}
-            <div className="flex flex-col gap-4 w-full md:w-[33%] shrink-0">
+            <div className="flex flex-col gap-2 md:gap-4 w-full md:w-[33%] shrink-0">
               <motion.div
                 style={{ opacity: card1Opacity, x: card1X }}
-                className="liquid-glass rounded-2xl p-5 hover:shadow-2xl transition-all duration-300 select-text flex flex-col gap-2 group"
+                className="liquid-glass rounded-xl md:rounded-2xl p-3.5 md:p-5 hover:shadow-2xl transition-all duration-300 select-text flex flex-col gap-1 md:gap-2 group"
               >
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-sm md:text-base font-medium text-white/30 group-hover:text-white/60 transition-colors duration-300">01</span>
-                  <h3 className="font-serif text-lg md:text-xl text-white font-normal tracking-wide">Global Talent</h3>
+                <div className="flex items-center gap-2 md:gap-3">
+                  <span className="font-mono text-xs md:text-base font-medium text-white/30 group-hover:text-white/60 transition-colors duration-300">01</span>
+                  <h3 className="font-serif text-base md:text-xl text-white font-normal tracking-wide">Global Talent</h3>
                 </div>
-                <p className="font-sans text-xs text-stone-300/80 leading-relaxed font-light mt-1">
+                <p className="font-sans text-[11px] md:text-sm text-stone-300/80 leading-snug md:leading-relaxed font-light">
                   Open to all university students, researchers, and early-career developers globally. No geographical limits.
                 </p>
               </motion.div>
 
               <motion.div
                 style={{ opacity: card2Opacity, x: card2X }}
-                className="liquid-glass rounded-2xl p-5 hover:shadow-2xl transition-all duration-300 select-text flex flex-col gap-2 group"
+                className="liquid-glass rounded-xl md:rounded-2xl p-3.5 md:p-5 hover:shadow-2xl transition-all duration-300 select-text flex flex-col gap-1 md:gap-2 group"
               >
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-sm md:text-base font-medium text-white/30 group-hover:text-white/60 transition-colors duration-300">02</span>
-                  <h3 className="font-serif text-lg md:text-xl text-white font-normal tracking-wide">Team Composition</h3>
+                <div className="flex items-center gap-2 md:gap-3">
+                  <span className="font-mono text-xs md:text-base font-medium text-white/30 group-hover:text-white/60 transition-colors duration-300">02</span>
+                  <h3 className="font-serif text-base md:text-xl text-white font-normal tracking-wide">Team Composition</h3>
                 </div>
-                <p className="font-sans text-xs text-stone-300/80 leading-relaxed font-light mt-1">
+                <p className="font-sans text-[11px] md:text-sm text-stone-300/80 leading-snug md:leading-relaxed font-light">
                   Participate in teams of 2 to 4 members. Cross-institutional and cross-college team formations are fully allowed.
                 </p>
               </motion.div>
@@ -268,29 +268,29 @@ export default function Eligibility() {
             <div className="hidden md:block w-[28%] pointer-events-none" />
 
             {/* Right Side Column */}
-            <div className="flex flex-col gap-4 w-full md:w-[33%] shrink-0">
+            <div className="flex flex-col gap-2 md:gap-4 w-full md:w-[33%] shrink-0">
               <motion.div
                 style={{ opacity: card3Opacity, x: card3X }}
-                className="liquid-glass rounded-2xl p-5 hover:shadow-2xl transition-all duration-300 select-text flex flex-col gap-2 group"
+                className="liquid-glass rounded-xl md:rounded-2xl p-3.5 md:p-5 hover:shadow-2xl transition-all duration-300 select-text flex flex-col gap-1 md:gap-2 group"
               >
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-sm md:text-base font-medium text-white/30 group-hover:text-white/60 transition-colors duration-300">03</span>
-                  <h3 className="font-serif text-lg md:text-xl text-white font-normal tracking-wide">Zero Entry Barrier</h3>
+                <div className="flex items-center gap-2 md:gap-3">
+                  <span className="font-mono text-xs md:text-base font-medium text-white/30 group-hover:text-white/60 transition-colors duration-300">03</span>
+                  <h3 className="font-serif text-base md:text-xl text-white font-normal tracking-wide">Zero Entry Barrier</h3>
                 </div>
-                <p className="font-sans text-xs text-stone-300/80 leading-relaxed font-light mt-1">
+                <p className="font-sans text-[11px] md:text-sm text-stone-300/80 leading-snug md:leading-relaxed font-light">
                   100% free registration. Qualifier resources and mentorship are fully sponsored.
                 </p>
               </motion.div>
 
               <motion.div
                 style={{ opacity: card4Opacity, x: card4X }}
-                className="liquid-glass rounded-2xl p-5 hover:shadow-2xl transition-all duration-300 select-text flex flex-col gap-2 group"
+                className="liquid-glass rounded-xl md:rounded-2xl p-3.5 md:p-5 hover:shadow-2xl transition-all duration-300 select-text flex flex-col gap-1 md:gap-2 group"
               >
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-sm md:text-base font-medium text-white/30 group-hover:text-white/60 transition-colors duration-300">04</span>
-                  <h3 className="font-serif text-lg md:text-xl text-white font-normal tracking-wide">Rewards & Perks</h3>
+                <div className="flex items-center gap-2 md:gap-3">
+                  <span className="font-mono text-xs md:text-base font-medium text-white/30 group-hover:text-white/60 transition-colors duration-300">04</span>
+                  <h3 className="font-serif text-base md:text-xl text-white font-normal tracking-wide">Rewards & Perks</h3>
                 </div>
-                <p className="font-sans text-xs text-stone-300/80 leading-relaxed font-light mt-1">
+                <p className="font-sans text-[11px] md:text-sm text-stone-300/80 leading-snug md:leading-relaxed font-light">
                   Win direct qualification to the Grand Finale, certificates, exclusive goodies, and compete for global recognition.
                 </p>
               </motion.div>
