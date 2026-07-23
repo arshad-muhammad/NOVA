@@ -11,6 +11,7 @@ import { teamFrames } from "../../constants/teamFrames";
 
 const NUM_FRAMES = 80;
 const FIRST_FRAME_URL = teamFrames[0];
+const PIXELS_PER_FRAME = 12; // Controls scroll scrubbing speed (lower is faster, higher is slower)
 
 interface TeamPageClientProps {
   org?: "sh" | "mtc";
@@ -27,15 +28,15 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
   const [preloaded, setPreloaded] = useState(false);
   const lastFrameIndexRef = useRef<number | null>(null);
 
-  // Track window scroll progress for canvas video scrub
-  const { scrollY, scrollYProgress } = useScroll();
+  // Track absolute scroll pixels for canvas video scrub
+  const { scrollY } = useScroll();
 
-  // Smooth spring scroll interpolation for canvas frames
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 26,
-    mass: 0.2,
-    restDelta: 0.001
+  // Smooth physics-based spring interpolation for absolute scroll pixels
+  const smoothScrollY = useSpring(scrollY, {
+    stiffness: 120,
+    damping: 25,
+    mass: 0.15,
+    restDelta: 0.1
   });
 
   // Scroll-linked transforms for the sticky hero section (fully synced to 420px)
@@ -58,21 +59,19 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
   };
 
   // Canvas Frame Rendering logic
-  const renderFrame = (progress: number) => {
+  const renderFrameAtIndex = (frameIndex: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const frameIndex = Math.min(
-      NUM_FRAMES - 1,
-      Math.floor(progress * NUM_FRAMES)
-    );
+    // Ensure frameIndex is positive and loops within boundaries
+    const index = Math.max(0, Math.min(NUM_FRAMES - 1, frameIndex));
 
     // Skip drawing if we already drew this exact frame
-    if (frameIndex === lastFrameIndexRef.current) return;
+    if (index === lastFrameIndexRef.current) return;
 
-    const img = imagesRef.current[frameIndex];
+    const img = imagesRef.current[index];
     if (img && img.complete && img.naturalWidth > 0) {
       const canvasWidth = canvas.width;
       const canvasHeight = canvas.height;
@@ -98,7 +97,7 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
       ctx.clearRect(0, 0, canvasWidth, canvasHeight);
       ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
       
-      lastFrameIndexRef.current = frameIndex;
+      lastFrameIndexRef.current = index;
     }
   };
 
@@ -133,9 +132,10 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
     imagesRef.current = loadedImages;
   }, []);
 
-  // Listen to smoothProgress changes and render corresponding canvas frames
-  useMotionValueEvent(smoothProgress, "change", (latest) => {
-    renderFrame(latest);
+  // Listen to smoothScrollY changes and render corresponding canvas frames based on absolute scroll position
+  useMotionValueEvent(smoothScrollY, "change", (latest) => {
+    const frameIndex = Math.floor(Math.abs(latest) / PIXELS_PER_FRAME) % NUM_FRAMES;
+    renderFrameAtIndex(frameIndex);
   });
 
   // Handle canvas sizing and initial rendering
@@ -148,7 +148,8 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
       
       // Force redraw on resize
       lastFrameIndexRef.current = null;
-      renderFrame(smoothProgress.get());
+      const initialFrame = Math.floor(Math.abs(smoothScrollY.get()) / PIXELS_PER_FRAME) % NUM_FRAMES;
+      renderFrameAtIndex(initialFrame);
     };
 
     if (typeof window !== "undefined") {
@@ -170,19 +171,20 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
       <div className="absolute inset-0 bg-[#010101] z-0 pointer-events-none">
         
         {/* Fixed background canvas scrubbing through frame sequence */}
-        <div className="fixed inset-0 w-full h-full overflow-hidden z-0 bg-black">
+        <div className="fixed inset-0 w-full h-full overflow-hidden z-0 bg-black transform-gpu">
           {!preloaded && (
             <img
               src={FIRST_FRAME_URL}
-              className="w-full h-full object-cover object-center opacity-30"
+              className="w-full h-full object-cover object-center opacity-30 transform-gpu"
               alt="Loading backdrop..."
             />
           )}
           <canvas
             ref={canvasRef}
-            className={`w-full h-full object-cover object-center opacity-45 transition-opacity duration-500 ${
+            className={`w-full h-full object-cover object-center opacity-45 transition-opacity duration-500 transform-gpu ${
               preloaded ? "opacity-100" : "opacity-0"
             }`}
+            style={{ willChange: "transform" }}
           />
         </div>
 
