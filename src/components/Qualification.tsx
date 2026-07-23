@@ -146,7 +146,7 @@ export default function Qualification() {
     <section
       id="qualification"
       ref={containerRef}
-      className="relative w-full bg-[#010101] h-[800vh]"
+      className="relative w-full bg-[#010101] h-[400vh] md:h-[800vh]"
     >
       <div className="sticky top-0 w-full min-h-[100dvh] h-[100dvh] flex flex-col items-center justify-center overflow-hidden bg-[#010101]">
 
@@ -219,16 +219,18 @@ function StepText({
   const peak = 0.12 + index * 0.18; // 0.12, 0.30, 0.48, 0.66
   const start = peak - 0.12;        // 0.00, 0.18, 0.36, 0.54
   const end = peak + 0.12;          // 0.24, 0.42, 0.60, 0.78
-  const fadeOutPoint = peak + 0.06;
+  // Add a "hold plateau" so the text stays fully opaque and sharp for a while, drastically improving readability
+  const holdStart = peak - 0.04;
+  const holdEnd = peak + 0.04;
 
-  // Scale: Starts slightly larger, hits 1.0 (sharp) at peak, then shrinks to simulate moving into the background
-  const scale = useTransform(scrollYProgress, [start, peak, fadeOutPoint, end], [1.1, 1.0, 0.7, 0.5]);
+  // Scale: Shrinks from 1.1 to 1.0, stays at 1.0 during hold, then shrinks away
+  const scale = useTransform(scrollYProgress, [start, holdStart, holdEnd, end], [1.1, 1.0, 1.0, 0.5]);
 
-  // Opacity: Fades in, stays partially visible while shrinking, then fades completely out
-  const opacity = useTransform(scrollYProgress, [start, peak, fadeOutPoint, end], [0, 1, 0.4, 0]);
+  // Opacity: Fades in to 1, stays at 1 during hold, then fades out completely
+  const opacity = useTransform(scrollYProgress, [start, holdStart, holdEnd, end], [0, 1, 1, 0]);
 
-  // Blur: Blurred initially, perfectly sharp at peak, then blurs as it shrinks away
-  const blurRaw = useTransform(scrollYProgress, [start, peak, fadeOutPoint, end], [10, 0, 5, 15]);
+  // Blur: Unblurs to 0, stays sharp during hold, then blurs away
+  const blurRaw = useTransform(scrollYProgress, [start, holdStart, holdEnd, end], [10, 0, 0, 15]);
   const filter = useMotionTemplate`blur(${blurRaw}px)`;
 
   // Position logic: Alternates left and right of the astronaut

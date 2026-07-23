@@ -10,15 +10,15 @@ export default function GoogleGeminiEffectDemo() {
     offset: ["start start", "end end"],
   });
 
-  const pathLengthFirst = useTransform(scrollYProgress, [0.05, 0.65], [0, 1]);
-  const pathLengthSecond = useTransform(scrollYProgress, [0.10, 0.70], [0, 1]);
-  const pathLengthThird = useTransform(scrollYProgress, [0.15, 0.75], [0, 1]);
-  const pathLengthFourth = useTransform(scrollYProgress, [0.20, 0.80], [0, 1]);
-  const pathLengthFifth = useTransform(scrollYProgress, [0.25, 0.85], [0, 1]);
+  const pathLengthFirst = useTransform(scrollYProgress, [0, 0.8], [0.2, 1.2]);
+  const pathLengthSecond = useTransform(scrollYProgress, [0, 0.8], [0.15, 1.2]);
+  const pathLengthThird = useTransform(scrollYProgress, [0, 0.8], [0.1, 1.2]);
+  const pathLengthFourth = useTransform(scrollYProgress, [0, 0.8], [0.05, 1.2]);
+  const pathLengthFifth = useTransform(scrollYProgress, [0, 0.8], [0, 1.2]);
 
   return (
     <div
-      className="relative w-full h-[150vh] md:h-[250vh] bg-[#010101] z-20"
+      className="relative w-full h-[150vh] md:h-[250vh] bg-black z-20"
       ref={ref}
     >
       <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">

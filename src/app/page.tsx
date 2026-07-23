@@ -10,6 +10,7 @@ import Eligibility from "../components/Eligibility";
 import Sponsorship from "../components/Sponsorship";
 import FAQ from "../components/FAQ";
 import Footer from "../components/Footer";
+import PrizePool from "../components/PrizePool";
 import JsonLd from "../components/JsonLd";
 
 export default function App() {
@@ -27,8 +28,11 @@ export default function App() {
       {/* SECTION 3: TRACKS */}
       <Tracks />
 
-      {/* SECTION 4: QUALIFICATION */}
+      {/* SECTION 4: QUALIFICATION (includes Grand Finale) */}
       <Qualification />
+
+      {/* SECTION 4.5: PRIZE POOL */}
+      <PrizePool />
 
       {/* SECTION 5: GEMINI EFFECT */}
       <GoogleGeminiEffectDemo />
