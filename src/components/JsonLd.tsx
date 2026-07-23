@@ -34,7 +34,7 @@ export default function JsonLd({ type = "main", trackId, trackTitle, trackDescri
     "name": "NOVA - Invent the Infinite | International Innovation Program & Hackathon",
     "description": "NOVA is an international innovation program and 24-hour hybrid hackathon organized by KVGCE Sphere Hive and Microsoft Club, BITS Pilani Dubai Campus. Features online innovation challenges, multi-college roadshows across India, and a Grand Finale in Dubai.",
     "startDate": "2026-08-01T00:00:00+05:30",
-    "endDate": "2026-11-21T23:59:59+04:00",
+    "endDate": "2026-11-15T23:59:59+04:00",
     "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
     "eventStatus": "https://schema.org/EventScheduled",
     "location": [
@@ -78,7 +78,7 @@ export default function JsonLd({ type = "main", trackId, trackTitle, trackDescri
         "name": "What is NOVA Hackathon?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "NOVA is a premier international innovation program and 24-hour hybrid hackathon organized by KVGCE Sphere Hive and the Microsoft Club, BITS Pilani Dubai Campus, culminating in an international grand finale in Dubai."
+          "text": "NOVA is a premier international innovation program and hybrid hackathon organized by KVGCE Sphere Hive and the Microsoft Club, BITS Pilani Dubai Campus, culminating in an international grand finale in Dubai."
         }
       },
       {
@@ -91,10 +91,10 @@ export default function JsonLd({ type = "main", trackId, trackTitle, trackDescri
       },
       {
         "@type": "Question",
-        "name": "Where is the Grand Finale held?",
+        "name": "Where and when is the Grand Finale held?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The NOVA Grand Finale is hosted at BITS Pilani Dubai Campus in November 2026."
+          "text": "The NOVA Grand Finale is hosted on-ground at BITS Pilani Dubai Campus in Dubai International Academic City on November 14 & 15, 2026."
         }
       },
       {
@@ -102,7 +102,7 @@ export default function JsonLd({ type = "main", trackId, trackTitle, trackDescri
         "name": "What are the participation tracks?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "NOVA features three qualifying tracks: Track A (IIT Hackathon Series), Track B (Non-IIT College Hackathon Series including VTU Belagavi & KVGCE), and Track C (Global Online Submission Route via HackerEarth / Unstop)."
+          "text": "NOVA features three qualifying tracks: Track A (IIT Hackathon Series), Track B (College Hackathon Series), and Track C (Global Online Submission Route via Unstop)."
         }
       }
     ]

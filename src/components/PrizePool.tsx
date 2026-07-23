@@ -2,7 +2,7 @@ import React from "react";
 
 export default function PrizePool() {
   return (
-    <section className="relative w-full bg-[#010101] z-20 overflow-hidden">
+    <section id="prizes" className="relative w-full bg-[#010101] z-20 overflow-hidden">
       <div className="relative w-full">
         {/* Top Gradient Fade */}
         <div className="absolute top-0 inset-x-0 h-24 md:h-48 bg-gradient-to-b from-[#010101] to-transparent z-10" />

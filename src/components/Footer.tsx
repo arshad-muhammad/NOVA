@@ -81,8 +81,24 @@ export default function Footer() {
                   Timeline
                 </a>
               </li>
-              <li><a href="#" className="hover:text-white transition-colors duration-300">Tracks</a></li>
-              <li><a href="#" className="hover:text-white transition-colors duration-300">FAQ</a></li>
+              <li>
+                <a 
+                  href="/#qualification" 
+                  onClick={(e) => handleNavClick(e, "qualification")} 
+                  className="hover:text-white transition-colors duration-300"
+                >
+                  Qualification
+                </a>
+              </li>
+              <li>
+                <a 
+                  href="/#faq" 
+                  onClick={(e) => handleNavClick(e, "faq")} 
+                  className="hover:text-white transition-colors duration-300"
+                >
+                  FAQ
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -91,33 +107,41 @@ export default function Footer() {
             <ul className="flex flex-col gap-2.5 font-geist font-light text-xs sm:text-sm text-white/70">
               <li>
                 <a 
-                  href="/#register-form" 
-                  onClick={(e) => handleNavClick(e, "register-form")} 
+                  href="/#tracks" 
+                  onClick={(e) => handleNavClick(e, "tracks")} 
                   className="hover:text-white transition-colors duration-300"
                 >
-                  Register
+                  Tracks
                 </a>
               </li>
-              <li><a href="#" className="hover:text-white transition-colors duration-300">Prizes</a></li>
-              <li><a href="#" className="hover:text-white transition-colors duration-300">Sponsors</a></li>
-              <li><a href="#" className="hover:text-white transition-colors duration-300">Discord</a></li>
+              <li>
+                <a 
+                  href="/#prizes" 
+                  onClick={(e) => handleNavClick(e, "prizes")} 
+                  className="hover:text-white transition-colors duration-300"
+                >
+                  Prizes
+                </a>
+              </li>
+              <li>
+                <a 
+                  href="/#sponsors" 
+                  onClick={(e) => handleNavClick(e, "sponsors")} 
+                  className="hover:text-white transition-colors duration-300"
+                >
+                  Sponsors
+                </a>
+              </li>
             </ul>
           </div>
 
           <div className="flex flex-col gap-4 col-span-2 lg:col-span-1">
             <span className="font-mono text-[9px] tracking-widest text-white/40 uppercase">03 / GUIDELINES</span>
             <ul className="flex flex-col gap-2.5 font-geist font-light text-xs sm:text-sm text-white/70">
-              <li><a href="#" className="hover:text-white transition-colors duration-300">Rules</a></li>
-              <li><a href="#" className="hover:text-white transition-colors duration-300">Conduct</a></li>
-              <li><a href="#" className="hover:text-white transition-colors duration-300">Privacy</a></li>
-              <li>
-                <a 
-                  href="/team" 
-                  className="hover:text-white transition-colors duration-300 font-mono text-[10px]"
-                >
-                  Team Page
-                </a>
-              </li>
+              <li><a href="/rules" className="hover:text-white transition-colors duration-300">Rules</a></li>
+              <li><a href="/conduct" className="hover:text-white transition-colors duration-300">Conduct</a></li>
+              <li><a href="/privacy" className="hover:text-white transition-colors duration-300">Privacy</a></li>
+              <li><a href="/team" className="hover:text-white transition-colors duration-300">Team Page</a></li>
             </ul>
           </div>
         </div>

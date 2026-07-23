@@ -7,11 +7,11 @@
   --font-sans: "Geist", "Manrope", "Inter", sans-serif;
   --font-serif: "Instrument Serif", serif;
   --font-script: "Great Vibes", cursive;
-  --font-garamond: "Garamond", "Times New Roman", serif;
+  --font-garamond: "Cormorant Garamond", "Garamond", "Times New Roman", serif;
 }
 
 .font-garamond {
-  font-family: 'Garamond', 'Times New Roman', serif;
+  font-family: 'Cormorant Garamond', 'Garamond', 'Times New Roman', serif;
 }
 
 .font-geist {

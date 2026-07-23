@@ -18,7 +18,11 @@ export const metadata: Metadata = {
   },
   description:
     "Invent the Infinite. NOVA is an international innovation journey organized by KVGCE Sphere Hive and Microsoft Club, BITS Pilani Dubai Campus. Join multi-college roadshows across India, online challenges, and the Grand Finale in Dubai.",
+  verification: {
+    google: "u5Mvx2f-v6cmkAWFNm013RprmNs4NCWv5Rn2oqsCBCk",
+  },
   keywords: [
+    "NOVA 2026",
     "NOVA Hackathon 2026",
     "BITS Pilani Dubai Hackathon",
     "KVGCE Sphere Hive",
@@ -32,6 +36,13 @@ export const metadata: Metadata = {
     "Global Innovation Challenge",
     "HACKNOVA IIT Tirupati",
     "HACK[AI]THON VTU Belagavi",
+    "Unstop NOVA Hackathon",
+    "Global Student Hackathon 2026",
+    "AI Build Sprint",
+    "DeepTech Hackathon",
+    "November 14 15 Dubai Hackathon",
+    "Sphere Hive KVGCE",
+    "Dubai International Academic City",
   ],
   authors: [{ name: "KVGCE Sphere Hive & Microsoft Club BITS Pilani Dubai" }],
   creator: "KVGCE Sphere Hive & Microsoft Club BITS Pilani Dubai",
@@ -89,6 +100,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
+        <meta name="google-site-verification" content="u5Mvx2f-v6cmkAWFNm013RprmNs4NCWv5Rn2oqsCBCk" />
         <link rel="icon" href="/logo.ico" sizes="any" />
         <link
           href="https://db.onlinewebfonts.com/c/2bf40ab72ea4897a3fd9b6e48b233a19?family=Garamond"

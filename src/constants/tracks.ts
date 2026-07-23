@@ -139,14 +139,14 @@ export const tracksInfo: Record<string, TrackInfo> = {
       {
         id: "c-event-1",
         title: "Global Online Submission",
-        institution: "HackerEarth / Unstop",
+        institution: "Unstop",
         date: "August - October 2026",
-        link: "https://spherehive.in",
+        link: "https://unstop.com/p/nova-hackathon-birla-institute-of-technology-science-bits-dubai-campus-1724238",
         status: "active",
         details: [
-          "Submit your pitch deck and demo video online.",
-          "Once you submit your project idea, register on spherehive.in.",
-          "Core Themes: AI in Humanity and Space & DeepTech & Cybersecurity."
+          "Submit your pitch deck and demo video online via Unstop.",
+          "Register on Unstop to submit your project idea.",
+          "Core Themes: AI in Humanity, Space & DeepTech, and Open Innovation."
         ]
       }
     ]
