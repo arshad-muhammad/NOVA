@@ -156,7 +156,6 @@ export default function About() {
   // Card scale down transform near the end of About section (0.65 -> 1.0 of scrollYProgress)
   const cardScale = useTransform(scrollYProgress, [0.65, 1.0], [1, 0.96]);
   const cardY = useTransform(scrollYProgress, [0.65, 1.0], [0, -40]);
-  const cardBlur = useTransform(scrollYProgress, [0.65, 1.0], ["blur(0px)", "blur(3px)"]);
   const cardOpacity = useTransform(scrollYProgress, [0.65, 1.0], [1, 0.88]);
 
   return (
@@ -165,7 +164,6 @@ export default function About() {
         style={{
           scale: cardScale,
           y: cardY,
-          filter: cardBlur,
           opacity: cardOpacity,
         }}
         className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center transform-gpu will-change-transform origin-center"
