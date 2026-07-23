@@ -133,7 +133,7 @@ export default function TeamCard({ member, index }: TeamCardProps) {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.5, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.35, delay: Math.min(index * 0.03, 0.2), ease: "easeOut" }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className="group relative w-full max-w-[270px] h-[400px] bg-transparent mx-auto cursor-default transition-all duration-500 border border-transparent rounded-[4px]"
