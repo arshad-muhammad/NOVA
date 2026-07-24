@@ -102,7 +102,9 @@ export default function AdminClient() {
     location: "",
     format: "Roadshow",
     is_locked: true,
-    description: ""
+    description: "",
+    registration_link: "",
+    ps_link: ""
   });
 
   // Manager CRUD Modal state
@@ -349,7 +351,18 @@ export default function AdminClient() {
   const openEventModal = (ev?: any) => {
     if (ev) {
       setEditingEvent(ev);
-      setEventForm({ ...ev, is_locked: Boolean(ev.is_locked) });
+      setEventForm({
+        id: ev.id,
+        track_id: ev.track_id,
+        title: ev.title,
+        event_date: ev.event_date || "",
+        location: ev.location || "",
+        format: ev.format || "Roadshow",
+        is_locked: Boolean(ev.is_locked),
+        description: ev.description || "",
+        registration_link: ev.registration_link || "",
+        ps_link: ev.ps_link || ""
+      });
     } else {
       setEditingEvent(null);
       const defaultTrack = selectedTrackSubTab === "all" ? "track-a" : selectedTrackSubTab;
@@ -361,7 +374,9 @@ export default function AdminClient() {
         location: "",
         format: defaultTrack === "track-a" ? "AI Build Sprint" : (defaultTrack === "track-b" ? "College Roadshow" : "Global Online Submission"),
         is_locked: true,
-        description: ""
+        description: "",
+        registration_link: "",
+        ps_link: ""
       });
     }
     setShowEventModal(true);
@@ -1114,8 +1129,11 @@ export default function AdminClient() {
 
       {/* ── Sleek & 100% Mobile Responsive MEMBER MODAL ── */}
       {showMemberModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-xl animate-in fade-in">
-          <div className="liquid-glass rounded-3xl border border-white/15 w-full max-w-lg max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-xl animate-in fade-in">
+          <div 
+            onClick={(e) => e.stopPropagation()}
+            className="liquid-glass rounded-3xl border border-white/15 w-full max-w-lg max-h-[90vh] flex flex-col shadow-2xl overflow-hidden pointer-events-auto my-auto"
+          >
             
             {/* Sticky Header */}
             <div className="px-6 py-4 sm:py-5 border-b border-white/10 flex items-center justify-between bg-[#080808]/90 backdrop-blur-md shrink-0">
@@ -1132,7 +1150,12 @@ export default function AdminClient() {
             </div>
 
             {/* Scrollable Form Body */}
-            <form onSubmit={handleSaveMember} id="member-form" className="p-6 space-y-4 font-geist overflow-y-auto flex-1 custom-scrollbar">
+            <form 
+              onSubmit={handleSaveMember} 
+              id="member-form" 
+              onWheel={(e) => e.stopPropagation()}
+              className="p-6 space-y-4 font-geist overflow-y-auto flex-1 overscroll-contain touch-pan-y custom-scrollbar"
+            >
               <div>
                 <label className="font-mono text-xs uppercase tracking-wider text-stone-400 block mb-1.5">Member ID Slug *</label>
                 <input
@@ -1240,8 +1263,11 @@ export default function AdminClient() {
 
       {/* ── Sleek & 100% Mobile Responsive EVENT MODAL ── */}
       {showEventModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-xl animate-in fade-in">
-          <div className="liquid-glass rounded-3xl border border-white/15 w-full max-w-lg max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-xl animate-in fade-in">
+          <div 
+            onClick={(e) => e.stopPropagation()} 
+            className="liquid-glass rounded-3xl border border-white/15 w-full max-w-lg max-h-[90vh] flex flex-col shadow-2xl overflow-hidden pointer-events-auto my-auto"
+          >
             
             {/* Sticky Header */}
             <div className="px-6 py-4 sm:py-5 border-b border-white/10 flex items-center justify-between bg-[#080808]/90 backdrop-blur-md shrink-0">
@@ -1258,7 +1284,12 @@ export default function AdminClient() {
             </div>
 
             {/* Scrollable Form Body */}
-            <form onSubmit={handleSaveEvent} id="event-form" className="p-6 space-y-4 font-geist overflow-y-auto flex-1 custom-scrollbar">
+            <form 
+              onSubmit={handleSaveEvent} 
+              id="event-form" 
+              onWheel={(e) => e.stopPropagation()}
+              className="p-6 space-y-4 font-geist overflow-y-auto flex-1 overscroll-contain touch-pan-y custom-scrollbar"
+            >
               <div>
                 <label className="font-mono text-xs uppercase tracking-wider text-stone-400 block mb-1.5">Event ID Slug *</label>
                 <input
@@ -1335,6 +1366,30 @@ export default function AdminClient() {
                 </div>
               </div>
 
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="font-mono text-xs uppercase tracking-wider text-stone-400 block mb-1.5">Registration Link (URL)</label>
+                  <input
+                    type="text"
+                    value={eventForm.registration_link}
+                    onChange={(e) => setEventForm({ ...eventForm, registration_link: e.target.value })}
+                    placeholder="https://..."
+                    className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none font-mono text-xs"
+                  />
+                </div>
+
+                <div>
+                  <label className="font-mono text-xs uppercase tracking-wider text-stone-400 block mb-1.5">Problem Statement (PS) Link (URL)</label>
+                  <input
+                    type="text"
+                    value={eventForm.ps_link}
+                    onChange={(e) => setEventForm({ ...eventForm, ps_link: e.target.value })}
+                    placeholder="https://..."
+                    className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none font-mono text-xs"
+                  />
+                </div>
+              </div>
+
               <div>
                 <label className="font-mono text-xs uppercase tracking-wider text-stone-400 block mb-1.5">Event Description</label>
                 <textarea
@@ -1370,8 +1425,11 @@ export default function AdminClient() {
 
       {/* ── Sleek & 100% Mobile Responsive MANAGER MODAL ── */}
       {showManagerModal && userRole === "master" && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-xl animate-in fade-in">
-          <div className="liquid-glass rounded-3xl border border-emerald-500/30 w-full max-w-lg sm:max-w-xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-xl animate-in fade-in">
+          <div 
+            onClick={(e) => e.stopPropagation()}
+            className="liquid-glass rounded-3xl border border-emerald-500/30 w-full max-w-lg sm:max-w-xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden pointer-events-auto my-auto"
+          >
             
             {/* Sticky Header */}
             <div className="px-6 py-4 sm:py-5 border-b border-emerald-500/20 flex items-center justify-between bg-[#080808]/90 backdrop-blur-md shrink-0">
@@ -1388,7 +1446,12 @@ export default function AdminClient() {
             </div>
 
             {/* Scrollable Form Body */}
-            <form onSubmit={handleSaveManager} id="manager-form" className="p-6 space-y-4 font-geist overflow-y-auto flex-1 custom-scrollbar">
+            <form 
+              onSubmit={handleSaveManager} 
+              id="manager-form" 
+              onWheel={(e) => e.stopPropagation()}
+              className="p-6 space-y-4 font-geist overflow-y-auto flex-1 overscroll-contain touch-pan-y custom-scrollbar"
+            >
               <div>
                 <label className="font-mono text-xs uppercase tracking-wider text-stone-400 block mb-1.5">Username *</label>
                 <input

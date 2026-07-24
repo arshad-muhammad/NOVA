@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { ExternalLink, FileText } from "lucide-react";
 
 interface EventItem {
   id: string;
@@ -11,6 +12,7 @@ interface EventItem {
   status: "locked" | "open" | "active";
   details: string[];
   link?: string;
+  psLink?: string;
 }
 
 interface TrackPageClientProps {
@@ -47,7 +49,8 @@ export default function TrackPageClient({
                 ev.format ? `Format: ${ev.format}` : "Qualifier Event",
                 ev.description || "NOVA 2026 Innovation Challenge Qualifier"
               ],
-              link: "#"
+              link: ev.registration_link || "#",
+              psLink: ev.ps_link || ""
             }));
             setEvents(mapped);
           }
@@ -146,20 +149,34 @@ export default function TrackPageClient({
                     </ul>
                   </div>
 
-                  {/* Register Button */}
+                  {/* Action Buttons: View PS & Register */}
                   {isLocked ? (
                     <div className="w-full mt-6 py-2.5 bg-white/[0.01] border border-white/5 text-center text-xs font-mono tracking-widest uppercase text-white/30 rounded-lg select-none">
                       Yet to Reveal
                     </div>
                   ) : (
-                    <a
-                      href={event.link || "#"}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full mt-6 py-2.5 bg-white/[0.03] hover:bg-white/[0.08] border border-white/25 hover:border-white/50 text-center text-xs font-mono tracking-widest uppercase text-white rounded-lg transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.05)] cursor-pointer"
-                    >
-                      Register Now
-                    </a>
+                    <div className="w-full mt-6 flex flex-col sm:flex-row gap-2.5">
+                      {event.psLink && event.psLink.trim() !== "" && (
+                        <a
+                          href={event.psLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 py-2.5 bg-white/10 hover:bg-white/20 border border-white/30 text-center text-xs font-mono tracking-widest uppercase text-white rounded-lg transition-all duration-300 cursor-pointer flex items-center justify-center gap-1.5"
+                        >
+                          <FileText className="w-3.5 h-3.5" />
+                          <span>View PS</span>
+                        </a>
+                      )}
+                      <a
+                        href={event.link || "#"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 py-2.5 bg-white hover:bg-stone-200 text-stone-950 font-bold text-center text-xs font-mono tracking-widest uppercase rounded-lg transition-all duration-300 cursor-pointer flex items-center justify-center gap-1.5 shadow-lg"
+                      >
+                        <span>Register Now</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
                   )}
                 </div>
               );

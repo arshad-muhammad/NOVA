@@ -22,8 +22,8 @@ export async function POST(req: NextRequest) {
     await initDatabase();
     const p = getPool();
     await p.query(
-      `INSERT INTO nova_events (id, track_id, title, event_date, location, format, is_locked, description)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO nova_events (id, track_id, title, event_date, location, format, is_locked, description, registration_link, ps_link)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         ev.id,
         ev.track_id,
@@ -32,7 +32,9 @@ export async function POST(req: NextRequest) {
         ev.location || "",
         ev.format || "Roadshow",
         ev.is_locked ? 1 : 0,
-        ev.description || ""
+        ev.description || "",
+        ev.registration_link || "",
+        ev.ps_link || ""
       ]
     );
 
@@ -52,7 +54,7 @@ export async function PUT(req: NextRequest) {
     await initDatabase();
     const p = getPool();
     await p.query(
-      `UPDATE nova_events SET track_id=?, title=?, event_date=?, location=?, format=?, is_locked=?, description=?
+      `UPDATE nova_events SET track_id=?, title=?, event_date=?, location=?, format=?, is_locked=?, description=?, registration_link=?, ps_link=?
        WHERE id=?`,
       [
         ev.track_id,
@@ -62,6 +64,8 @@ export async function PUT(req: NextRequest) {
         ev.format,
         ev.is_locked ? 1 : 0,
         ev.description,
+        ev.registration_link || "",
+        ev.ps_link || "",
         ev.id
       ]
     );

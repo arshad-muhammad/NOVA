@@ -119,10 +119,20 @@ export async function initDatabase() {
         format VARCHAR(100) DEFAULT 'Roadshow',
         is_locked BOOLEAN DEFAULT FALSE,
         description TEXT,
+        registration_link TEXT,
+        ps_link TEXT,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         INDEX idx_track (track_id)
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
     `);
+
+    // Auto-migrate columns if table already exists
+    try {
+      await p.query(`ALTER TABLE nova_events ADD COLUMN registration_link TEXT`);
+    } catch (e) {}
+    try {
+      await p.query(`ALTER TABLE nova_events ADD COLUMN ps_link TEXT`);
+    } catch (e) {}
 
     // Seed nova_team if empty
     const [teamRows]: any = await p.query(`SELECT COUNT(*) as count FROM nova_team`);
