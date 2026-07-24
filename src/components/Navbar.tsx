@@ -21,9 +21,9 @@ export default function Navbar() {
   const navItems = [
     { name: "Home", link: isHome ? "#discover" : "/#discover" },
     { name: "About", link: isHome ? "#experience" : "/#experience" },
-    { name: "Timeline", link: isHome ? "#journey" : "/#journey" },
     { name: "Tracks", link: isHome ? "#tracks" : "/#tracks" },
     { name: "Sponsors", link: isHome ? "#sponsors" : "/#sponsors" },
+    { name: "Contact", link: "/contact" },
     { name: "Team", link: "/team" },
   ];
 

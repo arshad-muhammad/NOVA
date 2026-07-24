@@ -243,7 +243,7 @@ export default function About() {
               transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="text-white/80 font-geist font-light text-lg sm:text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed"
             >
-              NOVA is a four-month international innovation program, running August to November 2026, jointly organized by KVGCE Sphere Hive and the Microsoft Club, BITS Pilani Dubai Campus.
+              NOVA is a four-month international innovation program, running August to November 2026, jointly organized by KVGCE Sphere Hive and the Microsoft Tech Club, BITS Pilani Dubai Campus.
             </motion.p>
             
             {/* Second Paragraph */}

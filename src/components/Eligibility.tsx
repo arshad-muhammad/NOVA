@@ -18,15 +18,38 @@ export default function Eligibility() {
   const [preloaded, setPreloaded] = useState(false);
   const lastFrameIndexRef = useRef<number | null>(null);
 
+  const [displayedText, setDisplayedText] = useState("");
   const [wordIndex, setWordIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
 
-  // Cycle through keywords every 2 seconds
+  // Typewriter effect cycling through keywords
   useEffect(() => {
-    const interval = setInterval(() => {
+    const currentWord = WORDS[wordIndex];
+    let timer: NodeJS.Timeout;
+
+    if (!isDeleting && displayedText !== currentWord) {
+      // Type next character
+      timer = setTimeout(() => {
+        setDisplayedText(currentWord.slice(0, displayedText.length + 1));
+      }, 100);
+    } else if (!isDeleting && displayedText === currentWord) {
+      // Pause at full word
+      timer = setTimeout(() => {
+        setIsDeleting(true);
+      }, 1800);
+    } else if (isDeleting && displayedText !== "") {
+      // Erase last character
+      timer = setTimeout(() => {
+        setDisplayedText(currentWord.slice(0, displayedText.length - 1));
+      }, 50);
+    } else if (isDeleting && displayedText === "") {
+      // Move to next word
+      setIsDeleting(false);
       setWordIndex((prev) => (prev + 1) % WORDS.length);
-    }, 2000);
-    return () => clearInterval(interval);
-  }, []);
+    }
+
+    return () => clearTimeout(timer);
+  }, [displayedText, isDeleting, wordIndex]);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -206,29 +229,23 @@ export default function Eligibility() {
             {/* OPEN FOR (Mid Scroll) */}
             <motion.div
               style={{ opacity: openForOpacity, y: openForY }}
-              className="relative w-full"
+              className="relative w-full flex flex-col items-center justify-center text-center"
             >
-              <span className="text-white/40 text-xs md:text-sm font-mono tracking-[0.35em] uppercase mb-2 md:mb-3 block">
+              <span className="text-white/40 text-xs md:text-sm font-mono tracking-[0.35em] uppercase mb-2 md:mb-3 block text-center">
                 ELIGIBILITY DETAILS
               </span>
-              <div className="flex flex-col items-center justify-center font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl uppercase tracking-wider text-white">
-                <div className="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-4 w-full">
-                  <span>OPEN FOR</span>
-                  <div className="h-[1.2em] w-[220px] sm:w-[260px] md:w-[320px] overflow-hidden relative flex justify-center md:justify-start items-center">
-                    <AnimatePresence mode="wait">
-                      <motion.span
-                        key={wordIndex}
-                        initial={{ y: 15, opacity: 0, filter: "blur(4px)" }}
-                        animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-                        exit={{ y: -15, opacity: 0, filter: "blur(4px)" }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="absolute font-black tracking-widest text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.45)] text-center md:text-left"
-                      >
-                        {WORDS[wordIndex]}
-                      </motion.span>
-                    </AnimatePresence>
-                  </div>
-                </div>
+              <div className="flex items-center justify-center font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl uppercase tracking-wider text-white gap-2 sm:gap-3.5 md:gap-5 px-4 text-center">
+                <span className="whitespace-nowrap font-normal shrink-0">OPEN FOR</span>
+                <span className="inline-flex items-center font-black tracking-widest text-white whitespace-nowrap min-h-[1.3em]">
+                  <span>{displayedText}</span>
+                  <motion.span
+                    animate={{ opacity: [1, 0, 1] }}
+                    transition={{ repeat: Infinity, duration: 0.8, ease: "easeInOut" }}
+                    className="inline-block text-white/90 font-mono font-light ml-1 text-2xl sm:text-3xl md:text-4xl lg:text-5xl"
+                  >
+                    |
+                  </motion.span>
+                </span>
               </div>
             </motion.div>
           </div>
@@ -291,7 +308,7 @@ export default function Eligibility() {
                   <h3 className="font-serif text-base md:text-lg text-white font-normal tracking-wide">Rewards & Perks</h3>
                 </div>
                 <p className="font-sans text-[11px] md:text-xs text-stone-300/80 leading-snug md:leading-relaxed font-light">
-                  Win direct qualification to the Grand Finale, certificates, exclusive goodies, and compete for global recognition.
+                  Certificates, exclusive goodies, and compete for global recognition.
                 </p>
               </motion.div>
             </div>

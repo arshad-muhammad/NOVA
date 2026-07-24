@@ -1,7 +1,7 @@
 # NOVA Project Context
 
 ## Program Definition
-**NOVA - Invent the Infinite** is an international innovation program organized by **KVGCE Sphere Hive** and the **Microsoft Club, BITS Pilani Dubai Campus**.
+**NOVA - Invent the Infinite** is an international innovation program organized by **KVGCE Sphere Hive** and the **Microsoft Tech Club, BITS Pilani Dubai Campus**.
 
 * **Timeline**: August–November 2026.
 * **Core Structure**: Combines workshops, a multi-college roadshow, online innovation challenges, and a grand finale hackathon in Dubai.

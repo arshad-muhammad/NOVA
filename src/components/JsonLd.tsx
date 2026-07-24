@@ -1,7 +1,7 @@
 import React from "react";
 
 interface JsonLdProps {
-  type?: "main" | "team" | "track";
+  type?: "main" | "team" | "track" | "contact";
   trackId?: string;
   trackTitle?: string;
   trackDescription?: string;
@@ -17,14 +17,43 @@ export default function JsonLd({ type = "main", trackId, trackTitle, trackDescri
     "name": "KVGCE Sphere Hive",
     "url": "https://spherehive.in",
     "logo": `${baseUrl}/logo.png`,
-    "sameAs": ["https://spherehive.in"]
+    "sameAs": ["https://spherehive.in"],
+    "email": "spherehive@kvgce.ac.in"
   };
 
   const organizerMTC = {
     "@type": "Organization",
-    "name": "Microsoft Club, BITS Pilani Dubai Campus",
+    "name": "Microsoft Tech Club, BITS Pilani Dubai Campus",
     "url": "https://www.bits-pilani.ac.ae/dubai/",
-    "sameAs": ["https://www.bits-pilani.ac.ae/dubai/"]
+    "sameAs": ["https://www.bits-pilani.ac.ae/dubai/"],
+    "email": "microsofttechclub@dubai.bits-pilani.ac.in"
+  };
+
+  // Contact Page Schema
+  const contactPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact NOVA 2026 Organizing Team",
+    "description": "Get in touch with KVGCE Sphere Hive and Microsoft Tech Club co-organizers for NOVA 2026 hackathon, roadshows, and sponsorships.",
+    "url": `${baseUrl}/contact`,
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "NOVA Program Committee",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "email": "spherehive@kvgce.ac.in",
+          "contactType": "KVGCE Sphere Hive Support",
+          "availableLanguage": ["English"]
+        },
+        {
+          "@type": "ContactPoint",
+          "email": "microsofttechclub@dubai.bits-pilani.ac.in",
+          "contactType": "Microsoft Tech Club BITS Dubai Support",
+          "availableLanguage": ["English"]
+        }
+      ]
+    }
   };
 
   // Main Event Schema
@@ -32,7 +61,7 @@ export default function JsonLd({ type = "main", trackId, trackTitle, trackDescri
     "@context": "https://schema.org",
     "@type": "Hackathon",
     "name": "NOVA - Invent the Infinite | International Innovation Program & Hackathon",
-    "description": "NOVA is an international innovation program and 24-hour hybrid hackathon organized by KVGCE Sphere Hive and Microsoft Club, BITS Pilani Dubai Campus. Features online innovation challenges, multi-college roadshows across India, and a Grand Finale in Dubai.",
+    "description": "NOVA is an international innovation program and 24-hour hybrid hackathon organized by KVGCE Sphere Hive and Microsoft Tech Club, BITS Pilani Dubai Campus. Features online innovation challenges, multi-college roadshows across India, and a Grand Finale in Dubai.",
     "startDate": "2026-08-01T00:00:00+05:30",
     "endDate": "2026-11-15T23:59:59+04:00",
     "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
@@ -78,7 +107,7 @@ export default function JsonLd({ type = "main", trackId, trackTitle, trackDescri
         "name": "What is NOVA Hackathon?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "NOVA is a premier international innovation program and hybrid hackathon organized by KVGCE Sphere Hive and the Microsoft Club, BITS Pilani Dubai Campus, culminating in an international grand finale in Dubai."
+          "text": "NOVA is a premier international innovation program and hybrid hackathon organized by KVGCE Sphere Hive and the Microsoft Tech Club, BITS Pilani Dubai Campus, culminating in an international grand finale in Dubai."
         }
       },
       {
@@ -115,6 +144,8 @@ export default function JsonLd({ type = "main", trackId, trackTitle, trackDescri
     breadcrumbsList.push({ name: orgName ? `Team - ${orgName}` : "Leadership Team", item: `${baseUrl}/team${orgName ? `/${orgName.toLowerCase()}` : ""}` });
   } else if (type === "track" && trackId) {
     breadcrumbsList.push({ name: `Track ${trackId.toUpperCase()} - ${trackTitle || ''}`, item: `${baseUrl}/tracks/${trackId}` });
+  } else if (type === "contact") {
+    breadcrumbsList.push({ name: "Contact Us", item: `${baseUrl}/contact` });
   }
 
   const breadcrumbSchema = {
@@ -142,6 +173,12 @@ export default function JsonLd({ type = "main", trackId, trackTitle, trackDescri
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
+      {type === "contact" && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageSchema) }}
         />
       )}
     </>

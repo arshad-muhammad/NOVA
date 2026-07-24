@@ -9,6 +9,7 @@ interface FAQItem {
   category: "general" | "roadshows" | "finale";
   question: string;
   answer: string;
+  link?: { href: string; label: string };
 }
 
 const faqData: FAQItem[] = [
@@ -16,7 +17,7 @@ const faqData: FAQItem[] = [
     id: "faq-1",
     category: "general",
     question: "What is the NOVA Innovation Program?",
-    answer: "NOVA is a four-month international innovation program running from August to November 2026, organized jointly by KVGCE Sphere Hive and the Microsoft Club, BITS Pilani Dubai Campus. It bridges academic research, software development, and product design sprint qualifiers across multiple colleges into a single international hackathon finale in Dubai."
+    answer: "NOVA is a four-month international innovation program running from August to November 2026, organized jointly by KVGCE Sphere Hive and the Microsoft Tech Club, BITS Pilani Dubai Campus. It bridges academic research, software development, and product design sprint qualifiers across multiple colleges into a single international hackathon finale in Dubai."
   },
   {
     id: "faq-2",
@@ -47,6 +48,13 @@ const faqData: FAQItem[] = [
     category: "finale",
     question: "Where and when will the Grand Finale take place?",
     answer: "The international Grand Finale hackathon is scheduled for November 14 & 15, 2026, hosted physically at the BITS Pilani Dubai Campus in Dubai International Academic City, UAE. Finalists will pitch directly to global tech executives, VCs, and academic judges."
+  },
+  {
+    id: "faq-7",
+    category: "general",
+    question: "How can I contact the organizing team or get support?",
+    answer: "You can reach out directly to the NOVA program committee, KVGCE Sphere Hive, and Microsoft Tech Club co-organizers via our official Contact Hub. Submit inquiries regarding roadshows, sponsorships, or the Dubai finale.",
+    link: { href: "/contact", label: "Visit Official Contact Page" }
   }
 ];
 
@@ -205,8 +213,17 @@ function AccordionItem({ item, isOpen, onToggle }: { item: FAQItem; isOpen: bool
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden"
           >
-            <div className="px-6 pb-6 pt-0 border-t border-white/5 text-stone-300 text-xs md:text-sm leading-relaxed font-sans font-light pt-4">
-              {item.answer}
+            <div className="px-6 pb-6 border-t border-white/5 text-stone-300 text-xs md:text-sm leading-relaxed font-sans font-light pt-4 flex flex-col items-start gap-3">
+              <p>{item.answer}</p>
+              {item.link && (
+                <a
+                  href={item.link.href}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs uppercase tracking-wider transition-all duration-300 group/link"
+                >
+                  <span>{item.link.label}</span>
+                  <span className="group-hover/link:translate-x-1 transition-transform duration-300">→</span>
+                </a>
+              )}
             </div>
           </motion.div>
         )}

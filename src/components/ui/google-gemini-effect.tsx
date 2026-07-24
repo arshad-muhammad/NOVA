@@ -188,7 +188,7 @@ export const GoogleGeminiEffect = ({
           >
             <img src="/SH_LOGO.PNG" alt="Sphere Hive" className="w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 object-contain scale-[1.7]" />
             <span className="text-white/40 font-geist text-xs sm:text-base md:text-lg font-light">x</span>
-            <img src="/BITS_logo.jpeg" alt="Microsoft Club, BITS" className="w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 object-contain rounded-lg" />
+            <img src="/BITS_logo.jpeg" alt="Microsoft Tech Club, BITS" className="w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 object-contain rounded-lg" />
           </motion.div>
         </div>
 

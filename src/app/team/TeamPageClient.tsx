@@ -1,12 +1,12 @@
 "use client";
 
-import { useRef, useTransition } from "react";
+import { useState, useEffect, useRef, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "motion/react";
 import Footer from "../../components/Footer";
 import TeamCard from "../../components/TeamCard";
 import StaggeredFade from "../../components/StaggeredFade";
-import { TEAM_MEMBERS } from "../../constants/team";
+import { TEAM_MEMBERS, TeamMember } from "../../constants/team";
 import { teamFrames } from "../../constants/teamFrames";
 import { Users } from "lucide-react";
 
@@ -21,6 +21,18 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const containerRef = useRef<HTMLDivElement>(null);
+  const [members, setMembers] = useState<TeamMember[]>(TEAM_MEMBERS);
+
+  useEffect(() => {
+    fetch("/api/team")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && data.team && data.team.length > 0) {
+          setMembers(data.team);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   // Smooth hardware-accelerated scroll tracking for 60fps Parallax
   const { scrollYProgress } = useScroll({
@@ -44,8 +56,8 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
 
   // Filter team members based on the organization prop
   const filteredMembers = org
-    ? TEAM_MEMBERS.filter((m) => m.org === org)
-    : TEAM_MEMBERS;
+    ? members.filter((m) => m.org === org)
+    : members;
 
   const handleFilterChange = (path: string) => {
     startTransition(() => {
@@ -105,7 +117,7 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="text-white/70 font-light leading-relaxed text-xs sm:text-sm md:text-base font-geist max-w-2xl"
         >
-          A global collective of developers, designers, and organizers from KVGCE Sphere Hive and Microsoft Club, BITS Pilani Dubai Campus, building the future of code and design.
+          A global collective of developers, designers, and organizers from KVGCE Sphere Hive and Microsoft Tech Club, BITS Pilani Dubai Campus, building the future of code and design.
         </motion.p>
       </motion.div>
 
@@ -146,7 +158,7 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
                   : "text-white/55 hover:text-white hover:bg-white/5"
               }`}
             >
-              MICROSOFT CLUB [MTC]
+              MICROSOFT TECH CLUB [MTC]
             </button>
           </div>
         </div>

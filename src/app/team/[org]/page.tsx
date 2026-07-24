@@ -16,10 +16,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const isSH = org === "sh";
   const orgTitle = isSH
     ? "KVGCE Sphere Hive Team | NOVA 2026"
-    : "Microsoft Club, BITS Pilani Dubai Campus Team | NOVA 2026";
+    : "Microsoft Tech Club, BITS Pilani Dubai Campus Team | NOVA 2026";
   const orgDesc = isSH
     ? "Meet the KVGCE Sphere Hive team leading innovation, roadshows, and technical design for NOVA 2026."
-    : "Meet the Microsoft Club team at BITS Pilani Dubai Campus hosting the NOVA 2026 Grand Finale.";
+    : "Meet the Microsoft Tech Club team at BITS Pilani Dubai Campus hosting the NOVA 2026 Grand Finale.";
 
   return {
     title: orgTitle,
@@ -42,7 +42,7 @@ export default async function OrgTeamPage({ params }: PageProps) {
     notFound();
   }
 
-  const orgName = org === "sh" ? "KVGCE Sphere Hive" : "Microsoft Club BPDC";
+  const orgName = org === "sh" ? "KVGCE Sphere Hive" : "Microsoft Tech Club BPDC";
 
   return (
     <>

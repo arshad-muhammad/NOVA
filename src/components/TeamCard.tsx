@@ -221,7 +221,7 @@ export default function TeamCard({ member, index }: TeamCardProps) {
               <div>
                 <span className="text-white/20 block mb-0.5 text-[6px]">ORGANIZATION</span>
                 <span className="text-white/70 group-hover:text-white transition-all duration-300 font-medium">
-                  {isSH ? "SPHERE HIVE" : "MICROSOFT CLUB"}
+                  {isSH ? "SPHERE HIVE" : "MICROSOFT TECH CLUB"}
                 </span>
               </div>
             </div>

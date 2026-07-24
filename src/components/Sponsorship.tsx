@@ -3,7 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { sponsorsData } from "@/src/constants/sponsors";
-import { ExternalLink, Mail, ShieldCheck, Zap } from "lucide-react";
+import { ExternalLink, Mail, ShieldCheck } from "lucide-react";
 
 export default function Sponsorship() {
   const partnersInfo = [
@@ -42,17 +42,6 @@ export default function Sponsorship() {
       <div className="relative z-10 max-w-7xl mx-auto flex flex-col">
         {/* Section Header */}
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16 md:mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="flex items-center gap-2 font-mono text-xs md:text-sm tracking-[0.35em] text-white/40 uppercase mb-4"
-          >
-            <Zap className="w-3.5 h-3.5 text-white/60" />
-            <span>06 / ORGANIZERS & PARTNERS</span>
-          </motion.div>
-
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

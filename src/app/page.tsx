@@ -41,7 +41,7 @@ export default function App() {
       <Eligibility />
 
       {/* SECTION: TIMELINE */}
-      <div id="timeline" className="relative z-30 bg-[#010101] shadow-[0_-30px_60px_rgba(0,0,0,0.95)]">
+      <div className="relative z-30 bg-[#010101] shadow-[0_-30px_60px_rgba(0,0,0,0.95)]">
         <Timeline />
       </div>
 

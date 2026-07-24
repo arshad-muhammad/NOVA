@@ -175,7 +175,7 @@ async function processAll() {
       }
       
       const securityLevel = status === "LEAD" ? "LEVEL 5 (SYSOP)" : (status === "CORE" ? "LEVEL 4" : "LEVEL 3");
-      const orgName = org === "sh" ? "KVGCE Sphere Hive" : "Microsoft Club BITS Dubai";
+      const orgName = org === "sh" ? "KVGCE Sphere Hive" : "Microsoft Tech Club BITS Dubai";
       const tagline = org === "sh" 
         ? "ROOT LAYER // EXECUTION PROTOCOL" 
         : "COORDINATION NODE // GLOBAL BROADCAST";

@@ -25,7 +25,7 @@ export default function GoogleGeminiEffectDemo() {
         <div className="w-full h-full flex flex-col items-center justify-center">
           <GoogleGeminiEffect
             title="Presented in Partnership"
-            description="Sphere Hive x Microsoft Club, BITS Pilani Dubai Campus"
+            description="Sphere Hive x Microsoft Tech Club, BITS Pilani Dubai Campus"
             pathLengths={[
               pathLengthFirst,
               pathLengthSecond,

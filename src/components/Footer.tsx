@@ -10,7 +10,12 @@ export default function Footer() {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     if (pathname === "/") {
       e.preventDefault();
-      document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
+      const el = document.getElementById(targetId);
+      if (el) {
+        const yOffset = -40;
+        const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
     }
   };
 
@@ -142,6 +147,7 @@ export default function Footer() {
               <li><a href="/conduct" className="hover:text-white transition-colors duration-300">Conduct</a></li>
               <li><a href="/privacy" className="hover:text-white transition-colors duration-300">Privacy</a></li>
               <li><a href="/team" className="hover:text-white transition-colors duration-300">Team Page</a></li>
+              <li><a href="/contact" className="hover:text-white transition-colors duration-300">Contact Us</a></li>
             </ul>
           </div>
         </div>

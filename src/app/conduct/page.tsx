@@ -57,12 +57,12 @@ export default function ConductPage() {
   ];
 
   return (
-    <main className="relative w-full min-h-screen bg-[#010101] text-white pt-32 sm:pt-40 pb-16 px-6 md:px-12 lg:px-16 overflow-hidden">
+    <main className="relative w-full min-h-screen bg-[#010101] text-white pt-32 sm:pt-40 flex flex-col justify-between overflow-x-hidden">
       {/* Background ambient lighting */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-white/2 rounded-full blur-[140px] pointer-events-none z-0" />
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none z-0 opacity-40" />
 
-      <div className="relative z-10 max-w-5xl mx-auto flex flex-col">
+      <div className="relative z-10 max-w-5xl mx-auto flex flex-col px-6 md:px-12 lg:px-16 pb-16 w-full flex-1">
         {/* Page Header */}
         <div className="mb-16 text-center md:text-left border-b border-white/5 pb-12">
           <span className="font-mono text-xs md:text-sm tracking-[0.35em] text-white/40 uppercase mb-4 block">
@@ -115,7 +115,9 @@ export default function ConductPage() {
         </div>
       </div>
 
-      <Footer />
+      <div className="relative z-20 w-full">
+        <Footer />
+      </div>
     </main>
   );
 }

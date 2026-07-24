@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | NOVA - Invent the Infinite",
   },
   description:
-    "Invent the Infinite. NOVA is an international innovation journey organized by KVGCE Sphere Hive and Microsoft Club, BITS Pilani Dubai Campus. Join multi-college roadshows across India, online challenges, and the Grand Finale in Dubai.",
+    "Invent the Infinite. NOVA is an international innovation journey organized by KVGCE Sphere Hive and Microsoft Tech Club, BITS Pilani Dubai Campus. Join multi-college roadshows across India, online challenges, and the Grand Finale in Dubai.",
   verification: {
     google: "u5Mvx2f-v6cmkAWFNm013RprmNs4NCWv5Rn2oqsCBCk",
   },
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     "NOVA Hackathon 2026",
     "BITS Pilani Dubai Hackathon",
     "KVGCE Sphere Hive",
-    "Microsoft Club BPDC",
+    "Microsoft Tech Club BPDC",
     "International Hackathon Dubai",
     "Global AI Sprint",
     "IIT Hackathon Series",
@@ -45,8 +45,8 @@ export const metadata: Metadata = {
     "Sphere Hive KVGCE",
     "Dubai International Academic City",
   ],
-  authors: [{ name: "KVGCE Sphere Hive & Microsoft Club BITS Pilani Dubai" }],
-  creator: "KVGCE Sphere Hive & Microsoft Club BITS Pilani Dubai",
+  authors: [{ name: "KVGCE Sphere Hive & Microsoft Tech Club BITS Pilani Dubai" }],
+  creator: "KVGCE Sphere Hive & Microsoft Tech Club BITS Pilani Dubai",
   publisher: "NOVA Program Committee",
   icons: {
     icon: "/logo.ico",
@@ -93,20 +93,25 @@ export const metadata: Metadata = {
   },
 };
 
+import AnalyticsTracker from "../components/AnalyticsTracker";
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark scroll-smooth">
       <head>
-        <meta name="google-site-verification" content="u5Mvx2f-v6cmkAWFNm013RprmNs4NCWv5Rn2oqsCBCk" />
-        <link rel="icon" href="/logo.ico" sizes="any" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
-          href="https://db.onlinewebfonts.com/c/2bf40ab72ea4897a3fd9b6e48b233a19?family=Garamond"
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap"
           rel="stylesheet"
-          type="text/css"
         />
         <link
           href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap"
@@ -114,6 +119,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased bg-black text-white selection:bg-white selection:text-black">
+        <AnalyticsTracker />
         <DisableInspect />
         <SmoothScroll>
           <SplashScreen>
