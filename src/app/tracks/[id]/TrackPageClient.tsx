@@ -30,7 +30,15 @@ export default function TrackPageClient({
   description,
   initialEvents
 }: TrackPageClientProps) {
-  const [events, setEvents] = useState<EventItem[]>(initialEvents);
+  const sortEventsByStatus = (list: EventItem[]): EventItem[] => {
+    return [...list].sort((a, b) => {
+      const aLocked = a.status === "locked" ? 1 : 0;
+      const bLocked = b.status === "locked" ? 1 : 0;
+      return aLocked - bLocked;
+    });
+  };
+
+  const [events, setEvents] = useState<EventItem[]>(() => sortEventsByStatus(initialEvents));
 
   useEffect(() => {
     fetch("/api/events")
@@ -39,7 +47,7 @@ export default function TrackPageClient({
         if (data.success && data.events && data.events.length > 0) {
           const dbTrackEvents = data.events.filter((ev: any) => ev.track_id === `track-${trackId.toLowerCase()}`);
           if (dbTrackEvents.length > 0) {
-            const mapped = dbTrackEvents.map((ev: any, idx: number) => ({
+            const mapped: EventItem[] = dbTrackEvents.map((ev: any, idx: number) => ({
               id: ev.id || `db-ev-${idx}`,
               title: ev.title,
               institution: ev.location || "TBA Venue",
@@ -52,7 +60,7 @@ export default function TrackPageClient({
               link: ev.registration_link || "#",
               psLink: ev.ps_link || ""
             }));
-            setEvents(mapped);
+            setEvents(sortEventsByStatus(mapped));
           }
         }
       })
