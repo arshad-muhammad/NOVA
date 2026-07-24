@@ -9,7 +9,7 @@ export async function GET() {
   try {
     await initDatabase();
     const p = getPool();
-    const [rows]: any = await p.query(`SELECT * FROM nova_team ORDER BY sort_order ASC, id ASC`);
+    const [rows]: any = await p.query(`SELECT * FROM nova_team ORDER BY memberId ASC, sort_order ASC, id ASC`);
     
     if (rows && rows.length > 0) {
       return NextResponse.json({ success: true, team: rows }, {

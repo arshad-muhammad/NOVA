@@ -54,10 +54,40 @@ export default function TeamPageClient({ org }: TeamPageClientProps) {
   const heroY = useTransform(smoothProgress, [0, 0.35], [0, -50]);
   const heroOpacity = useTransform(smoothProgress, [0, 0.35], [1, 0.4]);
 
+  // Helper function to order members by memberId and interleave 2 SH then 2 MTC
+  const formatTeamMembersOrder = (list: TeamMember[]): TeamMember[] => {
+    const shList = list
+      .filter((m) => m.org === "sh")
+      .sort((a, b) => (a.memberId || "").localeCompare(b.memberId || "", undefined, { numeric: true, sensitivity: "base" }));
+
+    const mtcList = list
+      .filter((m) => m.org === "mtc")
+      .sort((a, b) => (a.memberId || "").localeCompare(b.memberId || "", undefined, { numeric: true, sensitivity: "base" }));
+
+    const result: TeamMember[] = [];
+    let shIdx = 0;
+    let mtcIdx = 0;
+
+    while (shIdx < shList.length || mtcIdx < mtcList.length) {
+      for (let i = 0; i < 2 && shIdx < shList.length; i++) {
+        result.push(shList[shIdx++]);
+      }
+      for (let i = 0; i < 2 && mtcIdx < mtcList.length; i++) {
+        result.push(mtcList[mtcIdx++]);
+      }
+    }
+
+    const others = list.filter((m) => m.org !== "sh" && m.org !== "mtc");
+    result.push(...others);
+    return result;
+  };
+
   // Filter team members based on the organization prop
   const filteredMembers = org
-    ? members.filter((m) => m.org === org)
-    : members;
+    ? members
+        .filter((m) => m.org === org)
+        .sort((a, b) => (a.memberId || "").localeCompare(b.memberId || "", undefined, { numeric: true, sensitivity: "base" }))
+    : formatTeamMembersOrder(members);
 
   const handleFilterChange = (path: string) => {
     startTransition(() => {
