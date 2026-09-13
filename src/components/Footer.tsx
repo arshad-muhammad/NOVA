@@ -30,15 +30,9 @@ export default function Footer() {
   return (
     <footer id="initiatives" className="relative w-full overflow-hidden bg-[#010101] border-t border-white/5 py-16 sm:py-24 px-6 md:px-12 lg:px-16 flex flex-col justify-between min-h-[500px]">
       {/* Looping background video wrapper */}
-      <div className="absolute inset-0 w-full h-full overflow-hidden z-0 pointer-events-none opacity-50 mix-blend-screen">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover object-center"
-          src="https://res.cloudinary.com/dimxynois/video/upload/v1783418729/hf_20260604_125109_19424216-4e2a-4560-b9f2-f1b5f6eb2c2e_camgup.mp4"
-        />
+      {/* Cinematic Ambient Background */}
+      <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none opacity-40 bg-[#010101]">
+        {/* Waiting for the correct video file to be provided */}
       </div>
 
       {/* Beautiful high-contrast dark vignette gradient masking */}

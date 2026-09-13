@@ -9,11 +9,48 @@ export default function SplashScreen({ children }: { children: React.ReactNode }
   const pathname = usePathname();
   const [isLoading, setIsLoading] = useState(true);
 
+  const criticalImages = [
+  "/logo.svg",
+  "/SH_LOGO.PNG",
+  "/BITS_logo.jpeg",
+  "/kvgce-logo.png",
+  "/cave-bg.jpg",
+  "/prize_pool.PNG",
+  "https://res.cloudinary.com/dlxuxd0zc/image/upload/v1784740659/nova/about-frames/frame_000.jpg",
+  "https://res.cloudinary.com/dlxuxd0zc/image/upload/v1784739604/nova/frames/frame_000.jpg",
+  "https://res.cloudinary.com/dlxuxd0zc/image/upload/v1784741569/nova/timeline-frames/frame_000.jpg",
+  "https://res.cloudinary.com/feqfit3u/image/upload/v1784799698/nova/team-frames/frame_001.jpg"
+];
+
   useEffect(() => {
     setIsLoading(true);
-    // Display the splash screen for 1.3 seconds for a smooth 2-second total experience
-    const timer = setTimeout(() => setIsLoading(false), 1300); 
-    return () => clearTimeout(timer);
+    
+    // 1. Preload critical images in the background
+    const preloadPromise = Promise.all(
+      criticalImages.map((src) => {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.src = src;
+          img.onload = resolve;
+          img.onerror = resolve; // resolve anyway so we don't block on error
+        });
+      })
+    );
+
+    // 2. Enforce a minimum display time of 1.3s for smooth animation
+    const minTimePromise = new Promise((resolve) => setTimeout(resolve, 1300));
+    
+    // 3. Enforce a maximum timeout of 4s just in case network is very slow
+    const maxTimePromise = new Promise((resolve) => setTimeout(resolve, 4000));
+
+    // Wait for BOTH (images loaded AND min time passed), OR timeout after max time
+    Promise.race([
+      Promise.all([preloadPromise, minTimePromise]),
+      maxTimePromise
+    ]).then(() => {
+      setIsLoading(false);
+    });
+
   }, [pathname]);
 
   return (
