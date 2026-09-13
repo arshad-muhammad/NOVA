@@ -26,7 +26,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 5 (SYSOP)",
     "tagline": "ROOT LAYER // EXECUTION PROTOCOL",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782832140/spherehive/team/yjgqsqpexur3bcwixamg.jpg",
+    "image": "/SH_LOGO.PNG",
     "imagePosition": "center",
     "order": 0
   },
@@ -41,7 +41,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 5 (SYSOP)",
     "tagline": "ROOT LAYER // EXECUTION PROTOCOL",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782832162/spherehive/team/vgfeascrinrbnpoixj6r.jpg",
+    "image": "/SH_LOGO.PNG",
     "imagePosition": "top",
     "order": 1
   },
@@ -56,7 +56,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 5 (SYSOP)",
     "tagline": "COORDINATION NODE // GLOBAL BROADCAST",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799678/nova/team-members/ameya_wankhede.jpg",
+    "image": "/team-members/mtc/1. Ameiya Wankhede.jpeg",
     "imagePosition": "center",
     "order": 0
   },
@@ -71,7 +71,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 5 (SYSOP)",
     "tagline": "COORDINATION NODE // GLOBAL BROADCAST",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799679/nova/team-members/sri_hari_sai_subramanian.jpg",
+    "image": "/team-members/mtc/2. Sri Hari Sai.jpeg",
     "imagePosition": "center",
     "order": 1
   },
@@ -86,7 +86,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 5 (SYSOP)",
     "tagline": "ROOT LAYER // EXECUTION PROTOCOL",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782832191/spherehive/team/eeokbfibk0iyn3eczj4t.jpg",
+    "image": "/SH_LOGO.PNG",
     "imagePosition": "top",
     "order": 1
   },
@@ -101,7 +101,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 5 (SYSOP)",
     "tagline": "ROOT LAYER // EXECUTION PROTOCOL",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782832208/spherehive/team/zvse9pawybneke7unmlf.jpg",
+    "image": "/SH_LOGO.PNG",
     "imagePosition": "top",
     "order": 1
   },
@@ -116,7 +116,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 4",
     "tagline": "COORDINATION NODE // GLOBAL BROADCAST",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799680/nova/team-members/shahna_shajahan.jpg",
+    "image": "/team-members/mtc/3. Shahna Shajahan.jpg",
     "imagePosition": "center",
     "order": 2
   },
@@ -131,7 +131,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 5 (SYSOP)",
     "tagline": "COORDINATION NODE // GLOBAL BROADCAST",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799683/nova/team-members/jahnavi_angiras.jpg",
+    "image": "/team-members/mtc/4. Jahnavi Angiras.jpg",
     "imagePosition": "center",
     "order": 3
   },
@@ -146,7 +146,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 5 (SYSOP)",
     "tagline": "ROOT LAYER // EXECUTION PROTOCOL",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782832238/spherehive/team/dpohvld3jqbza6urhdhj.jpg",
+    "image": "/SH_LOGO.PNG",
     "imagePosition": "top",
     "order": 5
   },
@@ -161,7 +161,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 4",
     "tagline": "ROOT LAYER // EXECUTION PROTOCOL",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782832260/spherehive/team/kwncv9tbfa836odh0yva.jpg",
+    "image": "/SH_LOGO.PNG",
     "imagePosition": "top",
     "order": 6
   },
@@ -176,7 +176,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 4",
     "tagline": "COORDINATION NODE // GLOBAL BROADCAST",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799685/nova/team-members/chhavi.jpg",
+    "image": "/team-members/mtc/5. Chhavi.jpeg",
     "imagePosition": "center",
     "order": 4
   },
@@ -191,7 +191,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 4",
     "tagline": "COORDINATION NODE // GLOBAL BROADCAST",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799686/nova/team-members/aminta_binu_thomas.jpg",
+    "image": "/team-members/mtc/6. Aminta Thomas.jpeg",
     "imagePosition": "center",
     "order": 5
   },
@@ -206,7 +206,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 5 (SYSOP)",
     "tagline": "ROOT LAYER // EXECUTION PROTOCOL",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782831414/spherehive/team/d7cwd0ykzascdarp3f7v.png",
+    "image": "/SH_LOGO.PNG",
     "imagePosition": "center",
     "order": 6
   },
@@ -221,7 +221,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 5 (SYSOP)",
     "tagline": "ROOT LAYER // EXECUTION PROTOCOL",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782831485/spherehive/team/wrydk8f23jkdbhpuhcsr.jpg",
+    "image": "/SH_LOGO.PNG",
     "imagePosition": "center",
     "order": 7
   },
@@ -251,7 +251,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 4",
     "tagline": "COORDINATION NODE // GLOBAL BROADCAST",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799688/nova/team-members/manogna_raju.jpg",
+    "image": "/team-members/mtc/8. Manogna Raju.jpeg",
     "imagePosition": "center",
     "order": 7
   },
@@ -266,7 +266,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 5 (SYSOP)",
     "tagline": "ROOT LAYER // EXECUTION PROTOCOL",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782891050/spherehive/team/mhcays24zfn4clnqfbaj.jpg",
+    "image": "/SH_LOGO.PNG",
     "imagePosition": "center",
     "order": 8
   },
@@ -281,7 +281,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 5 (SYSOP)",
     "tagline": "ROOT LAYER // EXECUTION PROTOCOL",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782834132/spherehive/team/ckgfme1nwdulo55ufijd.jpg",
+    "image": "/SH_LOGO.PNG",
     "imagePosition": "center",
     "order": 9
   },
@@ -296,7 +296,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 4",
     "tagline": "COORDINATION NODE // GLOBAL BROADCAST",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799689/nova/team-members/shaurya_srivastava.jpg",
+    "image": "/team-members/mtc/9. Shaurya Srivastava.JPG",
     "imagePosition": "center",
     "order": 8
   },
@@ -311,7 +311,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 4",
     "tagline": "COORDINATION NODE // GLOBAL BROADCAST",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799692/nova/team-members/nirenjena_venkatesan.jpg",
+    "image": "/team-members/mtc/10. Nirenjena Venkatesan.jpg",
     "imagePosition": "center 27%",
     "order": 9
   },
@@ -326,7 +326,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 5 (SYSOP)",
     "tagline": "ROOT LAYER // EXECUTION PROTOCOL",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1782835343/spherehive/team/gua01gpd8tolewaqbulr.png",
+    "image": "/SH_LOGO.PNG",
     "imagePosition": "center",
     "order": 10
   },
@@ -341,7 +341,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 5 (SYSOP)",
     "tagline": "ROOT LAYER // EXECUTION PROTOCOL",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/dimxynois/image/upload/v1784400090/spherehive/team/ixl5wg7zziv3txerl80q.jpg",
+    "image": "/SH_LOGO.PNG",
     "imagePosition": "center",
     "order": 11
   },
@@ -356,7 +356,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 4",
     "tagline": "COORDINATION NODE // GLOBAL BROADCAST",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799693/nova/team-members/aravind_renjith.jpg",
+    "image": "/team-members/mtc/11. Aravind Renjith.jpeg",
     "imagePosition": "center",
     "order": 10
   }

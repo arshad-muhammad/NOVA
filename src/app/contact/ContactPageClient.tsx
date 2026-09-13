@@ -59,7 +59,7 @@ export default function ContactPageClient() {
           className="relative w-full h-full"
         >
           <img
-            src="https://res.cloudinary.com/dimxynois/image/upload/v1784857051/ChatGPT_Image_Jul_24_2026_07_06_01_AM_lw4iqf.png"
+            src="/cave-bg.jpg"
             alt="Contact Backdrop"
             className="w-full h-full object-cover object-center brightness-90 opacity-65"
           />
