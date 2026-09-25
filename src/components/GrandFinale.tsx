@@ -38,9 +38,11 @@ export default function GrandFinale({ scrollYProgress }: { scrollYProgress: Moti
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Map the scroll progress [0.78, 1.0] to frame index [0, 79]
+    // Map the scroll progress [0.78, 0.92] to frame index [0, 79]
     // We only want the video to play while we are in the GrandFinale section
-    let normalizedProgress = (progress - 0.78) / (1.0 - 0.78);
+    // By stopping at 0.92, we create a "buffer" where the screen holds completely still
+    // for the remaining 8% of the scroll so the user can read the dates and location comfortably.
+    let normalizedProgress = (progress - 0.78) / (0.92 - 0.78);
     normalizedProgress = Math.max(0, Math.min(1, normalizedProgress));
 
     const frameIndex = Math.min(
@@ -153,7 +155,7 @@ export default function GrandFinale({ scrollYProgress }: { scrollYProgress: Moti
   const sectionOpacity = useTransform(smoothProgress, [0.78, 0.86], [0, 1]);
   
   // Subtle scale-up for the text content as you scroll deeper
-  const textScale = useTransform(smoothProgress, [0.78, 1.0], [0.9, 1.05]);
+  const textScale = useTransform(smoothProgress, [0.78, 0.92], [0.9, 1.05]);
   
   // Parallax horizontal movement (Right to Left) tracking the camera pan
   // Disabled on mobile screens (< 768px) to keep text perfectly centered
@@ -161,7 +163,7 @@ export default function GrandFinale({ scrollYProgress }: { scrollYProgress: Moti
     if (typeof window !== "undefined" && window.innerWidth < 768) {
       return "0vw";
     }
-    const progress = Math.max(0, Math.min(1, (latest - 0.78) / (1.0 - 0.78)));
+    const progress = Math.max(0, Math.min(1, (latest - 0.78) / (0.92 - 0.78)));
     return `${15 - progress * 35}vw`;
   });
 
