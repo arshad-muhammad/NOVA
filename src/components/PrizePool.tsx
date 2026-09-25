@@ -119,30 +119,33 @@ export default function PrizePool() {
           className="absolute inset-0 w-full h-full object-cover z-0 opacity-70"
         />
 
-        {/* Overlay Gradients for depth and blending */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#010101] via-transparent to-[#010101] z-10 pointer-events-none opacity-80" />
-        <div className="absolute inset-0 bg-black/40 mix-blend-multiply z-10 pointer-events-none" />
+        {/* Overlay Gradients for cinematic depth */}
+        {/* Top/Bottom shadow */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#010101] via-transparent to-[#010101] z-10 pointer-events-none opacity-90" />
+        {/* Edge vignette */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#010101_100%)] z-10 pointer-events-none opacity-60 mix-blend-multiply" />
+        {/* Subtle center spotlight to lift typography */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[40vh] bg-white/5 blur-[120px] rounded-full z-10 pointer-events-none" />
 
-        {/* Title & Counter */}
+        {/* Text Composition */}
         <div className="relative z-20 flex flex-col items-center text-center px-6">
-          <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white/90 tracking-wide mb-8 sm:mb-12">
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-light text-white/90 tracking-wide mb-4 sm:mb-6 drop-shadow-lg">
             The Reward
           </h2>
           
-          <div className="flex items-center justify-center">
-            <span className="font-sans text-5xl sm:text-6xl md:text-[90px] lg:text-[120px] font-light text-white/70 mr-2 sm:mr-6 drop-shadow-xl -mt-4 sm:-mt-8">
+          <div className="flex items-baseline justify-center gap-1 sm:gap-3">
+            <span className="font-serif text-5xl sm:text-6xl md:text-[100px] lg:text-[130px] font-light text-white/80 drop-shadow-xl translate-y-[-0.05em]">
               ₹
             </span>
-            <motion.h3 className="font-serif text-7xl sm:text-8xl md:text-[150px] lg:text-[200px] font-light text-white leading-[0.9] tracking-tighter tabular-nums drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)]">
+            <motion.h3 className="font-serif text-6xl sm:text-7xl md:text-[120px] lg:text-[160px] font-normal text-white leading-none tracking-tight tabular-nums drop-shadow-[0_10px_30px_rgba(0,0,0,0.6)]">
               {formattedPrize}
             </motion.h3>
           </div>
           
-          <p className="font-mono text-white/80 text-xs sm:text-sm md:text-base lg:text-lg font-semibold tracking-[0.4em] md:tracking-[0.5em] uppercase mt-12 sm:mt-16 drop-shadow-xl">
+          <p className="font-sans text-white/60 text-[10px] sm:text-xs md:text-sm font-medium tracking-[0.5em] uppercase mt-6 sm:mt-8 drop-shadow-md">
             Prize Pool
           </p>
         </div>
-
       </div>
     </section>
   );
