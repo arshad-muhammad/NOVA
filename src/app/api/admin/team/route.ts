@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
         member.securityLevel || "LEVEL 3",
         member.tagline || (member.org === "sh" ? "ROOT LAYER // EXECUTION PROTOCOL" : "COORDINATION NODE // GLOBAL BROADCAST"),
         member.joined || "AUG 2026",
-        member.image || "https://res.cloudinary.com/dimxynois/image/upload/v1782832140/spherehive/team/yjgqsqpexur3bcwixamg.jpg",
+        member.image || "https://ik.imagekit.io/zwyhhdykxi/spherehive/team/yjgqsqpexur3bcwixamg.jpg?tr=w-1280,q-75,f-auto",
         member.imagePosition || "center",
         member.sort_order ?? 99
       ]

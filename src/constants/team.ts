@@ -26,7 +26,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 5 (SYSOP)",
     "tagline": "ROOT LAYER // EXECUTION PROTOCOL",
     "joined": "AUG 2026",
-    "image": "/SH_LOGO.PNG",
+    "image": "/team-members/sh/Muhammad Arshad.JPG",
     "imagePosition": "center",
     "order": 0
   },
@@ -41,7 +41,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 5 (SYSOP)",
     "tagline": "ROOT LAYER // EXECUTION PROTOCOL",
     "joined": "AUG 2026",
-    "image": "/SH_LOGO.PNG",
+    "image": "/team-members/sh/Mohammed Rahil.jpg",
     "imagePosition": "top",
     "order": 1
   },
@@ -86,7 +86,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 5 (SYSOP)",
     "tagline": "ROOT LAYER // EXECUTION PROTOCOL",
     "joined": "AUG 2026",
-    "image": "/SH_LOGO.PNG",
+    "image": "/team-members/sh/Ritharna P V.jpg",
     "imagePosition": "top",
     "order": 1
   },
@@ -101,7 +101,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 5 (SYSOP)",
     "tagline": "ROOT LAYER // EXECUTION PROTOCOL",
     "joined": "AUG 2026",
-    "image": "/SH_LOGO.PNG",
+    "image": "/team-members/sh/Thanvith B.jpg",
     "imagePosition": "top",
     "order": 1
   },
@@ -146,7 +146,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 5 (SYSOP)",
     "tagline": "ROOT LAYER // EXECUTION PROTOCOL",
     "joined": "AUG 2026",
-    "image": "/SH_LOGO.PNG",
+    "image": "/team-members/sh/Samvrudhi M D.JPG",
     "imagePosition": "top",
     "order": 5
   },
@@ -161,7 +161,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 4",
     "tagline": "ROOT LAYER // EXECUTION PROTOCOL",
     "joined": "AUG 2026",
-    "image": "/SH_LOGO.PNG",
+    "image": "/team-members/sh/Maanya A.jpg",
     "imagePosition": "top",
     "order": 6
   },
@@ -236,7 +236,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 4",
     "tagline": "COORDINATION NODE // GLOBAL BROADCAST",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799687/nova/team-members/sachin_putlur_premkumar.jpg",
+    "image": "/team-members/mtc/sachin_putlur_premkumar.jpg",
     "imagePosition": "center",
     "order": 6
   },

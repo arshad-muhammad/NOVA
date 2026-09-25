@@ -107,10 +107,10 @@ export default function Hero() {
 
               <div className="relative flex flex-col items-center justify-start w-full gap-2 mt-4">
                 <a
-                  href="#tracks"
+                  href="https://unstop.com/p/nova-hackathon-birla-institute-of-technology-science-bits-dubai-campus-1724238"
                   className="w-full bg-white hover:bg-stone-200 text-stone-950 font-mono text-sm uppercase font-bold tracking-widest px-5 py-3 rounded-full flex items-center justify-center gap-1 transition-all duration-300 shadow-lg cursor-pointer shrink-0"
                 >
-                  HACKATHON TRACKS
+                  REGISTER NOW
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
