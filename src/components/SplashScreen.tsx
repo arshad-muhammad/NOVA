@@ -7,6 +7,7 @@ import { Spotlight } from "./ui/spotlight-new";
 import { aboutFrames } from "../constants/aboutFrames";
 import { timelineFrames } from "../constants/timelineFrames";
 import { qualifyFrames } from "../constants/qualifyFrames";
+import { prizeFrames } from "../constants/prizeFrames";
 import { tracksFrames } from "../constants/tracksFrames";
 import { teamFrames } from "../constants/teamFrames";
 
@@ -25,7 +26,8 @@ export default function SplashScreen({ children }: { children: React.ReactNode }
     qualifyFrames[0],
     timelineFrames[0],
     teamFrames[0],
-    tracksFrames[0]
+    tracksFrames[0],
+    prizeFrames[0]
   ];
 
   useEffect(() => {
@@ -63,7 +65,8 @@ export default function SplashScreen({ children }: { children: React.ReactNode }
           ...aboutFrames,
           ...timelineFrames,
           ...qualifyFrames,
-          ...tracksFrames
+          ...tracksFrames,
+          ...prizeFrames
         ];
         
         // Defer this heavy loading so it doesn't interrupt the splash screen exit animation
