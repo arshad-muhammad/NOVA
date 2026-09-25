@@ -95,14 +95,30 @@ export default function PrizePool() {
   });
 
   // Calculate prize pool number based on scroll progress
-  // Count from 0 to 100,000, finishing exactly at frame 70
-  const TARGET_FRAME = 70;
-  const finishProgress = TARGET_FRAME / NUM_FRAMES;
-  
+  // Count from 0 to 100,000 with dynamic pacing:
+  // It slows down noticeably around frame 20 and frame 40 to build anticipation.
   const prizeNumber = useTransform(
     smoothProgress, 
-    [0, finishProgress], 
-    [0, 100000]
+    [
+      0, 
+      18 / NUM_FRAMES, 
+      20 / NUM_FRAMES, 
+      25 / NUM_FRAMES, 
+      38 / NUM_FRAMES, 
+      40 / NUM_FRAMES, 
+      45 / NUM_FRAMES, 
+      70 / NUM_FRAMES
+    ], 
+    [
+      0,          // Start
+      30000,      // Fast climb to 30k
+      35000,      // Hit frame 20
+      38000,      // Slow crawl to 38k (slows down at 20)
+      65000,      // Fast climb to 65k
+      70000,      // Hit frame 40
+      73000,      // Slow crawl to 73k (slows down at 40)
+      100000      // Normal climb to finish at frame 70
+    ]
   );
   
   const formattedPrize = useTransform(prizeNumber, (latest) => 
