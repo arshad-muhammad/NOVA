@@ -125,17 +125,17 @@ export default function PrizePool() {
 
         {/* Title & Counter */}
         <div className="relative z-20 flex flex-col items-center text-center px-6">
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white/80 font-normal mb-8 uppercase tracking-[0.2em]">
+          <h2 className="font-garamond text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-white uppercase tracking-tight mb-4 sm:mb-8">
             The Reward
           </h2>
           
           <div className="flex items-baseline justify-center">
-            <motion.h3 className="font-serif text-7xl sm:text-8xl md:text-[150px] lg:text-[200px] text-white font-bold tracking-tighter tabular-nums drop-shadow-[0_0_50px_rgba(255,255,255,0.3)]">
+            <motion.h3 className="font-garamond text-7xl sm:text-8xl md:text-[150px] lg:text-[200px] font-black text-white leading-[0.9] tracking-tighter tabular-nums drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)]">
               {formattedPrize}
             </motion.h3>
           </div>
           
-          <p className="font-mono text-sm sm:text-base md:text-xl text-white/70 uppercase tracking-[0.4em] mt-8 font-bold">
+          <p className="font-sans text-white/90 text-xs sm:text-sm md:text-base lg:text-lg font-semibold tracking-[0.4em] md:tracking-[0.5em] uppercase mt-6 sm:mt-10 drop-shadow-xl">
             Prize Pool (AED)
           </p>
         </div>
