@@ -46,7 +46,7 @@ export default function Hero() {
           playsInline
           preload="metadata"
           className="w-full h-full object-cover object-center transform-gpu"
-          src="https://ik.imagekit.io/zwyhhdykxi/f_auto,q_auto,w_1280,c_limit/nova/hero-bg.mp4"
+          src="https://res.cloudinary.com/dlxuxd0zc/video/upload/f_auto,q_auto,w_1280,c_limit/nova/hero-bg.mp4"
         />
       </div>
 
