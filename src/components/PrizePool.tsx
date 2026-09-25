@@ -95,8 +95,16 @@ export default function PrizePool() {
   });
 
   // Calculate prize pool number based on scroll progress
-  // Count from 0 to 100,000
-  const prizeNumber = useTransform(smoothProgress, [0, 1], [0, 100000]);
+  // Count from 0 to 100,000, finishing exactly at frame 70
+  const TARGET_FRAME = 70;
+  const finishProgress = TARGET_FRAME / NUM_FRAMES;
+  
+  const prizeNumber = useTransform(
+    smoothProgress, 
+    [0, finishProgress], 
+    [0, 100000]
+  );
+  
   const formattedPrize = useTransform(prizeNumber, (latest) => 
     Math.round(latest).toLocaleString()
   );
