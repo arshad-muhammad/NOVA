@@ -106,7 +106,7 @@ export default function PrizePool() {
   );
   
   const formattedPrize = useTransform(prizeNumber, (latest) => 
-    Math.round(latest).toLocaleString()
+    `₹${Math.round(latest).toLocaleString()}`
   );
 
   return (
@@ -125,18 +125,18 @@ export default function PrizePool() {
 
         {/* Title & Counter */}
         <div className="relative z-20 flex flex-col items-center text-center px-6">
-          <h2 className="font-garamond text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-white uppercase tracking-tight mb-4 sm:mb-8">
+          <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-white uppercase tracking-tight mb-4 sm:mb-8">
             The Reward
           </h2>
           
           <div className="flex items-baseline justify-center">
-            <motion.h3 className="font-garamond text-7xl sm:text-8xl md:text-[150px] lg:text-[200px] font-black text-white leading-[0.9] tracking-tighter tabular-nums drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)]">
+            <motion.h3 className="font-serif text-7xl sm:text-8xl md:text-[150px] lg:text-[200px] font-black text-white leading-[0.9] tracking-tighter tabular-nums drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)]">
               {formattedPrize}
             </motion.h3>
           </div>
           
-          <p className="font-sans text-white/90 text-xs sm:text-sm md:text-base lg:text-lg font-semibold tracking-[0.4em] md:tracking-[0.5em] uppercase mt-6 sm:mt-10 drop-shadow-xl">
-            Prize Pool (AED)
+          <p className="font-mono text-white/90 text-xs sm:text-sm md:text-base lg:text-lg font-semibold tracking-[0.4em] md:tracking-[0.5em] uppercase mt-6 sm:mt-10 drop-shadow-xl">
+            Prize Pool
           </p>
         </div>
 
