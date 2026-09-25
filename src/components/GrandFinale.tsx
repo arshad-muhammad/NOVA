@@ -153,17 +153,7 @@ export default function GrandFinale({ scrollYProgress }: { scrollYProgress: Moti
   const sectionOpacity = useTransform(smoothProgress, [0.78, 0.86], [0, 1]);
   
   // Subtle scale-up for the text content as you scroll deeper
-  const textScale = useTransform(smoothProgress, [0.78, 1.0], [0.9, 1.05]);
-  
-  // Parallax horizontal movement (Right to Left) tracking the camera pan
-  // Disabled on mobile screens (< 768px) to keep text perfectly centered
-  const textX = useTransform(smoothProgress, (latest) => {
-    if (typeof window !== "undefined" && window.innerWidth < 768) {
-      return "0vw";
-    }
-    const progress = Math.max(0, Math.min(1, (latest - 0.78) / (1.0 - 0.78)));
-    return `${15 - progress * 35}vw`;
-  });
+  const textScale = useTransform(smoothProgress, [0.78, 1.0], [0.95, 1.0]);
 
   return (
     <motion.div
@@ -182,58 +172,58 @@ export default function GrandFinale({ scrollYProgress }: { scrollYProgress: Moti
         <canvas
           ref={canvasRef}
           className="w-full h-full object-cover transition-opacity duration-300"
-          style={{ opacity: preloaded ? 0.6 : 0 }}
+          style={{ opacity: preloaded ? 0.8 : 0 }}
         />
-        {/* Vignette and Gradient Overlay for cinematic feel and text readability */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#010101_100%)] pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#010101]/40 via-transparent to-[#010101]/90 pointer-events-none" />
+        {/* Cinematic Vignette and Lighting */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#010101_100%)] pointer-events-none opacity-80 mix-blend-multiply" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#010101]/80 via-transparent to-[#010101]/90 pointer-events-none" />
+        <div className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[50vw] h-[50vh] bg-white/5 blur-[120px] rounded-full pointer-events-none" />
       </div>
 
-      {/* Centered Parallax Text Content */}
+      {/* Asymmetric Editorial Text Content */}
       <motion.div
-        style={{ scale: textScale, x: textX }}
-        className="relative z-10 flex flex-col items-center text-center select-none px-6 max-w-4xl will-change-transform"
+        style={{ scale: textScale }}
+        className="relative z-10 flex flex-col items-center md:items-start text-center md:text-left select-none px-6 md:px-12 lg:px-24 xl:px-32 w-full h-full justify-center max-w-7xl mx-auto will-change-transform"
       >
-        <span className="font-mono text-sm md:text-base tracking-[0.4em] text-white/50 uppercase mb-2 drop-shadow-md">
-          GRAND FINALE
-        </span>
-        
-        <div className="flex flex-col items-center mb-12">
-          <span className="font-garamond text-white text-4xl sm:text-5xl md:text-6xl lg:text-[6.5rem] font-black tracking-tight drop-shadow-xl text-white/90">
-            14 &
+        <div className="flex flex-col items-center md:items-start max-w-xl">
+          <span className="font-sans text-xs sm:text-sm tracking-[0.4em] text-white/60 uppercase mb-4 md:mb-6 drop-shadow-md">
+            GRAND FINALE
           </span>
-          <h2 className="font-garamond text-white text-5xl sm:text-6xl md:text-[7rem] lg:text-[8rem] font-black leading-[0.9] tracking-tighter drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)] mt-1">
-            15
-          </h2>
-          <h3 className="font-sans text-white text-xs sm:text-sm md:text-base lg:text-sm font-semibold tracking-[0.4em] md:tracking-[0.5em] drop-shadow-xl mt-3 md:mt-4">
-            NOVEMBER 2026
-          </h3>
-        </div>
-        
-        <div className="flex flex-col items-center">
-          <div className="w-12 h-[2px] bg-white/20 mb-6" />
-          <p className="font-mono text-xs md:text-sm tracking-[0.3em] text-white/60 uppercase mb-3">
-            LOCATION
-          </p>
-          <p className="font-sans text-base md:text-xl text-stone-300 font-light leading-relaxed max-w-lg drop-shadow-lg">
-            BITS Pilani Dubai Campus,<br /> Dubai International Academic City, Dubai, UAE
-          </p>
+          
+          <div className="flex flex-col items-center md:items-start mb-10 md:mb-16">
+            <h2 className="font-serif text-white text-5xl sm:text-6xl md:text-7xl lg:text-[7.5rem] font-light leading-[1.1] tracking-tight drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)]">
+              14 & 15
+            </h2>
+            <h3 className="font-sans text-white/90 text-sm sm:text-base lg:text-lg font-medium tracking-[0.3em] md:tracking-[0.4em] drop-shadow-xl mt-2 md:mt-4">
+              NOVEMBER 2026
+            </h3>
+          </div>
+          
+          <div className="flex flex-col items-center md:items-start mt-4 md:mt-8">
+            <div className="w-12 md:w-16 h-[1px] bg-white/30 mb-6 md:mb-8" />
+            <p className="font-sans text-[10px] md:text-xs tracking-[0.4em] text-white/50 uppercase mb-3 md:mb-4">
+              LOCATION
+            </p>
+            <p className="font-sans text-sm md:text-base lg:text-lg text-white/80 font-light leading-relaxed max-w-sm drop-shadow-lg">
+              BITS Pilani Dubai Campus,<br /> Dubai International Academic City, Dubai, UAE
+            </p>
+          </div>
         </div>
 
-        {/* Dynamic BounceCards for Mobile (below text) */}
+        {/* Dynamic BounceCards for Mobile (stacked below text) */}
         <AnimatePresence>
           {showCards && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 20 }}
-              transition={{ duration: 0.4 }}
-              className="mt-8 pointer-events-auto flex justify-center w-full max-w-[300px] mx-auto md:hidden"
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className="mt-12 pointer-events-auto flex justify-center w-full max-w-[280px] mx-auto md:hidden"
             >
               <BounceCards
                 images={pilaniImages}
                 containerWidth="100%"
-                containerHeight={200}
+                containerHeight={220}
                 animationDelay={0.1}
                 animationStagger={0.1}
               />
@@ -246,16 +236,16 @@ export default function GrandFinale({ scrollYProgress }: { scrollYProgress: Moti
       <AnimatePresence>
         {showCards && (
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 50 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="absolute right-4 md:right-12 lg:right-24 xl:right-32 top-1/2 -translate-y-1/2 z-30 pointer-events-auto hidden md:flex justify-center w-[400px] lg:w-[500px]"
+            exit={{ opacity: 0, x: 40 }}
+            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute right-6 md:right-12 lg:right-24 xl:right-32 top-1/2 -translate-y-1/2 z-30 pointer-events-auto hidden md:flex justify-center w-[300px] lg:w-[380px]"
           >
             <BounceCards
               images={pilaniImages}
               containerWidth="100%"
-              containerHeight={400}
+              containerHeight={320}
               animationDelay={0.1}
               animationStagger={0.1}
             />
