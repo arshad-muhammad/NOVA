@@ -16,10 +16,10 @@ export default function SplashScreen({ children }: { children: React.ReactNode }
   "/kvgce-logo.png",
   "/cave-bg.jpg",
   "/prize_pool.PNG",
-  "https://res.cloudinary.com/dlxuxd0zc/image/upload/v1784740659/nova/about-frames/frame_000.jpg",
-  "https://res.cloudinary.com/dlxuxd0zc/image/upload/v1784739604/nova/frames/frame_000.jpg",
-  "https://res.cloudinary.com/dlxuxd0zc/image/upload/v1784741569/nova/timeline-frames/frame_000.jpg",
-  "https://res.cloudinary.com/feqfit3u/image/upload/v1784799698/nova/team-frames/frame_001.jpg"
+  "https://ik.imagekit.io/zwyhhdykxi/nova/about-frames/frame_000.jpg?tr=w-1280,q-75,f-auto",
+  "https://ik.imagekit.io/zwyhhdykxi/nova/frames/frame_000.jpg?tr=w-1280,q-75,f-auto",
+  "https://ik.imagekit.io/zwyhhdykxi/nova/timeline-frames/frame_000.jpg?tr=w-1280,q-75,f-auto",
+  "https://ik.imagekit.io/zwyhhdykxi/nova/team-frames/frame_001.jpg?tr=w-1280,q-75,f-auto"
 ];
 
   useEffect(() => {

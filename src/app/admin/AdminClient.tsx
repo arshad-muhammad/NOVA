@@ -290,7 +290,7 @@ export default function AdminClient() {
         securityLevel: "LEVEL 4",
         tagline: "ROOT LAYER // EXECUTION PROTOCOL",
         joined: "AUG 2026",
-        image: "https://res.cloudinary.com/dimxynois/image/upload/v1782832140/spherehive/team/yjgqsqpexur3bcwixamg.jpg",
+        image: "https://ik.imagekit.io/zwyhhdykxi/spherehive/team/yjgqsqpexur3bcwixamg.jpg?tr=w-1280,q-75,f-auto",
         imagePosition: "center",
         sort_order: teamData.length
       });

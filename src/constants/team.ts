@@ -236,7 +236,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     "securityLevel": "LEVEL 4",
     "tagline": "COORDINATION NODE // GLOBAL BROADCAST",
     "joined": "AUG 2026",
-    "image": "https://res.cloudinary.com/feqfit3u/image/upload/v1784799687/nova/team-members/sachin_putlur_premkumar.jpg",
+    "image": "https://ik.imagekit.io/zwyhhdykxi/nova/team-members/sachin_putlur_premkumar.jpg?tr=w-1280,q-75,f-auto",
     "imagePosition": "center",
     "order": 6
   },
