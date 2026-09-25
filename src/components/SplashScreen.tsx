@@ -4,30 +4,36 @@ import { motion, AnimatePresence } from "motion/react";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Spotlight } from "./ui/spotlight-new";
+import { aboutFrames } from "../constants/aboutFrames";
+import { timelineFrames } from "../constants/timelineFrames";
+import { qualifyFrames } from "../constants/qualifyFrames";
+import { tracksFrames } from "../constants/tracksFrames";
+import { teamFrames } from "../constants/teamFrames";
 
 export default function SplashScreen({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [isLoading, setIsLoading] = useState(true);
 
   const criticalImages = [
-  "/logo.svg",
-  "/SH_LOGO.PNG",
-  "/BITS_logo.jpeg",
-  "/kvgce-logo.png",
-  "/cave-bg.jpg",
-  "/prize_pool.PNG",
-  "https://ik.imagekit.io/zwyhhdykxi/nova/about-frames/frame_000.jpg?tr=w-1280,q-75,f-auto",
-  "https://ik.imagekit.io/zwyhhdykxi/nova/frames/frame_000.jpg?tr=w-1280,q-75,f-auto",
-  "https://ik.imagekit.io/zwyhhdykxi/nova/timeline-frames/frame_000.jpg?tr=w-1280,q-75,f-auto",
-  "https://ik.imagekit.io/zwyhhdykxi/nova/team-frames/frame_001.jpg?tr=w-1280,q-75,f-auto"
-];
+    "/logo.svg",
+    "/SH_LOGO.PNG",
+    "/BITS_logo.jpeg",
+    "/kvgce-logo.png",
+    "/cave-bg.jpg",
+    "/prize_pool.PNG",
+    aboutFrames[0],
+    qualifyFrames[0],
+    timelineFrames[0],
+    teamFrames[0],
+    tracksFrames[0]
+  ];
 
   useEffect(() => {
     setIsLoading(true);
     
     // 1. Preload critical images in the background
     const preloadPromise = Promise.all(
-      criticalImages.map((src) => {
+      criticalImages.filter(Boolean).map((src) => {
         return new Promise((resolve) => {
           const img = new Image();
           img.src = src;
@@ -49,6 +55,27 @@ export default function SplashScreen({ children }: { children: React.ReactNode }
       maxTimePromise
     ]).then(() => {
       setIsLoading(false);
+      
+      // Start lazy prefetching all frames in background (don't await these!)
+      // This ensures all the heavy image sequences load quickly for smooth scrolling
+      const prefetchAllFrames = () => {
+        const allFrames = [
+          ...aboutFrames,
+          ...timelineFrames,
+          ...qualifyFrames,
+          ...tracksFrames
+        ];
+        
+        // Defer this heavy loading so it doesn't interrupt the splash screen exit animation
+        setTimeout(() => {
+          allFrames.forEach(url => {
+            const img = new Image();
+            img.src = url;
+          });
+        }, 1500);
+      };
+      
+      prefetchAllFrames();
     });
 
   }, [pathname]);
