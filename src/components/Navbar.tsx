@@ -21,7 +21,7 @@ export default function Navbar() {
   const navItems = [
     { name: "Home", link: isHome ? "#discover" : "/#discover" },
     { name: "About", link: isHome ? "#experience" : "/#experience" },
-    { name: "Register", link: "https://unstop.com/p/nova-hackathon-birla-institute-of-technology-science-bits-dubai-campus-1724238" },
+    { name: "Tracks", link: isHome ? "#tracks" : "/#tracks" },
     { name: "Sponsors", link: isHome ? "#sponsors" : "/#sponsors" },
     { name: "Contact", link: "/contact" },
     { name: "Team", link: "/team" },
@@ -55,7 +55,7 @@ export default function Navbar() {
           <NavItems items={navItems} />
           <div className="flex items-center gap-4">
 
-            <NavbarButton variant="primary" className="bg-white text-black" href="https://unstop.com/p/nova-hackathon-birla-institute-of-technology-science-bits-dubai-campus-1724238" target="_blank" rel="noopener noreferrer">Register</NavbarButton>
+            <NavbarButton variant="primary" className="bg-white text-black" href={isHome ? "#tracks" : "/#tracks"}>Tracks</NavbarButton>
           </div>
         </NavBody>
 
@@ -86,14 +86,12 @@ export default function Navbar() {
             <div className="flex w-full flex-col gap-4 mt-2">
 
               <NavbarButton
-                href="https://unstop.com/p/nova-hackathon-birla-institute-of-technology-science-bits-dubai-campus-1724238"
+                href={isHome ? "#tracks" : "/#tracks"}
                 onClick={() => setIsMobileMenuOpen(false)}
                 variant="primary"
                 className="w-full bg-white text-black"
-                target="_blank"
-                rel="noopener noreferrer"
               >
-                Register
+                Tracks
               </NavbarButton>
             </div>
           </MobileNavMenu>
