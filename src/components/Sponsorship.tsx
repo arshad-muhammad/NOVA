@@ -15,7 +15,7 @@ export default function Sponsorship() {
     },
     {
       ...sponsorsData[1],
-      description: "Official venue partner & co-organizer hosting the International Grand Finale on November 14 & 15, 2026 in Dubai.",
+      description: "Official venue partner & co-organizer hosting the International Grand Finale on November 12 & 13, 2026 in Dubai.",
       accent: "GRAND FINALE VENUE",
       badge: "MTC DUBAI",
     },

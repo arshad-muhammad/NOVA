@@ -70,7 +70,7 @@ export default function RulesPage() {
       id: "06",
       title: "Grand Finale Protocol (Dubai)",
       items: [
-        "Direct finalists must present on-ground at BITS Pilani Dubai Campus on November 14 & 15, 2026.",
+        "Direct finalists must present on-ground at BITS Pilani Dubai Campus on November 12 & 13, 2026.",
         "Finalists will pitch live to an international jury of tech executives, venture capitalists, and academic judges.",
         "Decisions made by the NOVA Grand Jury are final and binding."
       ]

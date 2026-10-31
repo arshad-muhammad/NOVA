@@ -28,5 +28,5 @@
   * **Standardization**: Selection and judging criteria are standardized across all host colleges to ensure fairness.
 
 ### Phase 2: International Grand Finale (Dubai)
-* **Date**: November 14 & 15, 2026.
+* **Date**: November 12 & 13, 2026.
 * **Host Venue**: BITS Pilani Dubai Campus.

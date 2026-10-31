@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     "Global Student Hackathon 2026",
     "AI Build Sprint",
     "DeepTech Hackathon",
-    "November 14 15 Dubai Hackathon",
+    "November 12 13 Dubai Hackathon",
     "Sphere Hive KVGCE",
     "Dubai International Academic City",
   ],
