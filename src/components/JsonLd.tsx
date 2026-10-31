@@ -123,7 +123,7 @@ export default function JsonLd({ type = "main", trackId, trackTitle, trackDescri
         "name": "Where and when is the Grand Finale held?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The NOVA Grand Finale is hosted on-ground at BITS Pilani Dubai Campus in Dubai International Academic City on November 14 & 15, 2026."
+          "text": "The NOVA Grand Finale is hosted on-ground at BITS Pilani Dubai Campus in Dubai International Academic City on November 12 & 13, 2026."
         }
       },
       {

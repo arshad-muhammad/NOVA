@@ -23,6 +23,6 @@ export const steps: QualificationStep[] = [
   {
     num: "04",
     text: "Grand Finale",
-    description: "Compete at the BITS Pilani Dubai Campus on November 14 & 15, 2026, for the grand prize pool and global recognition."
+    description: "Compete at the BITS Pilani Dubai Campus on November 12 & 13, 2026, for the grand prize pool and global recognition."
   }
 ];

@@ -47,7 +47,7 @@ const faqData: FAQItem[] = [
     id: "faq-6",
     category: "finale",
     question: "Where and when will the Grand Finale take place?",
-    answer: "The international Grand Finale hackathon is scheduled for November 14 & 15, 2026, hosted physically at the BITS Pilani Dubai Campus in Dubai International Academic City, UAE. Finalists will pitch directly to global tech executives, VCs, and academic judges."
+    answer: "The international Grand Finale hackathon is scheduled for November 12 & 13, 2026, hosted physically at the BITS Pilani Dubai Campus in Dubai International Academic City, UAE. Finalists will pitch directly to global tech executives, VCs, and academic judges."
   },
   {
     id: "faq-7",

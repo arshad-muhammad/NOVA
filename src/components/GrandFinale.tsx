@@ -202,10 +202,10 @@ export default function GrandFinale({ scrollYProgress }: { scrollYProgress: Moti
         
         <div className="flex flex-col items-center mb-12">
           <span className="font-garamond text-white text-4xl sm:text-5xl md:text-6xl lg:text-[6.5rem] font-black tracking-tight drop-shadow-xl text-white/90">
-            14 &
+            12 &
           </span>
           <h2 className="font-garamond text-white text-5xl sm:text-6xl md:text-[7rem] lg:text-[8rem] font-black leading-[0.9] tracking-tighter drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)] mt-1">
-            15
+            13
           </h2>
           <h3 className="font-sans text-white text-xs sm:text-sm md:text-base lg:text-sm font-semibold tracking-[0.4em] md:tracking-[0.5em] drop-shadow-xl mt-3 md:mt-4">
             NOVEMBER 2026
