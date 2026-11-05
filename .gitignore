@@ -43,3 +43,5 @@ temp_*
 /public/frames/
 /public/videos/
 upload_*.pypublic/team-members/*.zip
+
+.hallmark/

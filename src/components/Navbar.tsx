@@ -25,6 +25,7 @@ export default function Navbar() {
     { name: "Sponsors", link: isHome ? "#sponsors" : "/#sponsors" },
     { name: "Contact", link: "/contact" },
     { name: "Team", link: "/team" },
+    { name: "PS Portal", link: "/problem-statement" },
   ];
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);

@@ -19,8 +19,10 @@ import {
   UserCheck,
   Shield,
   UserPlus,
-  X
+  X,
+  FileCode2
 } from "lucide-react";
+import AdminProblemStatements from "./AdminProblemStatements";
 
 const DEFAULT_MANAGER_PERMISSIONS = {
   role: "manager",
@@ -29,6 +31,7 @@ const DEFAULT_MANAGER_PERMISSIONS = {
     contacts: { view: true, edit: true, delete: false },
     team: { view: true, edit: true, delete: false },
     events: { view: true, edit: true, delete: false },
+    problem_statements: { view: true, edit: true, delete: false },
     managers: { view: false, edit: false, delete: false }
   },
   can_manage_managers: false
@@ -56,12 +59,13 @@ export default function AdminClient() {
       contacts: { view: true, edit: true, delete: true },
       team: { view: true, edit: true, delete: true },
       events: { view: true, edit: true, delete: true },
+      problem_statements: { view: true, edit: true, delete: true },
       managers: { view: true, edit: true, delete: true }
     },
     can_manage_managers: true
   });
 
-  const [activeTab, setActiveTab] = useState<"analytics" | "contacts" | "team" | "events" | "managers">("analytics");
+  const [activeTab, setActiveTab] = useState<"analytics" | "contacts" | "team" | "events" | "problem_statements" | "managers">("analytics");
   const [selectedTrackSubTab, setSelectedTrackSubTab] = useState<"all" | "track-a" | "track-b" | "track-c">("all");
 
   // Data states
@@ -70,6 +74,16 @@ export default function AdminClient() {
   const [teamData, setTeamData] = useState<any[]>([]);
   const [eventsData, setEventsData] = useState<any[]>([]);
   const [managersData, setManagersData] = useState<any[]>([]);
+  const [psData, setPsData] = useState<any[]>([]);
+  const [psSettings, setPsSettings] = useState<any>({
+    isRevealed: false,
+    revealTimestamp: "2026-11-12T09:00:00.000Z",
+    allowReselection: true,
+    announcementTitle: "NOVA 2026 Problem Statement Allocation Protocol",
+    announcementMessage: "Problem Statements are guarded under embargo until official reveal."
+  });
+  const [psSelections, setPsSelections] = useState<any[]>([]);
+  const [psStats, setPsStats] = useState<any>({ totalStatements: 0, revealedStatements: 0, totalTeams: 0, categoryBreakdown: {} });
 
   const [loadingData, setLoadingData] = useState(false);
 
@@ -191,19 +205,26 @@ export default function AdminClient() {
         fetch("/api/admin/analytics").then(r => r.json()),
         fetch("/api/admin/contacts").then(r => r.json()),
         fetch("/api/admin/team").then(r => r.json()),
-        fetch("/api/admin/events").then(r => r.json())
+        fetch("/api/admin/events").then(r => r.json()),
+        fetch("/api/admin/problem-statements").then(r => r.json())
       ];
 
       if (isMaster) {
         promises.push(fetch("/api/admin/managers").then(r => r.json()));
       }
 
-      const [anRes, conRes, teamRes, evRes, mgrRes] = await Promise.all(promises);
+      const [anRes, conRes, teamRes, evRes, psRes, mgrRes] = await Promise.all(promises);
 
       if (anRes?.success) setAnalyticsData(anRes.data);
       if (conRes?.success) setContactsData(conRes.contacts);
       if (teamRes?.success) setTeamData(teamRes.team);
       if (evRes?.success) setEventsData(evRes.events);
+      if (psRes?.success) {
+        setPsData(psRes.statements || []);
+        if (psRes.settings) setPsSettings(psRes.settings);
+        if (psRes.selections) setPsSelections(psRes.selections);
+        if (psRes.stats) setPsStats(psRes.stats);
+      }
       if (mgrRes?.success) setManagersData(mgrRes.managers);
     } catch (err) {
       console.error("Failed to fetch admin data:", err);
@@ -660,6 +681,18 @@ export default function AdminClient() {
             >
               <Calendar className="w-4 h-4" />
               <span>Events ({eventsData.length})</span>
+            </button>
+          )}
+
+          {canView("problem_statements") && (
+            <button
+              onClick={() => setActiveTab("problem_statements")}
+              className={`flex items-center gap-2 font-mono text-xs uppercase tracking-widest px-5 py-3 rounded-xl transition-all cursor-pointer whitespace-nowrap ${
+                activeTab === "problem_statements" ? "bg-amber-400 text-stone-950 font-bold shadow-md" : "text-amber-400/80 hover:text-amber-300"
+              }`}
+            >
+              <FileCode2 className="w-4 h-4" />
+              <span>PS Reveal ({psData.length})</span>
             </button>
           )}
 
@@ -1644,6 +1677,67 @@ export default function AdminClient() {
                     </div>
                   </div>
 
+
+                  {/* Problem Statements Permission */}
+                  <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+                    <span className="text-white font-medium">PS Reveal Control</span>
+                    <div className="flex items-center gap-3">
+                      <label className="flex items-center gap-1.5 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={managerForm.permissions?.tabs?.problem_statements?.view ?? true}
+                          onChange={(e) => setManagerForm({
+                            ...managerForm,
+                            permissions: {
+                              ...managerForm.permissions,
+                              tabs: {
+                                ...managerForm.permissions.tabs,
+                                problem_statements: { ...managerForm.permissions?.tabs?.problem_statements, view: e.target.checked }
+                              }
+                            }
+                          })}
+                          className="w-4 h-4 accent-emerald-400 rounded cursor-pointer"
+                        />
+                        <span>View</span>
+                      </label>
+                      <label className="flex items-center gap-1.5 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={managerForm.permissions?.tabs?.problem_statements?.edit ?? true}
+                          onChange={(e) => setManagerForm({
+                            ...managerForm,
+                            permissions: {
+                              ...managerForm.permissions,
+                              tabs: {
+                                ...managerForm.permissions.tabs,
+                                problem_statements: { ...managerForm.permissions?.tabs?.problem_statements, edit: e.target.checked }
+                              }
+                            }
+                          })}
+                          className="w-4 h-4 accent-emerald-400 rounded cursor-pointer"
+                        />
+                        <span>Add/Edit</span>
+                      </label>
+                      <label className="flex items-center gap-1.5 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={managerForm.permissions?.tabs?.problem_statements?.delete ?? false}
+                          onChange={(e) => setManagerForm({
+                            ...managerForm,
+                            permissions: {
+                              ...managerForm.permissions,
+                              tabs: {
+                                ...managerForm.permissions.tabs,
+                                problem_statements: { ...managerForm.permissions?.tabs?.problem_statements, delete: e.target.checked }
+                              }
+                            }
+                          })}
+                          className="w-4 h-4 accent-emerald-400 rounded cursor-pointer"
+                        />
+                        <span>Delete</span>
+                      </label>
+                    </div>
+                  </div>
                   {/* Events Permission */}
                   <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
                     <span className="text-white font-medium">Events & Tracks Tab</span>

@@ -16,6 +16,20 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/problem-statements",
+        destination: "/problem-statement",
+        permanent: true,
+      },
+      {
+        source: "/ps",
+        destination: "/problem-statement",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
