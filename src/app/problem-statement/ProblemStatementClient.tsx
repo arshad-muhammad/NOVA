@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ShieldCheck,
@@ -14,8 +15,16 @@ import {
   Copy,
   Printer,
   Users,
-  ArrowRight
+  ArrowRight,
+  ArrowUpRight,
+  Sparkles,
+  AlertCircle,
+  ExternalLink,
+  RotateCcw,
+  Check,
+  SlidersHorizontal
 } from "lucide-react";
+import Footer from "@/src/components/Footer";
 import "./problem-statement.css";
 
 interface EvaluationCriterion {
@@ -84,8 +93,8 @@ export default function ProblemStatementClient() {
     isRevealed: false,
     revealTimestamp: "2026-11-12T09:00:00.000Z",
     allowReselection: true,
-    announcementTitle: "NOVA 2026 problem statement allocation protocol",
-    announcementMessage: "Problem statements are guarded under embargo until official reveal.",
+    announcementTitle: "NOVA 2026 Problem Statement Allocation Protocol",
+    announcementMessage: "Problem Statements are guarded under embargo until official reveal by the Hackathon Conveners.",
     hackathonDate: "November 12-13, 2026"
   });
   const [statements, setStatements] = useState<ProblemStatement[]>([]);
@@ -193,7 +202,7 @@ export default function ProblemStatementClient() {
   const handleIdentifyTeam = (e: React.FormEvent) => {
     e.preventDefault();
     if (!teamName.trim() || !leaderName.trim()) {
-      setErrorMessage("Please enter both your team name and leader name.");
+      setErrorMessage("Please enter both your team name and team leader name.");
       return;
     }
 
@@ -276,11 +285,11 @@ export default function ProblemStatementClient() {
   };
 
   const copyMarkdownBrief = (ps: ProblemStatement) => {
-    const brief = `# ${ps.title}\n\nTrack: ${ps.trackName} | Category: ${ps.category} | Difficulty: ${ps.difficulty}\n\n## Summary\n${ps.summary}\n\n## Background & Description\n${ps.description}\n\n## Key Objectives\n${ps.objectives.map((o) => `- ${o}`).join("\n")}\n\n## Deliverables\n${ps.deliverables.map((d) => `- ${d}`).join("\n")}\n\n## Constraints\n${ps.constraints.map((c) => `- ${c}`).join("\n")}\n\n## Evaluation Rubric\n${ps.evaluationCriteria.map((e) => `- ${e.title} (${e.weight}): ${e.description}`).join("\n")}\n`;
+    const brief = `# ${ps.title}\n\nTrack: ${ps.trackName}\nCategory: ${ps.category}\nDifficulty: ${ps.difficulty}\n\n## Executive Summary\n${ps.summary}\n\n## Problem Context & Background\n${ps.description}\n\n## Core Objectives\n${ps.objectives.map((o, idx) => `${idx + 1}. ${o}`).join("\n")}\n\n## Mandatory Deliverables\n${ps.deliverables.map((d, idx) => `${idx + 1}. ${d}`).join("\n")}\n\n## Technical Constraints\n${ps.constraints.map((c) => `- ${c}`).join("\n")}\n\n## Evaluation Rubric\n${ps.evaluationCriteria.map((e) => `- ${e.title} (${e.weight}): ${e.description}`).join("\n")}\n\n---\nNOVA 2026 · Invent the Infinite · International Innovation Program & Dubai Hackathon\n`;
 
     navigator.clipboard.writeText(brief);
     setCopiedId(true);
-    triggerToast("Problem statement brief copied to clipboard");
+    triggerToast("Problem statement brief copied to clipboard (Markdown)");
     setTimeout(() => setCopiedId(false), 2500);
   };
 
@@ -292,110 +301,165 @@ export default function ProblemStatementClient() {
         !searchQuery.trim() ||
         ps.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         ps.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        ps.summary.toLowerCase().includes(searchQuery.toLowerCase());
+        ps.summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        ps.tagline.toLowerCase().includes(searchQuery.toLowerCase());
       return matchTrack && matchQuery;
     });
   }, [statements, selectedTrackFilter, searchQuery]);
 
   return (
-    <div className="ps-root ps-blueprint-grid min-h-screen text-[var(--color-ink)] flex flex-col pt-24 pb-20 px-4 md:px-8 lg:px-12">
+    <div className="relative min-h-screen bg-[#010101] text-white flex flex-col justify-between overflow-x-hidden pt-28 sm:pt-36">
+      {/* ── Background Starfield & Subtle Cosmic Noise ── */}
+      <div
+        className="absolute inset-0 opacity-[0.14] pointer-events-none z-0"
+        style={{
+          backgroundImage: `
+            radial-gradient(1px 1px at 20px 40px,#fff,transparent),
+            radial-gradient(1px 1px at 80px 120px,#fff,transparent),
+            radial-gradient(1px 1px at 150px 60px,#fff,transparent),
+            radial-gradient(1px 1px at 220px 180px,#fff,transparent),
+            radial-gradient(1.5px 1.5px at 60px 200px,#fff,transparent),
+            radial-gradient(1px 1px at 300px 90px,#fff,transparent)
+          `,
+          backgroundRepeat: "repeat",
+          backgroundSize: "340px 240px",
+        }}
+      />
+
+      {/* Atmospheric lighting glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-white/[0.02] rounded-full blur-[150px] pointer-events-none z-0" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.012)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.012)_1px,transparent_1px)] bg-[size:48px_48px] pointer-events-none z-0 opacity-40" />
+
       {/* Toast Notification */}
       <AnimatePresence>
         {successToast && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="fixed top-6 right-6 z-50 ps-well-elevated border border-[var(--color-live)] text-[var(--color-ink)] px-5 py-3 rounded-card flex items-center gap-3 text-sm"
+            initial={{ opacity: 0, y: -20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.95 }}
+            transition={{ duration: 0.3 }}
+            className="fixed top-24 right-6 z-50 liquid-glass border border-emerald-500/30 text-white px-5 py-3.5 rounded-2xl flex items-center gap-3 text-sm shadow-2xl backdrop-blur-xl"
           >
-            <CheckCircle2 className="w-5 h-5 text-[var(--color-live)] shrink-0" />
-            <span className="font-geist">{successToast}</span>
+            <div className="w-6 h-6 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0">
+              <Check className="w-3.5 h-3.5 text-emerald-400" />
+            </div>
+            <span className="font-geist text-stone-200 text-xs sm:text-sm">{successToast}</span>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <div className="max-w-6xl mx-auto w-full flex-1 flex flex-col">
-        {/* Navigation Bar / Top Telemetry Banner */}
-        <header className="ps-well px-5 py-4 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="ps-pulse-live" />
-            <div>
-              <span className="text-xs text-[var(--color-muted)] font-geist">
-                nova 2026 hackathon allocation protocol
-              </span>
-              <h1 className="ps-headline text-lg text-[var(--color-ink)] lowercase">
-                problem statement <span className="ps-verb">reveal</span> portal
-              </h1>
-            </div>
-          </div>
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 md:px-8 lg:px-12 flex-1 flex flex-col pb-20">
+        
+        {/* Navigation Breadcrumb */}
+        <div className="flex items-center justify-between mb-8 no-print">
+          <Link
+            href="/"
+            className="font-mono text-[10px] md:text-xs tracking-widest text-stone-400 hover:text-white transition-colors uppercase flex items-center gap-2 group"
+          >
+            <span className="transition-transform duration-300 group-hover:-translate-x-1">←</span>
+            <span>Return to Home</span>
+          </Link>
 
-          <div className="flex items-center gap-3 flex-wrap">
-            {isIdentified && (
-              <div className="flex items-center gap-2 ps-tag text-xs font-geist">
-                <Users className="w-3.5 h-3.5 text-[var(--color-accent)]" />
-                <span className="text-[var(--color-ink)] font-medium">{teamName}</span>
-                <span className="text-[var(--color-muted)]">({leaderName})</span>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="ml-2 text-[var(--color-accent-2)] hover:underline cursor-pointer"
-                  title="Switch or log out team"
-                >
-                  switch
-                </button>
-              </div>
-            )}
+          <span className="font-mono text-[10px] md:text-xs tracking-widest text-white/40 uppercase">
+            NOVA 2026 // ALLOCATION SYSTEM
+          </span>
+        </div>
 
-            <div className="ps-tag text-xs font-geist">
-              {settings.isRevealed ? (
-                <span className="flex items-center gap-1.5 text-[var(--color-live)]">
-                  <Unlock className="w-3.5 h-3.5" /> portal live
+        {/* Page Hero Header */}
+        <div className="mb-12 border-b border-white/5 pb-10 no-print">
+          <span className="font-mono text-xs md:text-sm tracking-[0.35em] text-white/50 uppercase mb-4 block">
+            INTERNATIONAL INNOVATION HACKATHON
+          </span>
+          <h1 className="font-garamond text-4xl sm:text-6xl md:text-7xl font-normal text-white uppercase tracking-tight leading-tight">
+            PROBLEM STATEMENTS
+          </h1>
+          <p className="font-geist text-stone-300 font-light text-base sm:text-lg max-w-3xl mt-4 leading-relaxed">
+            Official challenge reveal and team allocation portal. Authenticate your team credentials, inspect comprehensive challenge specifications, and lock in your project statement for the Dubai Grand Finale qualifiers.
+          </p>
+
+          {/* Telemetry Status Strip */}
+          <div className="mt-8 liquid-glass rounded-2xl p-4 border border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3 flex-wrap">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
+                <span className={`w-2 h-2 rounded-full ${settings.isRevealed ? "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]" : "bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.6)]"}`} />
+                <span className="font-mono text-[10px] md:text-xs uppercase tracking-widest text-stone-300">
+                  {settings.isRevealed ? "PORTAL LIVE & REVEALED" : "EMBARGO ACTIVE · SEALED"}
                 </span>
+              </div>
+
+              <div className="flex items-center gap-1.5 font-mono text-[10px] md:text-xs text-white/40 tracking-wider uppercase">
+                <span>CONVENER SYNC:</span>
+                <span className="text-white/70">6S ACTIVE</span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 flex-wrap">
+              {isIdentified ? (
+                <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 text-xs font-mono">
+                  <Users className="w-3.5 h-3.5 text-white/70" />
+                  <span className="text-white font-semibold uppercase">{teamName}</span>
+                  <span className="text-white/40 hidden sm:inline">({leaderName})</span>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="ml-2 text-stone-400 hover:text-white underline cursor-pointer uppercase text-[10px] tracking-wider transition-colors"
+                    title="Switch or log out team"
+                  >
+                    Switch
+                  </button>
+                </div>
               ) : (
-                <span className="flex items-center gap-1.5 text-[var(--color-accent)]">
-                  <Lock className="w-3.5 h-3.5" /> embargo active
+                <span className="font-mono text-[10px] md:text-xs text-white/50 tracking-wider uppercase">
+                  GUEST SESSION · CHECK-IN REQUIRED
+                </span>
+              )}
+
+              {currentSelection && (
+                <span className="px-3 py-1.5 rounded-full font-mono text-[10px] md:text-xs uppercase tracking-wider bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                  STATEMENT ALLOCATED
                 </span>
               )}
             </div>
           </div>
-        </header>
+        </div>
 
         {/* ── STAGE 1: TEAM AUTHENTICATION / CHECK-IN GATE ────────── */}
         {!isIdentified && (
-          <div className="flex-1 flex items-center justify-center py-8">
+          <div className="flex-1 flex items-center justify-center py-6 no-print">
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="ps-well-elevated w-full max-w-lg p-6 sm:p-8"
+              transition={{ duration: 0.5 }}
+              className="liquid-glass rounded-3xl p-8 sm:p-12 border border-white/10 w-full max-w-xl mx-auto shadow-2xl relative"
             >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule-2)] flex items-center justify-center text-[var(--color-accent)]">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="text-xs text-[var(--color-muted)] font-geist">
-                    participant qr access
-                  </span>
-                  <h2 className="ps-headline text-2xl text-[var(--color-ink)] lowercase">
-                    authenticate your <span className="ps-verb">team</span>
-                  </h2>
-                </div>
+              <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-center text-white mb-6 mx-auto">
+                <ShieldCheck className="w-7 h-7 text-white/90" />
               </div>
 
-              <p className="text-sm text-[var(--color-muted)] leading-relaxed mb-6 font-geist">
-                You have reached the official problem statement selection terminal for NOVA 2026. Enter your team and leader name to unlock the statements and lock in your challenge.
-              </p>
+              <div className="text-center mb-8">
+                <span className="font-mono text-xs tracking-[0.28em] text-white/50 uppercase block mb-2">
+                  PARTICIPANT CREDENTIALS
+                </span>
+                <h2 className="font-garamond text-3xl sm:text-4xl text-white font-normal uppercase tracking-wide">
+                  AUTHENTICATE YOUR TEAM
+                </h2>
+                <p className="font-geist text-stone-300 font-light text-sm max-w-md mx-auto mt-3 leading-relaxed">
+                  Enter your registered team and team leader details to unlock challenge specifications and record your team’s selection.
+                </p>
+              </div>
 
               {errorMessage && (
-                <div className="mb-4 p-3 rounded-card bg-[var(--color-paper)] border border-[var(--color-error)] text-[var(--color-error)] text-xs font-mono">
-                  {errorMessage}
+                <div className="mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-mono flex items-center gap-3">
+                  <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+                  <span>{errorMessage}</span>
                 </div>
               )}
 
-              <form onSubmit={handleIdentifyTeam} className="space-y-4 font-geist">
+              <form onSubmit={handleIdentifyTeam} className="flex flex-col gap-5 font-geist">
                 <div>
-                  <label className="text-xs text-[var(--color-muted)] lowercase block mb-1.5">
-                    team name *
+                  <label className="font-mono text-xs uppercase tracking-widest text-stone-400 mb-2 block">
+                    Team Name *
                   </label>
                   <input
                     type="text"
@@ -403,65 +467,64 @@ export default function ProblemStatementClient() {
                     value={teamName}
                     onChange={(e) => setTeamName(e.target.value)}
                     placeholder="e.g. Neural Nexus"
-                    className="ps-input w-full px-4 py-3 text-sm font-geist"
+                    className="w-full bg-black/60 border border-white/10 focus:border-white/40 rounded-xl px-4 py-3.5 text-sm text-white placeholder:text-stone-600 focus:outline-none transition-colors font-geist"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs text-[var(--color-muted)] lowercase block mb-1.5">
-                    team leader full name *
+                  <label className="font-mono text-xs uppercase tracking-widest text-stone-400 mb-2 block">
+                    Team Leader Full Name *
                   </label>
                   <input
                     type="text"
                     required
                     value={leaderName}
                     onChange={(e) => setLeaderName(e.target.value)}
-                    placeholder="e.g. Alex Chen"
-                    className="ps-input w-full px-4 py-3 text-sm font-geist"
+                    placeholder="e.g. Alex Morgan"
+                    className="w-full bg-black/60 border border-white/10 focus:border-white/40 rounded-xl px-4 py-3.5 text-sm text-white placeholder:text-stone-600 focus:outline-none transition-colors font-geist"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs text-[var(--color-muted)] lowercase block mb-1.5">
-                      leader contact or phone
+                    <label className="font-mono text-xs uppercase tracking-widest text-stone-400 mb-2 block">
+                      Leader Contact / Phone
                     </label>
                     <input
                       type="text"
                       value={leaderContact}
                       onChange={(e) => setLeaderContact(e.target.value)}
                       placeholder="+971 or +91..."
-                      className="ps-input w-full px-4 py-3 text-sm font-geist"
+                      className="w-full bg-black/60 border border-white/10 focus:border-white/40 rounded-xl px-4 py-3.5 text-sm text-white placeholder:text-stone-600 focus:outline-none transition-colors font-geist"
                     />
                   </div>
                   <div>
-                    <label className="text-xs text-[var(--color-muted)] lowercase block mb-1.5">
-                      team members count
+                    <label className="font-mono text-xs uppercase tracking-widest text-stone-400 mb-2 block">
+                      Team Members Count
                     </label>
                     <select
                       value={membersCount}
                       onChange={(e) => setMembersCount(Number(e.target.value))}
-                      className="ps-input w-full px-4 py-3 text-sm font-geist"
+                      className="w-full bg-black/60 border border-white/10 focus:border-white/40 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none transition-colors font-geist cursor-pointer"
                     >
-                      <option value={2}>2 members</option>
-                      <option value={3}>3 members</option>
-                      <option value={4}>4 members</option>
-                      <option value={5}>5 members</option>
+                      <option value={2} className="bg-stone-900 text-white">2 Members</option>
+                      <option value={3} className="bg-stone-900 text-white">3 Members</option>
+                      <option value={4} className="bg-stone-900 text-white">4 Members</option>
+                      <option value={5} className="bg-stone-900 text-white">5 Members</option>
                     </select>
                   </div>
                 </div>
 
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    className="ps-btn-primary w-full py-3.5 text-sm font-geist lowercase whitespace-nowrap"
-                  >
-                    enter portal and access statements <ArrowRight className="w-4 h-4 ml-1" />
-                  </button>
-                </div>
+                <button
+                  type="submit"
+                  className="w-full mt-3 py-4 rounded-full bg-white hover:bg-stone-200 text-stone-950 font-mono text-xs uppercase font-bold tracking-widest transition-all duration-300 shadow-xl cursor-pointer flex items-center justify-center gap-2"
+                >
+                  <span>Enter Portal & Access Challenges</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
 
-                <p className="text-xs text-[var(--color-muted)] text-center pt-2 font-geist">
-                  persisted session, scan qr at any time to resume
+                <p className="font-mono text-[10px] text-white/40 tracking-wider uppercase text-center mt-2">
+                  Persisted Session · Resume on any device at any time
                 </p>
               </form>
             </motion.div>
@@ -470,59 +533,71 @@ export default function ProblemStatementClient() {
 
         {/* ── STAGE 2: EMBARGO COUNTDOWN HUD (Identified, but Hidden) ── */}
         {isIdentified && !settings.isRevealed && !currentSelection && (
-          <div className="flex-1 flex flex-col items-center justify-center py-6">
+          <div className="flex-1 flex flex-col items-center justify-center py-8 no-print">
             <motion.div
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="ps-well-elevated w-full max-w-3xl p-6 sm:p-10 text-center"
+              transition={{ duration: 0.5 }}
+              className="liquid-glass rounded-3xl p-8 sm:p-14 border border-white/10 w-full max-w-3xl text-center shadow-2xl relative overflow-hidden"
             >
-              <div className="inline-flex items-center gap-2 ps-tag ps-tag-accent mb-6 text-xs font-geist">
+              <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-widest uppercase px-3.5 py-1.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/25 mb-6">
                 <Clock className="w-3.5 h-3.5" />
-                <span>embargo active, official reveal pending</span>
+                <span>EMBARGO SEALED · OFFICIAL UNVEILING PENDING</span>
               </div>
 
-              <h2 className="ps-headline text-3xl sm:text-4xl text-[var(--color-ink)] lowercase mb-4">
-                problem statements <span className="ps-verb">unveiling</span> shortly
+              <h2 className="font-garamond text-3xl sm:text-5xl md:text-6xl text-white font-normal uppercase tracking-tight mb-4">
+                CHALLENGES UNVEILING IN
               </h2>
 
-              <p className="text-sm sm:text-base text-[var(--color-muted)] max-w-xl mx-auto mb-8 font-geist leading-relaxed">
+              <p className="font-geist font-light text-stone-300 text-sm sm:text-base max-w-xl mx-auto mb-10 leading-relaxed">
                 {settings.announcementMessage || "The hackathon problem statements are currently sealed under embargo. The terminal will automatically unlock the moment conveners trigger the live reveal."}
               </p>
 
-              {/* Countdown Readout */}
-              <div className="grid grid-cols-4 gap-3 sm:gap-6 max-w-md mx-auto mb-10">
-                <div className="ps-well p-3 sm:p-4 text-center">
-                  <div className="font-mono text-2xl sm:text-4xl font-bold text-[var(--color-ink)] tabular-nums">
+              {/* Mathematical 4-Column Countdown Grid */}
+              <div className="grid grid-cols-4 gap-3 sm:gap-6 max-w-lg mx-auto mb-10">
+                <div className="liquid-glass rounded-2xl p-4 sm:p-6 border border-white/10 text-center">
+                  <div className="font-mono text-3xl sm:text-5xl md:text-6xl font-light text-white tabular-nums tracking-tight">
                     {String(countdown.days).padStart(2, "0")}
                   </div>
-                  <span className="text-[10px] sm:text-xs text-[var(--color-muted)] lowercase block mt-1 font-geist">days</span>
+                  <span className="font-mono text-[9px] sm:text-[10px] text-white/40 uppercase tracking-[0.25em] block mt-2">
+                    DAYS
+                  </span>
                 </div>
-                <div className="ps-well p-3 sm:p-4 text-center">
-                  <div className="font-mono text-2xl sm:text-4xl font-bold text-[var(--color-ink)] tabular-nums">
+
+                <div className="liquid-glass rounded-2xl p-4 sm:p-6 border border-white/10 text-center">
+                  <div className="font-mono text-3xl sm:text-5xl md:text-6xl font-light text-white tabular-nums tracking-tight">
                     {String(countdown.hours).padStart(2, "0")}
                   </div>
-                  <span className="text-[10px] sm:text-xs text-[var(--color-muted)] lowercase block mt-1 font-geist">hours</span>
+                  <span className="font-mono text-[9px] sm:text-[10px] text-white/40 uppercase tracking-[0.25em] block mt-2">
+                    HOURS
+                  </span>
                 </div>
-                <div className="ps-well p-3 sm:p-4 text-center">
-                  <div className="font-mono text-2xl sm:text-4xl font-bold text-[var(--color-ink)] tabular-nums">
+
+                <div className="liquid-glass rounded-2xl p-4 sm:p-6 border border-white/10 text-center">
+                  <div className="font-mono text-3xl sm:text-5xl md:text-6xl font-light text-white tabular-nums tracking-tight">
                     {String(countdown.minutes).padStart(2, "0")}
                   </div>
-                  <span className="text-[10px] sm:text-xs text-[var(--color-muted)] lowercase block mt-1 font-geist">minutes</span>
+                  <span className="font-mono text-[9px] sm:text-[10px] text-white/40 uppercase tracking-[0.25em] block mt-2">
+                    MINUTES
+                  </span>
                 </div>
-                <div className="ps-well p-3 sm:p-4 text-center">
-                  <div className="font-mono text-2xl sm:text-4xl font-bold text-[var(--color-accent)] tabular-nums">
+
+                <div className="liquid-glass rounded-2xl p-4 sm:p-6 border border-white/10 text-center">
+                  <div className="font-mono text-3xl sm:text-5xl md:text-6xl font-light text-white tabular-nums tracking-tight">
                     {String(countdown.seconds).padStart(2, "0")}
                   </div>
-                  <span className="text-[10px] sm:text-xs text-[var(--color-muted)] lowercase block mt-1 font-geist">seconds</span>
+                  <span className="font-mono text-[9px] sm:text-[10px] text-white/40 uppercase tracking-[0.25em] block mt-2">
+                    SECONDS
+                  </span>
                 </div>
               </div>
 
-              <div className="p-4 rounded-card ps-well flex items-center justify-between gap-4 max-w-lg mx-auto text-left text-xs font-geist">
-                <div className="flex items-center gap-2.5">
-                  <span className="ps-pulse-live" />
-                  <span className="text-[var(--color-muted)]">Live sync polling every 6s</span>
+              <div className="p-4 rounded-xl liquid-glass border border-white/5 flex items-center justify-between gap-4 max-w-md mx-auto text-xs font-mono">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="text-stone-400 tracking-wider">LIVE SYNC EVERY 6S</span>
                 </div>
-                <span className="text-[var(--color-accent)]">{teamName} verified</span>
+                <span className="text-white uppercase font-semibold">{teamName} VERIFIED</span>
               </div>
             </motion.div>
           </div>
@@ -530,140 +605,215 @@ export default function ProblemStatementClient() {
 
         {/* ── STAGE 3: ALLOCATED & LOCKED CARD (Team already made selection) ── */}
         {isIdentified && currentSelection && (
-          <div className="space-y-8 mb-12">
+          <div className="space-y-8 mb-16 print-area">
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              className="ps-well-elevated p-6 sm:p-8 border border-[var(--color-accent)] relative overflow-hidden"
+              transition={{ duration: 0.5 }}
+              className="liquid-glass rounded-3xl p-6 sm:p-10 md:p-12 border border-emerald-500/25 shadow-2xl relative overflow-hidden"
             >
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[var(--color-rule)] mb-6">
+              {/* Dossier Header Bar */}
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/10">
                 <div>
-                  <div className="inline-flex items-center gap-2 ps-tag ps-tag-live text-xs font-geist mb-2">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>challenge allocation confirmed</span>
+                  <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-widest uppercase px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 mb-3">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>ALLOCATION CONFIRMED & REGISTERED</span>
                   </div>
-                  <span className="text-xs text-[var(--color-muted)] block font-geist">
-                    Team {currentSelection.teamName}, leader: {currentSelection.leaderName}
+                  <span className="font-mono text-xs text-white/50 block uppercase tracking-wider">
+                    TEAM: {currentSelection.teamName} · LEADER: {currentSelection.leaderName} {currentSelection.membersCount ? `· ${currentSelection.membersCount} MEMBERS` : ""}
                   </span>
-                  <h2 className="ps-headline text-2xl sm:text-3xl text-[var(--color-ink)] lowercase mt-1">
+                  <h2 className="font-garamond text-3xl sm:text-4xl md:text-5xl text-white font-normal uppercase tracking-tight mt-2 leading-tight">
                     {currentSelection.psTitle}
                   </h2>
                 </div>
 
-                <div className="flex items-center gap-3 shrink-0 flex-wrap">
+                <div className="flex items-center gap-3 shrink-0 flex-wrap no-print">
                   {selectedStatement && (
                     <button
                       type="button"
                       onClick={() => copyMarkdownBrief(selectedStatement)}
-                      className="ps-btn-secondary px-4 py-2.5 text-xs font-geist lowercase whitespace-nowrap"
+                      className="px-4 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 font-mono text-xs text-white uppercase tracking-widest transition-all cursor-pointer flex items-center gap-2"
                     >
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>{copiedId ? "copied" : "copy brief"}</span>
+                      <Copy className="w-3.5 h-3.5 text-white/70" />
+                      <span>{copiedId ? "COPIED BRIEF" : "COPY BRIEF (MD)"}</span>
                     </button>
                   )}
 
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="ps-btn-secondary px-4 py-2.5 text-xs font-geist lowercase whitespace-nowrap"
+                    className="px-4 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 font-mono text-xs text-white uppercase tracking-widest transition-all cursor-pointer flex items-center gap-2"
                   >
-                    <Printer className="w-3.5 h-3.5" />
-                    <span>print brief</span>
+                    <Printer className="w-3.5 h-3.5 text-white/70" />
+                    <span>PRINT DOSSIER</span>
                   </button>
 
                   {settings.allowReselection && (
                     <button
                       type="button"
                       onClick={() => setCurrentSelection(null)}
-                      className="ps-btn-secondary px-4 py-2.5 text-xs font-geist lowercase text-[var(--color-accent)] border-[var(--color-accent)] whitespace-nowrap"
+                      className="px-4 py-2.5 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 font-mono text-xs text-white uppercase tracking-widest transition-all cursor-pointer flex items-center gap-1.5"
                     >
-                      <span>change statement</span>
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>CHANGE STATEMENT</span>
                     </button>
                   )}
                 </div>
               </div>
 
-              {/* Full Problem Statement Details */}
+              {/* Full Problem Statement Dossier */}
               {selectedStatement ? (
-                <div className="space-y-6 font-geist">
-                  <div>
-                    <h3 className="text-xs text-[var(--color-muted)] lowercase mb-2 font-geist">
-                      executive summary
+                <div className="mt-8 space-y-8 font-geist">
+                  {/* Metadata Tags */}
+                  <div className="flex items-center gap-3 flex-wrap">
+                    <span className="font-mono text-[10px] md:text-xs tracking-widest uppercase bg-white/5 border border-white/10 px-3 py-1 rounded-full text-white/80">
+                      {selectedStatement.trackName}
+                    </span>
+                    <span className="font-mono text-[10px] md:text-xs tracking-widest uppercase bg-white/5 border border-white/10 px-3 py-1 rounded-full text-white/80">
+                      {selectedStatement.category}
+                    </span>
+                    <span className="font-mono text-[10px] md:text-xs tracking-widest uppercase bg-white/5 border border-white/10 px-3 py-1 rounded-full text-stone-300">
+                      DIFFICULTY: {selectedStatement.difficulty}
+                    </span>
+                  </div>
+
+                  {/* Tagline */}
+                  {selectedStatement.tagline && (
+                    <div className="font-mono text-xs sm:text-sm text-stone-400 tracking-wider uppercase border-l-2 border-white/30 pl-4 py-1">
+                      {selectedStatement.tagline}
+                    </div>
+                  )}
+
+                  {/* Summary */}
+                  <div className="print-break-inside-avoid">
+                    <h3 className="font-mono text-xs uppercase tracking-widest text-white/50 mb-2">
+                      EXECUTIVE SUMMARY
                     </h3>
-                    <p className="text-sm sm:text-base text-[var(--color-ink)] leading-relaxed">
+                    <p className="font-geist text-base sm:text-lg text-white/90 leading-relaxed font-light">
                       {selectedStatement.summary}
                     </p>
                   </div>
 
-                  <div>
-                    <h3 className="text-xs text-[var(--color-muted)] lowercase mb-2 font-geist">
-                      problem context and scope
+                  {/* Description / Background */}
+                  <div className="print-break-inside-avoid">
+                    <h3 className="font-mono text-xs uppercase tracking-widest text-white/50 mb-2">
+                      PROBLEM CONTEXT & SCOPE
                     </h3>
-                    <p className="text-sm text-[var(--color-ink-2)] leading-relaxed whitespace-pre-line">
+                    <p className="font-geist text-sm sm:text-base text-stone-300 leading-relaxed font-light whitespace-pre-line">
                       {selectedStatement.description}
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[var(--color-rule)]">
-                    <div>
-                      <h3 className="text-xs text-[var(--color-accent)] lowercase mb-2 font-geist">
-                        key objectives
+                  {/* Core Objectives & Deliverables (Two Columns) */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-white/10 print-break-inside-avoid">
+                    <div className="liquid-glass rounded-2xl p-6 border border-white/5">
+                      <h3 className="font-mono text-xs uppercase tracking-widest text-white mb-4 flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                        CORE OBJECTIVES
                       </h3>
-                      <ul className="space-y-1.5 text-xs text-[var(--color-ink)] list-disc pl-4">
+                      <ul className="space-y-3 font-geist text-sm text-stone-300 font-light">
                         {selectedStatement.objectives.map((obj, i) => (
-                          <li key={i}>{obj}</li>
+                          <li key={i} className="flex items-start gap-3">
+                            <span className="font-mono text-xs text-white/40 mt-0.5 shrink-0">
+                              0{i + 1}
+                            </span>
+                            <span className="leading-relaxed">{obj}</span>
+                          </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div>
-                      <h3 className="text-xs text-[var(--color-accent-2)] lowercase mb-2 font-geist">
-                        mandatory deliverables
+                    <div className="liquid-glass rounded-2xl p-6 border border-white/5">
+                      <h3 className="font-mono text-xs uppercase tracking-widest text-white mb-4 flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                        MANDATORY DELIVERABLES
                       </h3>
-                      <ul className="space-y-1.5 text-xs text-[var(--color-ink)] list-disc pl-4">
+                      <ul className="space-y-3 font-geist text-sm text-stone-300 font-light">
                         {selectedStatement.deliverables.map((del, i) => (
-                          <li key={i}>{del}</li>
+                          <li key={i} className="flex items-start gap-3">
+                            <span className="font-mono text-xs text-white/40 mt-0.5 shrink-0">
+                              0{i + 1}
+                            </span>
+                            <span className="leading-relaxed">{del}</span>
+                          </li>
                         ))}
                       </ul>
                     </div>
                   </div>
 
-                  {selectedStatement.constraints.length > 0 && (
-                    <div className="pt-4 border-t border-[var(--color-rule)]">
-                      <h3 className="text-xs text-[var(--color-muted)] lowercase mb-2 font-geist">
-                        technical constraints and stack limits
+                  {/* Technical Constraints */}
+                  {selectedStatement.constraints && selectedStatement.constraints.length > 0 && (
+                    <div className="pt-6 border-t border-white/10 print-break-inside-avoid">
+                      <h3 className="font-mono text-xs uppercase tracking-widest text-white/50 mb-3">
+                        TECHNICAL CONSTRAINTS & STACK LIMITS
                       </h3>
-                      <ul className="space-y-1 text-xs text-[var(--color-muted)] list-disc pl-4">
+                      <ul className="space-y-2 font-geist text-sm text-stone-300 font-light list-disc pl-5">
                         {selectedStatement.constraints.map((c, i) => (
-                          <li key={i}>{c}</li>
+                          <li key={i} className="leading-relaxed">{c}</li>
                         ))}
                       </ul>
                     </div>
                   )}
 
-                  {selectedStatement.evaluationCriteria.length > 0 && (
-                    <div className="pt-4 border-t border-[var(--color-rule)]">
-                      <h3 className="text-xs text-[var(--color-muted)] lowercase mb-3 font-geist">
-                        evaluation rubric and weights
-                      </h3>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+                  {/* Evaluation Rubric Matrix */}
+                  {selectedStatement.evaluationCriteria && selectedStatement.evaluationCriteria.length > 0 && (
+                    <div className="pt-6 border-t border-white/10 print-break-inside-avoid">
+                      <div className="flex items-center justify-between mb-4">
+                        <h3 className="font-mono text-xs uppercase tracking-widest text-white/50">
+                          EVALUATION CRITERIA & WEIGHTS
+                        </h3>
+                        <span className="font-mono text-[10px] text-white/40 tracking-wider uppercase">
+                          TOTAL WEIGHT: 100%
+                        </span>
+                      </div>
+                      
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                         {selectedStatement.evaluationCriteria.map((ec, idx) => (
-                          <div key={idx} className="ps-well p-3">
-                            <div className="flex items-center justify-between mb-1">
-                              <span className="text-xs text-[var(--color-ink)] font-medium font-geist">{ec.title}</span>
-                              <span className="font-mono text-xs text-[var(--color-accent)]">{ec.weight}</span>
+                          <div key={idx} className="liquid-glass rounded-xl p-4 border border-white/5 flex flex-col justify-between">
+                            <div>
+                              <div className="flex items-center justify-between mb-2">
+                                <span className="font-geist text-xs text-white font-medium">{ec.title}</span>
+                                <span className="font-mono text-xs text-white bg-white/10 border border-white/15 px-2 py-0.5 rounded-full font-bold">
+                                  {ec.weight}
+                                </span>
+                              </div>
+                              <p className="font-geist text-xs text-stone-400 font-light leading-relaxed">
+                                {ec.description}
+                              </p>
                             </div>
-                            <p className="text-[11px] text-[var(--color-muted)] leading-tight font-geist">{ec.description}</p>
                           </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Resources Links */}
+                  {selectedStatement.resources && selectedStatement.resources.length > 0 && (
+                    <div className="pt-6 border-t border-white/10 print-break-inside-avoid no-print">
+                      <h3 className="font-mono text-xs uppercase tracking-widest text-white/50 mb-3">
+                        OFFICIAL REFERENCE RESOURCES & DATASETS
+                      </h3>
+                      <div className="flex items-center gap-3 flex-wrap">
+                        {selectedStatement.resources.map((res, i) => (
+                          <a
+                            key={i}
+                            href={res.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-stone-300 hover:text-white transition-all"
+                          >
+                            <span>{res.title}</span>
+                            <ExternalLink className="w-3.5 h-3.5 text-white/50" />
+                          </a>
                         ))}
                       </div>
                     </div>
                   )}
                 </div>
               ) : (
-                <p className="text-sm text-[var(--color-muted)] font-geist">
-                  Allocated to {currentSelection.psTitle}. Loading statement brief...
-                </p>
+                <div className="py-12 text-center font-geist text-stone-400">
+                  Allocated to {currentSelection.psTitle}. Synchronizing challenge details...
+                </div>
               )}
             </motion.div>
           </div>
@@ -671,157 +821,209 @@ export default function ProblemStatementClient() {
 
         {/* ── STAGE 4: STATEMENTS GALLERY & SELECTION (Revealed & Looking to select) ── */}
         {isIdentified && settings.isRevealed && !currentSelection && (
-          <div className="space-y-6">
-            {/* Header & Filter Controls */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[var(--color-rule)]">
+          <div className="space-y-8 no-print">
+            {/* Header & Filter Controls Toolbar */}
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-white/10">
               <div>
-                <span className="text-xs text-[var(--color-muted)] font-geist">
-                  official hackathon day reveal
+                <span className="font-mono text-xs text-white/50 uppercase tracking-[0.25em] block mb-1">
+                  OFFICIAL HACKATHON REVEAL
                 </span>
-                <h2 className="ps-headline text-3xl text-[var(--color-ink)] lowercase">
-                  select your team’s <span className="ps-verb">challenge</span>
+                <h2 className="font-garamond text-3xl sm:text-4xl text-white font-normal uppercase tracking-wide">
+                  SELECT YOUR CHALLENGE
                 </h2>
               </div>
 
               {/* Search & Track Filters */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                {/* Search Bar */}
                 <div className="relative">
-                  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-muted)]" />
+                  <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search problem statements..."
-                    className="ps-input pl-9 pr-4 py-2 text-xs font-geist w-full sm:w-60"
+                    placeholder="Search challenges..."
+                    className="bg-black/60 border border-white/10 focus:border-white/40 rounded-full pl-10 pr-4 py-2.5 text-xs font-geist text-white placeholder:text-stone-500 focus:outline-none transition-colors w-full sm:w-64"
                   />
                 </div>
 
+                {/* Track Filter Pills */}
                 <div className="flex items-center gap-1.5 overflow-x-auto py-1">
-                  {["all", "track-a", "track-b", "track-c"].map((t) => (
-                    <button
-                      key={t}
-                      type="button"
-                      onClick={() => setSelectedTrackFilter(t)}
-                      className={`ps-tag text-xs font-geist cursor-pointer ${
-                        selectedTrackFilter === t ? "ps-tag-accent font-medium" : ""
-                      }`}
-                    >
-                      {t === "all" ? "all tracks" : t.replace("-", " ")}
-                    </button>
-                  ))}
+                  {[
+                    { id: "all", label: "ALL TRACKS" },
+                    { id: "track-a", label: "TRACK A" },
+                    { id: "track-b", label: "TRACK B" },
+                    { id: "track-c", label: "TRACK C" }
+                  ].map((track) => {
+                    const isActive = selectedTrackFilter === track.id;
+                    return (
+                      <button
+                        key={track.id}
+                        type="button"
+                        onClick={() => setSelectedTrackFilter(track.id)}
+                        className={`font-mono text-[10px] md:text-xs uppercase tracking-wider px-3.5 py-2 rounded-full transition-all cursor-pointer whitespace-nowrap ${
+                          isActive
+                            ? "bg-white text-stone-950 font-bold shadow-md"
+                            : "bg-white/5 hover:bg-white/10 border border-white/10 text-white/70 hover:text-white"
+                        }`}
+                      >
+                        {track.label}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
 
-            {/* Error banner if submission fails */}
+            {/* Error Message */}
             {errorMessage && (
-              <div className="p-3 rounded-card bg-[var(--color-paper-2)] border border-[var(--color-error)] text-[var(--color-error)] text-xs font-mono">
-                {errorMessage}
+              <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-mono flex items-center gap-3">
+                <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+                <span>{errorMessage}</span>
               </div>
             )}
 
-            {/* Statements List / Grid */}
+            {/* Statements List Grid */}
             <div className="grid grid-cols-1 gap-6">
               {filteredStatements.length === 0 ? (
-                <div className="ps-well p-12 text-center">
-                  <p className="text-sm text-[var(--color-muted)] font-geist">
-                    No problem statements found matching your filter criteria.
+                <div className="liquid-glass rounded-3xl p-16 text-center border border-white/10">
+                  <p className="font-geist text-stone-400 text-base">
+                    No problem statements found matching your search filter.
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery("");
+                      setSelectedTrackFilter("all");
+                    }}
+                    className="mt-4 px-5 py-2 rounded-full border border-white/15 bg-white/5 font-mono text-xs uppercase tracking-widest text-white hover:bg-white/10 transition-all cursor-pointer"
+                  >
+                    Clear Filter
+                  </button>
                 </div>
               ) : (
                 filteredStatements.map((ps) => {
                   const isExpanded = expandedStatementId === ps.id;
 
                   return (
-                    <div
+                    <motion.div
                       key={ps.id}
-                      className="ps-well p-6 sm:p-7 flex flex-col justify-between transition-colors"
+                      initial={{ opacity: 0, y: 15 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="liquid-glass rounded-3xl p-6 sm:p-8 md:p-10 border border-white/10 hover:border-white/20 transition-all duration-300 shadow-xl flex flex-col justify-between"
                     >
                       <div>
-                        {/* Meta Tags */}
-                        <div className="flex items-center justify-between gap-3 flex-wrap mb-3">
+                        {/* Meta Tags Row */}
+                        <div className="flex items-center justify-between gap-3 flex-wrap mb-4">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="ps-tag ps-tag-accent text-xs font-geist">{ps.trackName}</span>
-                            <span className="ps-tag text-xs font-geist">{ps.category}</span>
-                            <span className="ps-tag text-xs font-geist">{ps.difficulty}</span>
+                            <span className="font-mono text-[10px] md:text-xs tracking-widest uppercase bg-white/10 border border-white/15 px-3 py-1 rounded-full text-white font-medium">
+                              {ps.trackName}
+                            </span>
+                            <span className="font-mono text-[10px] md:text-xs tracking-wider uppercase bg-white/5 border border-white/10 px-3 py-1 rounded-full text-stone-300">
+                              {ps.category}
+                            </span>
+                            <span className="font-mono text-[10px] md:text-xs tracking-wider uppercase px-2.5 py-1 rounded-full border border-white/10 text-white/60">
+                              {ps.difficulty}
+                            </span>
                           </div>
 
                           {ps.teamsCount !== undefined && ps.teamsCount > 0 && (
-                            <span className="text-xs text-[var(--color-muted)] font-geist">
-                              {ps.teamsCount} {ps.teamsCount === 1 ? "team" : "teams"} selected
+                            <span className="font-mono text-[10px] text-white/50 uppercase tracking-wider">
+                              {ps.teamsCount} {ps.teamsCount === 1 ? "TEAM" : "TEAMS"} REGISTERED
                             </span>
                           )}
                         </div>
 
                         {/* Title & Tagline */}
-                        <h3 className="ps-headline text-xl sm:text-2xl text-[var(--color-ink)] lowercase mb-2">
+                        <h3 className="font-serif text-2xl sm:text-3xl text-white font-normal tracking-wide mt-2 mb-2 leading-snug">
                           {ps.title}
                         </h3>
                         {ps.tagline && (
-                          <span className="text-xs text-[var(--color-accent)] block mb-3 font-geist">
+                          <span className="font-mono text-xs text-white/50 uppercase tracking-wider block mb-4">
                             {ps.tagline}
                           </span>
                         )}
 
                         {/* Summary */}
-                        <p className="text-sm text-[var(--color-ink-2)] font-geist leading-relaxed mb-4">
+                        <p className="font-geist font-light text-stone-300 text-sm sm:text-base leading-relaxed mb-6">
                           {ps.summary}
                         </p>
 
-                        {/* Accordion Details */}
+                        {/* Accordion Specification View */}
                         <AnimatePresence>
                           {isExpanded && (
                             <motion.div
                               initial={{ opacity: 0, height: 0 }}
                               animate={{ opacity: 1, height: "auto" }}
                               exit={{ opacity: 0, height: 0 }}
-                              className="overflow-hidden pt-4 border-t border-[var(--color-rule)] space-y-5 text-sm font-geist"
+                              transition={{ duration: 0.3 }}
+                              className="overflow-hidden pt-6 border-t border-white/10 space-y-6 text-sm font-geist"
                             >
                               <div>
-                                <h4 className="text-xs text-[var(--color-muted)] lowercase mb-1.5 font-geist">
-                                  challenge context
+                                <h4 className="font-mono text-xs uppercase tracking-widest text-white/50 mb-2">
+                                  CHALLENGE CONTEXT & SCOPE
                                 </h4>
-                                <p className="text-xs text-[var(--color-ink-2)] leading-relaxed whitespace-pre-line font-geist">
+                                <p className="font-geist text-sm text-stone-300 font-light leading-relaxed whitespace-pre-line">
                                   {ps.description}
                                 </p>
                               </div>
 
-                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div>
-                                  <h4 className="text-xs text-[var(--color-accent)] lowercase mb-1.5 font-geist">
-                                    core objectives
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div className="liquid-glass rounded-2xl p-5 border border-white/5">
+                                  <h4 className="font-mono text-xs uppercase tracking-widest text-white mb-3">
+                                    CORE OBJECTIVES
                                   </h4>
-                                  <ul className="space-y-1 text-xs text-[var(--color-ink)] list-disc pl-4 font-geist">
+                                  <ul className="space-y-2 font-geist text-xs text-stone-300 font-light">
                                     {ps.objectives.map((obj, i) => (
-                                      <li key={i}>{obj}</li>
+                                      <li key={i} className="flex items-start gap-2.5">
+                                        <span className="font-mono text-white/40 mt-0.5">•</span>
+                                        <span>{obj}</span>
+                                      </li>
                                     ))}
                                   </ul>
                                 </div>
-                                <div>
-                                  <h4 className="text-xs text-[var(--color-accent-2)] lowercase mb-1.5 font-geist">
-                                    expected deliverables
+
+                                <div className="liquid-glass rounded-2xl p-5 border border-white/5">
+                                  <h4 className="font-mono text-xs uppercase tracking-widest text-white mb-3">
+                                    EXPECTED DELIVERABLES
                                   </h4>
-                                  <ul className="space-y-1 text-xs text-[var(--color-ink)] list-disc pl-4 font-geist">
+                                  <ul className="space-y-2 font-geist text-xs text-stone-300 font-light">
                                     {ps.deliverables.map((del, i) => (
-                                      <li key={i}>{del}</li>
+                                      <li key={i} className="flex items-start gap-2.5">
+                                        <span className="font-mono text-white/40 mt-0.5">•</span>
+                                        <span>{del}</span>
+                                      </li>
                                     ))}
                                   </ul>
                                 </div>
                               </div>
 
-                              {ps.evaluationCriteria.length > 0 && (
+                              {ps.constraints && ps.constraints.length > 0 && (
                                 <div>
-                                  <h4 className="text-xs text-[var(--color-muted)] lowercase mb-2 font-geist">
-                                    evaluation criteria
+                                  <h4 className="font-mono text-xs uppercase tracking-widest text-white/50 mb-2">
+                                    TECHNICAL CONSTRAINTS
                                   </h4>
-                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                                  <ul className="space-y-1.5 font-geist text-xs text-stone-400 font-light list-disc pl-4">
+                                    {ps.constraints.map((c, i) => (
+                                      <li key={i}>{c}</li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
+
+                              {ps.evaluationCriteria && ps.evaluationCriteria.length > 0 && (
+                                <div>
+                                  <h4 className="font-mono text-xs uppercase tracking-widest text-white/50 mb-3">
+                                    EVALUATION CRITERIA & RUBRIC
+                                  </h4>
+                                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                                     {ps.evaluationCriteria.map((ec, idx) => (
-                                      <div key={idx} className="ps-well p-2.5">
-                                        <div className="flex justify-between font-medium font-geist">
-                                          <span>{ec.title}</span>
-                                          <span className="font-mono text-[var(--color-accent)]">{ec.weight}</span>
+                                      <div key={idx} className="liquid-glass rounded-xl p-3 border border-white/5">
+                                        <div className="flex justify-between items-center mb-1 font-geist text-xs">
+                                          <span className="text-white font-medium">{ec.title}</span>
+                                          <span className="font-mono text-white font-bold">{ec.weight}</span>
                                         </div>
-                                        <span className="text-[11px] text-[var(--color-muted)] block mt-0.5 font-geist">
+                                        <span className="text-[11px] text-stone-400 block font-light leading-snug">
                                           {ec.description}
                                         </span>
                                       </div>
@@ -835,19 +1037,21 @@ export default function ProblemStatementClient() {
                       </div>
 
                       {/* Footer Actions */}
-                      <div className="flex items-center justify-between pt-5 mt-4 border-t border-[var(--color-rule)]">
+                      <div className="flex items-center justify-between pt-6 mt-6 border-t border-white/10 flex-wrap gap-4">
                         <button
                           type="button"
                           onClick={() => setExpandedStatementId(isExpanded ? null : ps.id)}
-                          className="text-xs text-[var(--color-muted)] hover:text-[var(--color-ink)] flex items-center gap-1 cursor-pointer font-geist whitespace-nowrap"
+                          className="font-mono text-xs uppercase tracking-widest text-stone-400 hover:text-white flex items-center gap-1.5 cursor-pointer transition-colors py-1"
                         >
                           {isExpanded ? (
                             <>
-                              <ChevronUp className="w-3.5 h-3.5" /> collapse details
+                              <ChevronUp className="w-3.5 h-3.5" />
+                              <span>COLLAPSE SPECIFICATION</span>
                             </>
                           ) : (
                             <>
-                              <ChevronDown className="w-3.5 h-3.5" /> view full specifications
+                              <ChevronDown className="w-3.5 h-3.5" />
+                              <span>VIEW FULL SPECIFICATION</span>
                             </>
                           )}
                         </button>
@@ -855,13 +1059,13 @@ export default function ProblemStatementClient() {
                         <button
                           type="button"
                           onClick={() => setPendingSelection(ps)}
-                          className="ps-btn-primary px-5 py-2.5 text-xs font-geist lowercase whitespace-nowrap"
+                          className="px-6 py-3 rounded-full bg-white hover:bg-stone-200 text-stone-950 font-mono text-xs uppercase font-bold tracking-widest transition-all duration-300 shadow-xl cursor-pointer flex items-center gap-2"
                         >
-                          <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>select this problem statement</span>
+                          <CheckCircle2 className="w-4 h-4" />
+                          <span>SELECT THIS PROBLEM STATEMENT</span>
                         </button>
                       </div>
-                    </div>
+                    </motion.div>
                   );
                 })
               )}
@@ -870,64 +1074,73 @@ export default function ProblemStatementClient() {
         )}
 
         {/* ── CONFIRMATION MODAL ── */}
-        {pendingSelection && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="ps-well-elevated w-full max-w-lg p-6 sm:p-8"
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-accent)] flex items-center justify-center text-[var(--color-accent)]">
-                  <CheckCircle2 className="w-5 h-5" />
+        <AnimatePresence>
+          {pendingSelection && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.25 }}
+                className="liquid-glass rounded-3xl p-8 sm:p-10 border border-white/20 w-full max-w-lg shadow-2xl relative"
+              >
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-white shrink-0">
+                    <CheckCircle2 className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <span className="font-mono text-[10px] md:text-xs tracking-widest text-white/50 uppercase block">
+                      CONFIRMATION PROTOCOL
+                    </span>
+                    <h3 className="font-garamond text-2xl text-white font-normal uppercase tracking-wide">
+                      LOCK IN STATEMENT
+                    </h3>
+                  </div>
                 </div>
-                <div>
-                  <span className="text-xs text-[var(--color-muted)] font-geist">
-                    confirm challenge allocation
+
+                <div className="liquid-glass rounded-2xl p-5 mb-6 border border-white/10">
+                  <span className="font-mono text-[10px] tracking-widest uppercase bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full text-white inline-block mb-2">
+                    {pendingSelection.trackName}
                   </span>
-                  <h3 className="ps-headline text-xl text-[var(--color-ink)] lowercase">
-                    lock in statement for {teamName}
-                  </h3>
+                  <h4 className="font-serif text-xl text-white font-normal mb-1">
+                    {pendingSelection.title}
+                  </h4>
+                  <p className="font-geist text-xs text-stone-400 font-light mt-2 line-clamp-2">
+                    {pendingSelection.summary}
+                  </p>
                 </div>
-              </div>
 
-              <div className="ps-well p-4 mb-6">
-                <span className="ps-tag ps-tag-accent text-xs font-geist mb-2">
-                  {pendingSelection.trackName}
-                </span>
-                <h4 className="ps-headline text-lg text-[var(--color-ink)] lowercase mb-1">
-                  {pendingSelection.title}
-                </h4>
-                <p className="text-xs text-[var(--color-muted)] font-geist">
-                  {pendingSelection.summary}
-                </p>
-              </div>
+                <div className="p-4 rounded-xl liquid-glass border border-white/5 mb-6 text-xs font-geist text-stone-300 font-light leading-relaxed">
+                  Notice: Confirming this selection records this statement to Team <span className="font-semibold text-white uppercase">{teamName}</span>. Your mentors and evaluators will evaluate your project against these deliverables.
+                </div>
 
-              <div className="p-3 ps-well mb-6 text-xs text-[var(--color-muted)] font-geist">
-                Notice: Once locked, this statement will be registered to your team badge. Your mentors and evaluators will grade your project against these deliverables.
-              </div>
+                <div className="flex items-center justify-end gap-3">
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={() => setPendingSelection(null)}
+                    className="px-5 py-2.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 font-mono text-xs text-white uppercase tracking-widest transition-all cursor-pointer disabled:opacity-50"
+                  >
+                    CANCEL
+                  </button>
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={handleConfirmSelection}
+                    className="px-6 py-2.5 rounded-full bg-white hover:bg-stone-200 text-stone-950 font-mono text-xs uppercase font-bold tracking-widest transition-all cursor-pointer disabled:opacity-50 flex items-center gap-2 shadow-lg"
+                  >
+                    {submitting ? "LOCKING..." : "CONFIRM & LOCK STATEMENT"}
+                  </button>
+                </div>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
+      </div>
 
-              <div className="flex items-center justify-end gap-3">
-                <button
-                  type="button"
-                  disabled={submitting}
-                  onClick={() => setPendingSelection(null)}
-                  className="ps-btn-secondary px-5 py-2.5 text-xs font-geist lowercase whitespace-nowrap"
-                >
-                  cancel
-                </button>
-                <button
-                  type="button"
-                  disabled={submitting}
-                  onClick={handleConfirmSelection}
-                  className="ps-btn-primary px-6 py-2.5 text-xs font-geist lowercase whitespace-nowrap"
-                >
-                  {submitting ? "locking selection..." : "confirm and lock selection"}
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        )}
+      {/* Website Standard Footer */}
+      <div className="no-print">
+        <Footer />
       </div>
     </div>
   );
