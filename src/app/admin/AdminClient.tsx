@@ -1056,6 +1056,33 @@ export default function AdminClient() {
           </div>
         )}
 
+        {/* ── TAB: PROBLEM STATEMENTS (PS REVEAL) ─── */}
+        {activeTab === "problem_statements" && canView("problem_statements") && (
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+              <div>
+                <h2 className="font-serif text-2xl text-amber-400 font-medium">Problem Statements & Reveal Protocol</h2>
+                <p className="font-geist text-xs text-stone-400">Manage challenge statements, embargo state, live release countdown, and participant allocations.</p>
+              </div>
+            </div>
+            <AdminProblemStatements
+              canEdit={canEdit("problem_statements")}
+              canDelete={canDelete("problem_statements")}
+              statements={psData || []}
+              settings={psSettings || {
+                isRevealed: false,
+                revealTimestamp: "2026-11-12T09:00:00.000Z",
+                allowReselection: true,
+                announcementTitle: "NOVA 2026 Problem Statement Allocation Protocol",
+                announcementMessage: "Problem Statements are guarded under embargo until official reveal."
+              }}
+              selections={psSelections || []}
+              stats={psStats || { totalStatements: 0, revealedStatements: 0, totalTeams: 0, categoryBreakdown: {} }}
+              onRefresh={() => fetchAllData(userRole === "master")}
+            />
+          </div>
+        )}
+
         {/* ── TAB 5: MANAGERS & PERMISSIONS (nova_managers) ─── */}
         {activeTab === "managers" && userRole === "master" && (
           <div className="flex flex-col gap-6">

@@ -115,11 +115,27 @@ export default function AdminProblemStatements({
     maxTeams: 0
   });
 
+  // Safe fallback for settings
+  const fallbackSettings: HackathonSettings = {
+    isRevealed: false,
+    revealTimestamp: "2026-11-12T09:00:00.000Z",
+    allowReselection: true,
+    announcementTitle: "NOVA 2026 Problem Statement Allocation Protocol",
+    announcementMessage: "Problem Statements are guarded under embargo until official reveal.",
+    hackathonDate: "2026-11-12"
+  };
+
+  const currentSettings = settings || fallbackSettings;
+  const safeStatements = statements || [];
+  const safeSelections = selections || [];
+
   // Settings State for Tab 3
-  const [settingsForm, setSettingsForm] = useState<HackathonSettings>(settings);
+  const [settingsForm, setSettingsForm] = useState<HackathonSettings>(currentSettings);
 
   React.useEffect(() => {
-    setSettingsForm(settings);
+    if (settings) {
+      setSettingsForm(settings);
+    }
   }, [settings]);
 
   // Handle Master Embargo Toggle
@@ -127,7 +143,7 @@ export default function AdminProblemStatements({
     if (!canEdit) return alert("Permission denied: You do not have permission to modify reveal settings.");
     setActionLoading(true);
     try {
-      const nextState = !settings.isRevealed;
+      const nextState = !currentSettings.isRevealed;
       const res = await fetch("/api/admin/problem-statements", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -231,6 +247,10 @@ export default function AdminProblemStatements({
     else if (formValues.trackId === "track-d") trackName = "Track D · Dubai Grand Finale";
 
     const payload = {
+      ...(editingPs ? {
+        evaluationCriteria: editingPs.evaluationCriteria,
+        resources: editingPs.resources
+      } : {}),
       ...formValues,
       trackName,
       objectives,
@@ -347,7 +367,7 @@ export default function AdminProblemStatements({
   };
 
   const filteredStatements = useMemo(() => {
-    return statements.filter((s) => {
+    return safeStatements.filter((s) => {
       const matchTrack = trackFilter === "all" || s.trackId === trackFilter;
       const matchQuery =
         !searchQuery.trim() ||
@@ -356,10 +376,10 @@ export default function AdminProblemStatements({
         s.summary.toLowerCase().includes(searchQuery.toLowerCase());
       return matchTrack && matchQuery;
     });
-  }, [statements, trackFilter, searchQuery]);
+  }, [safeStatements, trackFilter, searchQuery]);
 
   const filteredSelections = useMemo(() => {
-    return selections.filter((sel) => {
+    return safeSelections.filter((sel) => {
       const matchPs = teamPsFilter === "all" || sel.psId === teamPsFilter;
       const matchQuery =
         !teamSearchQuery.trim() ||
@@ -368,7 +388,7 @@ export default function AdminProblemStatements({
         sel.psTitle.toLowerCase().includes(teamSearchQuery.toLowerCase());
       return matchPs && matchQuery;
     });
-  }, [selections, teamPsFilter, teamSearchQuery]);
+  }, [safeSelections, teamPsFilter, teamSearchQuery]);
 
   return (
     <div className="space-y-8 motion-safe:animate-in motion-reduce:animate-none">
@@ -377,7 +397,7 @@ export default function AdminProblemStatements({
         {/* Reveal Switch Card */}
         <div
           className={`lg:col-span-2 p-6 rounded-3xl border transition-colors flex flex-col justify-between gap-6 ${
-            settings.isRevealed
+            currentSettings.isRevealed
               ? "bg-gradient-to-br from-emerald-950/40 to-black border-emerald-500/30"
               : "bg-gradient-to-br from-amber-950/40 to-black border-amber-500/30"
           }`}
@@ -387,7 +407,7 @@ export default function AdminProblemStatements({
               <div className="flex items-center gap-2 mb-1.5">
                 <span
                   className={`w-2.5 h-2.5 rounded-full ${
-                    settings.isRevealed ? "bg-emerald-400" : "bg-amber-400"
+                    currentSettings.isRevealed ? "bg-emerald-400" : "bg-amber-400"
                   }`}
                 />
                 <span className="text-xs text-stone-400 font-geist">
@@ -395,12 +415,12 @@ export default function AdminProblemStatements({
                 </span>
               </div>
               <h2 className="font-serif text-2xl sm:text-3xl text-white font-medium">
-                {settings.isRevealed
+                {currentSettings.isRevealed
                   ? "Live revealed, portal open"
                   : "Embargo active, statements sealed"}
               </h2>
               <p className="font-geist text-xs sm:text-sm text-stone-300 mt-1 max-w-xl">
-                {settings.isRevealed
+                {currentSettings.isRevealed
                   ? "Problem statements are actively visible to all participants scanning their badge QR code."
                   : "Participants currently see a countdown clock and guidelines. Unveil to grant immediate access."}
               </p>
@@ -411,12 +431,12 @@ export default function AdminProblemStatements({
               disabled={actionLoading || !canEdit}
               onClick={handleToggleMasterReveal}
               className={`px-6 py-3.5 rounded-xl font-geist text-xs font-medium lowercase transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2 self-start sm:self-center ${
-                settings.isRevealed
+                currentSettings.isRevealed
                   ? "bg-amber-500 hover:bg-amber-400 text-stone-950"
                   : "bg-emerald-400 hover:bg-emerald-300 text-stone-950"
               } disabled:opacity-50`}
             >
-              {settings.isRevealed ? (
+              {currentSettings.isRevealed ? (
                 <>
                   <Lock className="w-4 h-4" /> engage embargo (hide)
                 </>
@@ -432,22 +452,22 @@ export default function AdminProblemStatements({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/10 font-geist text-xs">
             <div>
               <span className="text-stone-400 block text-[11px]">total statements</span>
-              <span className="text-white font-medium text-lg font-mono">{statements.length}</span>
+              <span className="text-white font-medium text-lg font-mono">{safeStatements.length}</span>
             </div>
             <div>
               <span className="text-stone-400 block text-[11px]">active revealed</span>
               <span className="text-emerald-400 font-medium text-lg font-mono">
-                {statements.filter((s) => s.isRevealed).length}
+                {safeStatements.filter((s) => s.isRevealed).length}
               </span>
             </div>
             <div>
               <span className="text-stone-400 block text-[11px]">teams allocated</span>
-              <span className="text-amber-400 font-medium text-lg font-mono">{selections.length}</span>
+              <span className="text-amber-400 font-medium text-lg font-mono">{safeSelections.length}</span>
             </div>
             <div>
               <span className="text-stone-400 block text-[11px]">reselection</span>
               <span className="text-white font-medium text-sm mt-1 block">
-                {settings.allowReselection ? "allowed" : "locked"}
+                {currentSettings.allowReselection ? "allowed" : "locked"}
               </span>
             </div>
           </div>
@@ -506,7 +526,7 @@ export default function AdminProblemStatements({
                 : "text-stone-400 hover:text-white"
             }`}
           >
-            problem statements ({statements.length})
+            problem statements ({safeStatements.length})
           </button>
 
           <button
@@ -518,7 +538,7 @@ export default function AdminProblemStatements({
                 : "text-amber-400/80 hover:text-amber-300"
             }`}
           >
-            allocated teams ({selections.length})
+            allocated teams ({safeSelections.length})
           </button>
 
           <button
@@ -720,7 +740,7 @@ export default function AdminProblemStatements({
               className="bg-black/60 border border-white/15 rounded-xl px-4 py-2 text-xs text-white focus:outline-none font-geist"
             >
               <option value="all">all statements</option>
-              {statements.map((s) => (
+              {safeStatements.map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.title.slice(0, 40)}...
                 </option>
@@ -790,7 +810,7 @@ export default function AdminProblemStatements({
               </label>
               <input
                 type="text"
-                value={settingsForm.revealTimestamp}
+                value={settingsForm?.revealTimestamp || ""}
                 onChange={(e) => setSettingsForm({ ...settingsForm, revealTimestamp: e.target.value })}
                 placeholder="2026-11-12T09:00:00.000Z"
                 className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white/40 font-mono"
@@ -811,7 +831,7 @@ export default function AdminProblemStatements({
               </div>
               <input
                 type="checkbox"
-                checked={settingsForm.allowReselection}
+                checked={Boolean(settingsForm?.allowReselection)}
                 onChange={(e) => setSettingsForm({ ...settingsForm, allowReselection: e.target.checked })}
                 className="w-5 h-5 accent-amber-400 rounded cursor-pointer"
               />
@@ -823,7 +843,7 @@ export default function AdminProblemStatements({
               </label>
               <input
                 type="text"
-                value={settingsForm.announcementTitle}
+                value={settingsForm?.announcementTitle || ""}
                 onChange={(e) => setSettingsForm({ ...settingsForm, announcementTitle: e.target.value })}
                 className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white/40 font-geist"
               />
@@ -835,7 +855,7 @@ export default function AdminProblemStatements({
               </label>
               <textarea
                 rows={3}
-                value={settingsForm.announcementMessage}
+                value={settingsForm?.announcementMessage || ""}
                 onChange={(e) => setSettingsForm({ ...settingsForm, announcementMessage: e.target.value })}
                 className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white/40 font-geist"
               />
@@ -856,10 +876,13 @@ export default function AdminProblemStatements({
 
       {/* ── 6. STATEMENT MODAL (ADD / EDIT) ──────────────────── */}
       {showModal && (
-        <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-3 sm:p-6 bg-black/80">
+        <div
+          onClick={() => setShowModal(false)}
+          className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-3 sm:p-6 bg-black/80 cursor-pointer"
+        >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="rounded-3xl border border-white/15 bg-black w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden my-auto pointer-events-auto"
+            className="rounded-3xl border border-white/15 bg-black w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden my-auto pointer-events-auto cursor-default"
           >
             {/* Header */}
             <div className="px-6 py-4 sm:py-5 border-b border-white/10 flex items-center justify-between bg-black shrink-0">
@@ -928,7 +951,7 @@ export default function AdminProblemStatements({
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="font-geist text-xs text-stone-400 block mb-1.5">
                     category or domain
@@ -937,7 +960,7 @@ export default function AdminProblemStatements({
                     type="text"
                     value={formValues.category}
                     onChange={(e) => setFormValues({ ...formValues, category: e.target.value })}
-                    placeholder="e.g. Artificial Intelligence & Multi-Agent"
+                    placeholder="e.g. Artificial Intelligence"
                     className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white/40 font-geist"
                   />
                 </div>
@@ -955,6 +978,20 @@ export default function AdminProblemStatements({
                     <option value="Advanced">Advanced</option>
                     <option value="Expert">Expert</option>
                   </select>
+                </div>
+
+                <div>
+                  <label className="font-geist text-xs text-stone-400 block mb-1.5">
+                    max teams (0: no limit)
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    value={formValues.maxTeams}
+                    onChange={(e) => setFormValues({ ...formValues, maxTeams: parseInt(e.target.value) || 0 })}
+                    placeholder="0"
+                    className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white/40 font-mono"
+                  />
                 </div>
               </div>
 
